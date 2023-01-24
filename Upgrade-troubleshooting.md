@@ -34,3 +34,9 @@ Unfortunately, there is no way around this: you need to add `MIRROR_DISABLED` as
 This is often caused by the fact that you are using the controller subsystem (eg: `controller_scan()`, `get_keys_down()`) but you forgot to call `controller_init()`. In older libdragon versions, `controller_init()` was basically empty, so even if was technically necessary to call it as explained in the documentation, failures to do so would not be apparent. In more recent libdragon versions, you must absolutely call `controller_init()` fo the controller subsystem to work correctly.
 
 Later libdragon versions will show an assertion screen in this case, but if you are upgrading to some intermediate libdragon version, you might not get it.
+
+### Linker errors related to FatFS
+
+At some point, libdragon imported a vendored copy of fatfs for its own SD card support. This broke all applications that already linked against FatFs themselves, causing duplicated symbols.
+
+There is currently no workaround for this. There is a [work-in-progress PR](https://github.com/DragonMinded/libdragon/pull/327) to fix this, that contains a tentative patch that might be useful.
