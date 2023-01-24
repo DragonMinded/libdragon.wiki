@@ -26,6 +26,26 @@ New advanced RDP programming library. This is a very large new subsystem that of
    * Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
    * Automatic, efficient handling of "sync" commands where required
 
+### OpenGL support
+
+Libdragon unstable contains a full OpenGL 1.1 implementation, with some extensions and additions (include VBOs that are formally part of OpenGL 1.2). This is also similar to OpenGL ES 2.0.
+
+Have a look at the gldemo example:
+https://github.com/DragonMinded/libdragon/blob/opengl/examples/gldemo/gldemo.c
+
+Note that OpenGL 1.1 is still the "old style" or "legacy" way of OpenGL programming. If you are familiar with modern OpenGL you’ll know that it is all about programmable GLSL shaders which unfortunately cannot be implemented on N64 hardware. Therefore we chose version 1.1 because it fits the N64’s capabilities best. It is based on the “fixed function” pipeline, which implements [Goraud shading](https://en.wikipedia.org/wiki/Gouraud_shading). The feature set is very similar to what libultra’s official 3D pipeline offers.
+
+The implementation is based on rdpq and features a [full RSP T&L pipeline](https://github.com/DragonMinded/libdragon/blob/opengl/src/GL/rsp_gl_pipeline.S) which is the first open source 3D RSP ucode to be released. Moreover, a full CPU pipeline is also available, and is currently still the default. So if you test the GL implementation, you can activate the much faster RSP pipeline switching `RSP_PIPELINE` to `1` in [gl_constants.h](https://github.com/DragonMinded/libdragon/blob/opengl/src/GL/gl_constants.h#L136).
+
+[Sausage64](https://github.com/buu342/N64-Sausage64) is a third party project to handle sausage-link animations that supports libdragon. Besides this, we are currently lacking tools to import meshes, materials, etc.
+
+You can find lots of resources for old style OpenGL programming:
+[OpenGL Programming Guide : Table of Contents](http://www.glprogramming.com/red/)
+[GitHub - Dovyski/opengl-demos: A list of small OpenGL applications to demonstrate concepts of Computer Graphics](https://github.com/Dovyski/opengl-demos/)
+[OpenGL Demos and Tests - Encelo's Projectz](https://www.autistici.org/encelo/prog_gldemos.php)
+[OpenGL 1.1 Reference: Table of Contents](https://www.talisman.org/opengl-1.1/Reference.html)
+[Legacy OpenGL Tutorial](https://www.youtube.com/watch?v=t0tRc01nAk0)
+
 ### MPEG1 video player
 
 This video player is able to reproduce raw MPEG1 stream. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg) but most of the decoding pipeline (after entropy decoding) has been replaced with a [custom RSP ucode](https://github.com/DragonMinded/libdragon/blob/opengl/src/video/rsp_mpeg1.S). This includes motion compensation, IDCT, dequantization / scaling / oddification, residual calculation. The final step of YUV to RGB conversion is handled through rdpq (so it is performed by the RDP).
