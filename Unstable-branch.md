@@ -21,15 +21,6 @@ New advanced RDP programming library. This is a very large new subsystem that of
    * Higher-level API for drawing arbitrary-sized surfaces, including support for translation, scale and rotation (rotated surfaces are automatically drawn as triangles). See: `rdpq_tex_blit()`.
    * Automatic, efficient handling of "sync" commands where required
    * High-level user-friendly render mode configuration API, based on simple on/off commands (eg: "enable mipmap", "disable antialias"). The RSP takes care of converting this higher-level configurations into the low-level RDP register configurations. This also takes care of the complex "1-cycle vs 2-cycle" hardware configuration, including adjusting automatically combiner and blender configuration.
-   * RDP validation engine: optionally, the final stream of RDP commands
-     is piped through a validation engine that keeps track of the RDP
-     state and emits warnings and errors for many common programming mistakes.
-     For instance, drawing a palettized sprite without activating palette support
-     in the render mode configuration. The validator contains 70+ different
-     checks and is able to prevent many common mistakes (including ones that
-     are not apparent with emulators).
-   * RDP disassembly support. The validation engine can optionally also
-     emit a textual stream of disassembled RDP commands in the debug log.
-     This can be activated on specific portions of code to help debugging.
-   * Ability to pre-compile "blocks" of commands to execute many times with
-     zero CPU usage (based on rspq).
+   * RDP validation engine: optionally, the final stream of RDP commands is piped through a validation engine that keeps track of the RDP state and emits warnings and errors for many common programming mistakes. For instance, drawing a palettized sprite without activating palette support in the render mode configuration. The validator contains 70+ different checks and is able to prevent many common mistakes (including ones that are not apparent with emulators).
+   * RDP disassembly support. The validation engine can optionally also emit a textual stream of disassembled RDP commands in the debug log. This can be activated on specific portions of code to help debugging.
+   * Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
