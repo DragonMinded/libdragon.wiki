@@ -26,8 +26,14 @@ New advanced RDP programming library. This is a very large new subsystem that of
    * Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
    * Automatic, efficient handling of "sync" commands where required
 
+### MPEG1 video player
 
+This video player is able to reproduce raw MPEG1 stream. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg) but most of the decoding pipeline (after entropy decoding) has been replaced with a [custom RSP ucode](https://github.com/DragonMinded/libdragon/blob/opengl/src/video/rsp_mpeg1.S). This includes motion compensation, IDCT, dequantization / scaling / oddification, residual calculation. The final step of YUV to RGB conversion is handled through rdpq (so it is performed by the RDP).
 
+The player is extremely efficient. It is able to decode videos up to 2Mbit/s of bitrate at 320x240 at 20-25 FPS, or around 1.5Mbit at a somewhat higher resolution. The player has performed very well in a cross-platform video competition held by SegaXTreme in 2022, including outperforming many same-generation consoles. You can read more about the player performance in this [forum post](https://segaxtreme.net/threads/segaxtreme-cross-platform-fmv-competition.25130/page-2#post-182490) which includes also link to sample ROMs.
 
+Compared to Resident Evil 2, this player outperforms it by a wide margin, because most of the decoding is performed on RSP which is an extremely efficient chip for pixel processing and video decoding. In RE2, most of the decoding was performed on the CPU and only the YUV conversion was done on RSP (a step that, by the way, the RDP is even faster at). That was enough for the low-resolution, low-bitrate, low-framerate videos that RE2 had to use for space constraints, but would have not been enough as a stand-alone player for FMVs.
 
+You can have a look at the [videoplayer example](https://github.com/DragonMinded/libdragon/blob/opengl/examples/videoplayer/videoplayer.c) to see how to run the player. Notice that the API is subject to change as it will probably need to be redesigned before landing to trunk.
 
+NOTE: normally, MPEG video files come in the MPEG container format that muxes audio/video; the video player in libdragon for now only handles video-only container-less streams that are normally distributed with extension `.M1V`. ffmpeg can convert from `.mpeg` to `.m1v`.
