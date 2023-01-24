@@ -6,11 +6,30 @@ This guide refers to the stable version of libdragon (branch `trunk`). We strive
 
 The [unstable version](https://github.com/DragonMinded/libdragon/tree/opengl) of libdragon (branch `opengl`) is, as the name implies, unstable. The API is subject to change without notice breaking compatibility. If you develop against the unstable version, you must be aware that an application might be impossible to recompile without changes in a few months or years, and you as the author might not be interested in that application anymore. If possible, develop against the stable branch to leave a stable legacy for future N64 enthusiasts.
 
-## Build system
+## Common problems you may encounter after upgrading
 
-The compatibility promise of libdragon **assumes that the applications are using `n64.mk`**. 
+### Invalid API usage causing assertion screens
+
+In general, we strive to make libdragon stricter and stricter in correct usage of its APIs. One of the many hurdles in N64 development is that it is very easy to misprogram the hardware in a way that does not work, so it is important that libdragon guides you avoiding that. One of the main tool that we use to help programmers is through assertions, that lead to crashes showing an assertion screen (on both the screen, and the debug log). 
+
+After upgrading libdragon, it might be that a working application crashes with an assertion screen. This means that the application is actually technically buggy: maybe the bug does not reproduce on emulators, or only reproduce on a few consoles, or might lead to other problems later, but in any case it was deemed to be buggy enough to block it. The assertion screen should point you to the problem and sometimes even suggest the best solution to it.
+
+### Deprecation errors during compilations
+
+Sometimes we evolve libdragon APIs and mark older APIs as deprecated through a GCC attribute. We do not remove the old APIs as that would break backward compatibility, and we do not change their behavior: they are expected to still work as before, but we want to advise the developer to upgrade to a newer API whenever possible.
+
+These deprecated APIs are expected to cause deprecation *warnings* during compilations, without breaking the build. If the application is not using the standard `n64.mk` and is forcing `-Werror`, those warnings will instead become errors, blocking the build.
+
+To fix this, you have several alternatives: you can add `-Wno-error=deprecated-declarations` to the command line, so that the deprecated notices become warnings again; you can take the chance to start using `n64.mk`, which would have handled this for you; or you can bite the bullet and fix the deprecation warning by changing your code (even though it is not technically required, it might be a good idea anyway). 
 
 
+### Compilation error related to `rdp_draw_textured_rectangle` or `MIRROR_` macros
 
+In 2019, a change to rdp.c was merged that [added the mirroring functionality] to existing APIs(https://github.com/DragonMinded/libdragon/commit/00a6cc8e6d136cf2578a50320f6ff0814dfb6657), adding one more argument to the several function calls. This broke a lot of existing libdragon applications. It was the fallout of this change that made us appreciate the important of implementing a stable API policy.
 
+Unfortunately, there is no way around this: you need to add `MIRROR_DISABLED` as last argument to the affected function calls.
+
+### Controllers not working
+
+This is often caused by the fact that you are using the controller subsystem (eg: `controller_scan()`, `get_keys_down()`) but you forgot to call `controller_init()`. Later libdragon version
 
