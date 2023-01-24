@@ -25,11 +25,12 @@ To fix this, you have several alternatives: you can add `-Wno-error=deprecated-d
 
 ### Compilation error related to `rdp_draw_textured_rectangle` or `MIRROR_` macros
 
-In 2019, a change to rdp.c was merged that [added the mirroring functionality] to existing APIs(https://github.com/DragonMinded/libdragon/commit/00a6cc8e6d136cf2578a50320f6ff0814dfb6657), adding one more argument to the several function calls. This broke a lot of existing libdragon applications. It was the fallout of this change that made us appreciate the important of implementing a stable API policy.
+In 2019, a change to rdp.c was merged that [added the mirroring functionality](https://github.com/DragonMinded/libdragon/commit/00a6cc8e6d136cf2578a50320f6ff0814dfb6657) to existing APIs, adding one more argument to the several function calls. This broke a lot of existing libdragon applications. It was the fallout of this change that made us appreciate the important of implementing a stable API policy.
 
 Unfortunately, there is no way around this: you need to add `MIRROR_DISABLED` as last argument to the affected function calls.
 
 ### Controllers not working
 
-This is often caused by the fact that you are using the controller subsystem (eg: `controller_scan()`, `get_keys_down()`) but you forgot to call `controller_init()`. Later libdragon version
+This is often caused by the fact that you are using the controller subsystem (eg: `controller_scan()`, `get_keys_down()`) but you forgot to call `controller_init()`. In older libdragon versions, `controller_init()` was basically empty, so even if was technically necessary to call it as explained in the documentation, failures to do so would not be apparent. In more recent libdragon versions, you must absolutely call `controller_init()` fo the controller subsystem to work correctly.
 
+Later libdragon versions will show an assertion screen in this case, but if you are upgrading to some intermediate libdragon version, you might not get it.
