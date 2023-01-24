@@ -8,7 +8,7 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ### New Mksprite and sprite API
 
-mksprite has been rewritten to be able to convert images in all texture formats (including palettized ones), and a new API has been added to help handling the more complex sprite files. See sprite.h.
+mksprite has been rewritten to be able to convert images in all texture formats (including palettized ones), and a new API has been added to help handling the more complex sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/opengl/include/sprite.h).
 
 ### RDPQ
 
