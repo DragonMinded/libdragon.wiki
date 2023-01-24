@@ -40,3 +40,17 @@ Later libdragon versions will show an assertion screen in this case, but if you 
 At some point, libdragon imported a vendored copy of fatfs for its own SD card support. This broke all applications that already linked against FatFs themselves, causing duplicated symbols.
 
 There is currently no workaround for this. There is a [work-in-progress PR](https://github.com/DragonMinded/libdragon/pull/327) to fix this, that contains a tentative patch that might be useful.
+
+### Compilation error regarding `resolution_t`
+
+If you get an error like this:
+
+```
+game.c:254:22: error: incompatible types when initializing type 'int' using type 'resolution_t'
+  254 |     int resolution = RESOLUTION_320x240;
+      |                      ^~~~~~~~~~~~~~~~~~
+```
+
+the fix is to change the declaration from `int` to `resolution_t`.
+
+The problem was born when we added [arbitrary resolution support](https://github.com/DragonMinded/libdragon/pull/311). In that commit, we changed `resolution_t` from being a `enum` to a `struct`. This does not break backward compatibility in general if the user correctly declared `resolution_t` whenever necessary; if instead the user code relied on the implicit conversion of an enum to `int`, the code will not compile anymore. 
