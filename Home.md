@@ -4,6 +4,8 @@ This wiki is home to documentation pages that are not a good fit for the Doxygen
 
 ## Tutorials
 
+ * [Unstable branch](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting)
+
 
 ## Troubleshooting
 
