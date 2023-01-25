@@ -40,11 +40,11 @@ The implementation is based on rdpq and features a [full RSP T&L pipeline](https
 [Sausage64](https://github.com/buu342/N64-Sausage64) is a third party project to handle sausage-link animations that supports libdragon. Besides this, we are currently lacking tools to import meshes, materials, etc.
 
 You can find lots of resources for old style OpenGL programming:
-[OpenGL Programming Guide : Table of Contents](http://www.glprogramming.com/red/)
-[GitHub - Dovyski/opengl-demos: A list of small OpenGL applications to demonstrate concepts of Computer Graphics](https://github.com/Dovyski/opengl-demos/)
-[OpenGL Demos and Tests - Encelo's Projectz](https://www.autistici.org/encelo/prog_gldemos.php)
-[OpenGL 1.1 Reference: Table of Contents](https://www.talisman.org/opengl-1.1/Reference.html)
-[Legacy OpenGL Tutorial](https://www.youtube.com/watch?v=t0tRc01nAk0)
+* [OpenGL Programming Guide : Table of Contents](http://www.glprogramming.com/red/)
+* [GitHub - Dovyski/opengl-demos: A list of small OpenGL applications to demonstrate concepts of Computer Graphics](https://github.com/Dovyski/opengl-demos/)
+* [OpenGL Demos and Tests - Encelo's Projectz](https://www.autistici.org/encelo/prog_gldemos.php)
+* [OpenGL 1.1 Reference: Table of Contents](https://www.talisman.org/opengl-1.1/Reference.html)
+* [Legacy OpenGL Tutorial](https://www.youtube.com/watch?v=t0tRc01nAk0)
 
 ### MPEG1 video player
 
