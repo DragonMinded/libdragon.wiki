@@ -1,6 +1,6 @@
 ## Unstable branch
 
-The unstable branch is called "opengl" and can be downloaded from GitHub: https://github.com/DragonMinded/libdragon/tree/opengl.
+The unstable branch is called "unstable" and can be downloaded from GitHub: https://github.com/DragonMinded/libdragon/tree/unstable.
 
 This is where development happens, so you can go fully bleeding edge. Notice that there is no guarantee that the APIs will be stable: they can be broken at any time and even removed, before finally landing on trunk. If this does not worry you, feel free to experiment with it.
 
