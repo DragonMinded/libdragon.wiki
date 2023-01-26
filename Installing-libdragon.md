@@ -1,0 +1,76 @@
+## Overview
+
+Installing libdragon means two things:
+
+ 1. Installing the toolchain (that is the C compiler that can generate MIPS binary)
+ 2. Compiling libdragon itself (the library), its tools, and its examples
+
+Installing the toolchain can be fast (if you get a binary version) or slow (if you decide to recompile it yourself), but you only need to do this once. There is never a real need to upgrade the toolchain. Once you install it once, it will likely be fine for years to come.
+
+Viceversa, compiling libdragon and its tools takes one minute or so, and you can do this as many times as you want, including upgrading libdragon every day (especially if you follow the [unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch)). You can upgrade libdragon freely and even have ten different versions on your computer. But you still just need one toolchain.
+
+## Binary installation of the toolchain
+
+This is the recommended installation procedure as it is the fastest. You will download a precompiled toolchain and install it on your system. There are a few different options, also depending on the operating system you work on.
+
+### Option 1: installation through Docker, with the libdragon CLI
+
+**Supported OS:** Windows, Linux, macOS x86/arm
+
+This option uses Docker as a way to quickly ship a prebuilt toolchain on all operating systems. It does not require you to explicitly learn Docker: you will interact with a libdragon CLI and Docker will be used under the hood.
+
+See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quickly get libdragon up and running. Basically:
+
+1. Make sure that you have Docker installed correctly (on Windows and Mac, use [Docker Desktop](https://www.docker.com/products/docker-desktop/)). You can run `docker system info` to check that it is working correctly.
+2. Install the [the libdragon CLI](https://github.com/anacierdem/libdragon-docker).
+   You have two options:
+
+   a. Download the [pre-built binary](https://github.com/anacierdem/libdragon-docker/releases/latest), 
+      and copy it into some directory which is part of your system PATH.
+   b. Or, if you have `npm` installed (at least verstion 14), run `npm install -g libdragon`.
+
+3. Run `libdragon init` to create a skeleton project. The first time ever you run this, it will also download the libdragon Docker image that contains the toolchain. It will also download libdragon itself and builds it for you.
+4. Run `libdragon make` to compile a build a ROM
+
+If you want, you can also compile and run one of the examples that will be found in `libdragon/examples` in the skeleton project.
+
+Note for Apple Silicon users: we ship and update the docker container image for both x86-64 and arm64, so this option works on Apple Silicon machines too.
+
+### Option 2: download a prebuilt toolchain via zip file or dem/rpm
+
+**Supported OS:** Windows (requires WSL2 or msys2), Linux
+
+Download the prebuild toolchain, [available on GitHub] as a "release" in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
+
+**Windows users**:
+
+  1. download the ZIP file, extract it wherever you prefer (e.g. `c:\n64-toolchain`) but avoid path with spaces.
+  2. Open the Start menu, search "Environment" to open the Control Panel in the Environment Variables window. Create a new variable with name `N64_INST` and set as value the path to the folder where you unpacked the toolchain (eg: `c:\n64-toolchain`). 
+  3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. Open a terminal there (either WSL2 terminal or msys2 terminal) and run `./build.sh` to build and install libdragon.
+
+**Linux users**:
+
+  1. download either the `.deb` or `.rpm` file. Install it as usual for your operating system. The packages will install the toolchain into `/opt/n64`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/n64`
+  2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
+  3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/n64`). The `./build.sh` will ask for sudo when needed to install into `/opt/n64`.
+
+### Option 3: compile the toolchain from source
+
+**Supported OS**: Windows via WSL2 or msys2, Linux, macOS x86/arm
+
+These instructions work for Linux, macOS (Intel / Apple Silicon) and Windows with WSL2 or msys2.
+WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
+
+1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/n64` or `export N64_INST=/usr/local`.
+2. If you are on macOS, make sure [homebrew](https://brew.sh) is installed.
+3. Make sure you have at least 7 GB of disk space available (notice that after build, only about 300 MB will be used, but during build a lot of space is required).
+4. Enter the `tools` directory and Run `./build-toolchain.sh`, let it build and install the toolchain. The process will take a while depending on your computer (1 hour is not unexpected).
+5. Install libpng-dev if not already installed.
+6. Make sure that you still have the `N64_INST` variable pointing to the correct directory where the toolchain was installed (`echo $N64_INST`).
+7. Run `./build.sh` at the top-level. This will install libdragon, its tools, and also build all examples.
+
+You are now ready to run the examples on your N64 or emulator.
+
+Once you are sure everything is fine, you can delete the `tools/toolchain/`
+directory, where the toolchain was built. This will free around 6 GB of space.
+You will only need the installed binaries in the `N64_INST` from now on.
