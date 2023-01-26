@@ -57,3 +57,27 @@ Compared to Resident Evil 2, this player outperforms it by a wide margin, becaus
 You can have a look at the [videoplayer example](https://github.com/DragonMinded/libdragon/blob/unstable/examples/videoplayer/videoplayer.c) to see how to run the player. Notice that the API is subject to change as it will probably need to be redesigned before landing to trunk.
 
 NOTE: normally, MPEG video files come in the MPEG container format that muxes audio/video; the video player in libdragon for now only handles video-only container-less streams that are normally distributed with extension `.M1V`. ffmpeg can convert from `.mpeg` to `.m1v`.
+
+Screenshots of a ROM playing the Big Buck Bunny video with libdragon MPEG-1 player.
+
+<img width="350" alt="Schermata_2022-10-17_alle_18 18 55" src="https://user-images.githubusercontent.com/1014109/214957524-81002f72-1941-4257-a7e4-ef4239ee9362.png">
+<img width="350" alt="Schermata_2022-10-17_alle_18 18 50" src="https://user-images.githubusercontent.com/1014109/214957545-185d1def-ca48-40bd-8032-1f4172b50f9d.png">
+<img width="350" alt="Schermata_2022-10-17_alle_18 17 50" src="https://user-images.githubusercontent.com/1014109/214957564-4a280030-ed18-47dd-9744-64bb097df8fe.png">
+
+
+
+
+
+
+
+
+### Stack traces on crashes
+
+When compiling code using the unstable branch, you will automatically be shown a full stack trace (include source code file names and lines) in case of any crash or assertion. This is very useful to quickly pinpoint the reason for the crash.
+
+<img width="752" alt="Schermata 2022-12-26 alle 15 55 22" src="https://user-images.githubusercontent.com/1014109/214957054-630276e3-5f6f-4753-b344-7ec2859bdbf2.png">
+
+The crash screen has also been rehauled and it is now a multi-page inspector offering also a builtin disassembler, in addition to register dumps:
+ 
+<img width="752" alt="Schermata 2022-12-26 alle 15 47 33" src="https://user-images.githubusercontent.com/1014109/214957173-4a18dfe6-61fc-47a2-9e7d-acd2c6145f12.png">
+
