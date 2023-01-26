@@ -36,7 +36,7 @@ If you want, you can also compile and run one of the examples that will be found
 
 Note for Apple Silicon users: we ship and update the docker container image for both x86-64 and arm64, so this option works on Apple Silicon machines too.
 
-### Option 2: download a prebuilt toolchain via zip file or dem/rpm
+### Option 2: download a prebuilt toolchain via zip file or deb/rpm
 
 **Supported OS:** Windows (requires WSL2 or msys2), Linux
 
