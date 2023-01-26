@@ -40,7 +40,7 @@ Note for Apple Silicon users: we ship and update the docker container image for 
 
 **Supported OS:** Windows (requires WSL2 or msys2), Linux
 
-Download the pre-built toolchain, [available on GitHub](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) as a release in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
+Download the [pre-built toolchain, available on GitHub](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) as a release in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
 
 **Windows users**:
 
