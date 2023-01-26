@@ -50,9 +50,9 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 
 **Linux users**:
 
-  1. download either the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.deb) or [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.rpm). Install it as usual for your operating system. The packages will install the toolchain into `/opt/n64`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/n64`
+  1. download either the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.deb) or [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.rpm). Install it as usual for your operating system. The packages will install the toolchain into `/opt/libdragon`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/libdragon`
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
-  3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/n64`). The `./build.sh` will ask for sudo when needed to install into `/opt/n64`.
+  3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/libdragon`). The `./build.sh` will ask for sudo when needed to install into `/opt/libdragon`.
 
 ## Compile and install the toolchain from sources
 
@@ -61,7 +61,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 These instructions work for Linux, macOS (Intel / Apple Silicon) and Windows with WSL2 or msys2.
 WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
-1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/n64` or `export N64_INST=/usr/local`.
+1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/libragon` or `export N64_INST=/usr/local`.
 2. If you are on macOS, make sure [homebrew](https://brew.sh) is installed.
 3. Make sure you have at least 7 GB of disk space available (notice that after build, only about 300 MB will be used, but during build a lot of space is required).
 4. Enter the `tools` directory and Run `./build-toolchain.sh`, let it build and install the toolchain. The process will take a while depending on your computer (1 hour is not unexpected).
