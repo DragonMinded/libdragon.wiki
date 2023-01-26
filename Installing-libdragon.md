@@ -54,7 +54,7 @@ Download the prebuild toolchain, [available on GitHub] as a "release" in this re
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
   3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/n64`). The `./build.sh` will ask for sudo when needed to install into `/opt/n64`.
 
-### Option 3: compile the toolchain from source
+## Compile and install the toolchain from sources
 
 **Supported OS**: Windows via WSL2 or msys2, Linux, macOS x86/arm
 
