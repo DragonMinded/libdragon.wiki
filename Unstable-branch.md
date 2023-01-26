@@ -60,9 +60,9 @@ NOTE: normally, MPEG video files come in the MPEG container format that muxes au
 
 Screenshots of a ROM playing the Big Buck Bunny video with libdragon MPEG-1 player.
 
-<img width="350" alt="Schermata_2022-10-17_alle_18 18 55" src="https://user-images.githubusercontent.com/1014109/214957524-81002f72-1941-4257-a7e4-ef4239ee9362.png">
-<img width="350" alt="Schermata_2022-10-17_alle_18 18 50" src="https://user-images.githubusercontent.com/1014109/214957545-185d1def-ca48-40bd-8032-1f4172b50f9d.png">
-<img width="350" alt="Schermata_2022-10-17_alle_18 17 50" src="https://user-images.githubusercontent.com/1014109/214957564-4a280030-ed18-47dd-9744-64bb097df8fe.png">
+<img width="300" alt="Schermata_2022-10-17_alle_18 18 55" src="https://user-images.githubusercontent.com/1014109/214957524-81002f72-1941-4257-a7e4-ef4239ee9362.png">
+<img width="300" alt="Schermata_2022-10-17_alle_18 18 50" src="https://user-images.githubusercontent.com/1014109/214957545-185d1def-ca48-40bd-8032-1f4172b50f9d.png">
+<img width="300" alt="Schermata_2022-10-17_alle_18 17 50" src="https://user-images.githubusercontent.com/1014109/214957564-4a280030-ed18-47dd-9744-64bb097df8fe.png">
 
 
 
