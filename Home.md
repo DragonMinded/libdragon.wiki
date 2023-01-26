@@ -5,6 +5,7 @@ This wiki is home to documentation pages that are not a good fit for the Doxygen
 ## Tutorials
 
  * [Unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch)
+ * [Installing libdragon](https://github.com/DragonMinded/libdragon/wiki/Installing-libdragon)
 
 
 ## Troubleshooting
