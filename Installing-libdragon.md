@@ -54,15 +54,6 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
   3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/libdragon`). The `./build.sh` will ask for sudo when needed to install into `/opt/libdragon`.
 
-### Option 3: install a prebuilt toolchain/libdragon via a package manager
-
-**Supported OS: Arch Linux**
-
-There are binary AUR packages for both the toolchain and libragon itself. Please install the following packages from AUR:
-
- * Stable branch: `libdragon-git` and `libdragon-tools-git`
- * Unstable branch: `libdragon-opengl-git` and `libdragon-tools-opengl-git`
-
 ## Compile and install the toolchain from sources
 
 **Supported OS**: Windows via WSL2 or msys2, Linux, macOS x86/arm
