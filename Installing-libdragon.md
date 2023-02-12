@@ -42,11 +42,18 @@ Note for Apple Silicon users: we ship and update the docker container image for 
 
 Download the [pre-built toolchain, available on GitHub](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) as a release in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
 
-**Windows users**:
+**Windows users with WSL2**:
 
-  1. download the [Windows toolchain in a ZIP file](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-win64.zip), extract it wherever you prefer (e.g. `c:\n64-toolchain`) but avoid path with spaces.
+  1. make sure the package manager is up to date: `sudo apt-get update`.
+  2. install prerequisites: `sudo apt install build-essential libpng-dev`
+  3. download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.deb) and install it via `sudo apt install gcc-toolchain-mips64-libdragon-x86_64.deb`
+  4. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
+
+**Windows users with msys2**:
+
+  1. download the [native Windows toolchain in ZIP format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-win64.zip) and unpack it somewhere (eg: `c:\n64-toolchain`). Avoid paths with spaces.
   2. Open the Start menu, search "Environment" to open the Control Panel in the Environment Variables window. Create a new variable with name `N64_INST` and set as value the path to the folder where you unpacked the toolchain (eg: `c:\n64-toolchain`). 
-  3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. Open a terminal there (either WSL2 terminal or msys2 terminal) and run `./build.sh` to build and install libdragon.
+  3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. Open a msys2 terminal there and run `./build.sh` to build and install libdragon.
 
 **Linux users**:
 
