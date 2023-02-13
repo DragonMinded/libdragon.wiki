@@ -60,3 +60,17 @@ game.c:254:22: error: incompatible types when initializing type 'int' using type
 the fix is to change the declaration from `int` to `resolution_t`.
 
 The problem was born when we added [arbitrary resolution support](https://github.com/DragonMinded/libdragon/pull/311). In that commit, we changed `resolution_t` from being a `enum` to a `struct`. This does not break backward compatibility in general if the user correctly declared `resolution_t` whenever necessary; if instead the user code relied on the implicit conversion of an enum to `int`, the code will not compile anymore. 
+
+### n64tool gives an error about invalid ROM size
+
+You might be greeted with this error:
+
+```
+/opt/n64/bin/n64tool -l 256K -t MYROM01 -h /opt/n64/mips64-elf/lib/header -o bin/MYROM.z64 bin/MYROM.bin
+ERROR: Invalid size argument: 256K; must be at least 1048576 bytes
+Smaller ROMs have compatibility problems with some flashcarts or emulators.
+```
+
+The error is pretty much self-explaining: ROM files must be at least 1048576 (1MiB) (actually, they end up a bit bigger because of the header, but the command line argument must be at least `1M`). This happens because N64 official bootloader (aka IPL3) calculates a checksum of the first mebibyte of the ROM; providing a smaller ROMs means that different tools (flashcarts, emulators) might different on how the ROM is padded, causing problems during loading.
+
+Previous versions of n64tool didn't warn against this common error, while newer versions do. It is sufficient to change the Makefile to call `n64tool` specifying at least `1M` as size argument.
