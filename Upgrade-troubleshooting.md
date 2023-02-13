@@ -37,9 +37,15 @@ Later libdragon versions will show an assertion screen in this case, but if you 
 
 ### Linker errors related to FatFS
 
-At some point, libdragon imported a vendored copy of fatfs for its own SD card support. This broke all applications that already linked against FatFs themselves, causing duplicated symbols.
+At some point in the history, libdragon imported a vendored copy of fatfs for its own SD card support. This broke all applications that already linked against FatFs themselves, causing duplicated symbols.
 
-There is currently no workaround for this. There is a [work-in-progress PR](https://github.com/DragonMinded/libdragon/pull/327) to fix this, that contains a tentative patch that might be useful.
+A typical error is a linker error on `disk_` functions:
+```
+/opt/n64//bin/mips64-elf-ld: /opt/n64/mips64-elf/lib/libdragon.a(debug.o): in function `disk_initialize':
+/Users/foobar/Sources/n64/libdragon/src/debug.c:152: multiple definition of `disk_initialize'; obj/diskio.o:(.text+0x2c): first defined here
+```
+
+To fix this, it is sufficient to remove the FatFS source code from the application. FatFS is already shipped with libdragon, so you don't need to compile and link it a second time.
 
 ### Compilation error regarding `resolution_t`
 
