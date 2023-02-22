@@ -99,6 +99,7 @@ In fact, it is possible to register multiple interrupts as there will probably b
 
  * [`debug_hexdump()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/debug.h#L206) dumps a binary buffer to the debug channel, with a nice formatted hexdump format, including ASCII conversion.
  * [`malloc_uncached_aligned()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/n64sys.c#L228-L242) allows to allocate an uncached memory buffer (just like `malloc_uncached`) but specifying an alignment for the base pointer.
+ * [`rsp_write_begin()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/rspq.h#L412-L444) / `rspq_write_arg()` / `rspq_write_end()` allow to call a RSPQ function in an overlay with more than 16 arguments, which is the limit for the standard `rspq_write()` function. This is currently used in the unstable channel for the RDP triangle primitive that might require many different parameters.
 
 ### Add workaround for AI hardware bug
 
