@@ -72,3 +72,11 @@ Expert users will notice that the syntax `.eN` always uniformly refers to a lane
 ```
 
 In addition to `.eN` to specify a lane, there is also `.qN` and `.hN` for partial broadcasts in math opcodes.
+
+## 2022 Q3
+
+### Add APIs to handle the reset button and the pre-NMI interrupt
+
+When the reset button is pressed, a pre-NMI interrupt is generated and a 500ms grace time is given before the console is reset (as the RCP must be in idle state before the NMI happens). It is now possible to register a handler for the pre-NMI interrupt via `register_RESET_handler()`. Moreover, for simpler use cases where it is sufficient to poll whether the reset button was pressed or not, it is possible to call `exception_reset_time()` that will return the number of ticks since the button was pressed (or 0 if it wasn't pressed).
+
+Some initial support has also be added to help leaving the RCP in idle state. For instance, the audio library will stop sending buffers to AI just before the NMI arrives, and the mixer library will also fade out the audio automatically during the 500ms grace time.
