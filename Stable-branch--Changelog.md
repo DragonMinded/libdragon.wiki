@@ -105,3 +105,12 @@ In fact, it is possible to register multiple interrupts as there will probably b
 
 A [workaround](https://github.com/DragonMinded/libdragon/commit/dd87a633521bce2b34997a29b59887f26cf930f6) has been added for the rare case of hitting a AI hardware bug that causes sound corruptions when the audio buffers happen to have some specific page alignment. The bug is also accurately reproduced on emulators such as Ares.
 
+## 2022 Q2
+
+### Rework main exception handler including performance improvements
+
+The main libdragon exception/interrupt handlers has been reworked with several improvements:
+
+ * The exception frame is now saved to the standard user stack. Previously, a dedicated interrupt stack was used. In addition to saving memory for interrupt stack, this is a required step as we move towards a multi-threaded kernel, as each thread must have its own exception frame when preempted.
+ * When servicing an interrupt, it is possible for an exception to trigger, reentrantly. This allows to better catch bugs in interrupt handlers (before, things like dereferencing a NULL pointer would go unnoticed as exceptions were disabled during interrupt servicing).
+ * The state of the FPU is lazily saved for interrupt handlers, on the first actual usage of the FPU. Since most interrupt handlers do not need the FPU at all, the FPU state is not saved to the stack at all, improving speed.
