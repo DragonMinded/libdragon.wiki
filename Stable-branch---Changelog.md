@@ -16,8 +16,8 @@ Historically, libdragon has provided a script to build a toolchain on a Linux sy
 
 Please make sure to follow the [installation instructions](https://github.com/DragonMinded/libdragon/wiki/Installing-libdragon).
 
-###
+### FPU Exceptions activated by default
 
-
+Libdragon now activates MIPS FPU exceptions by default. This allows the game to instantly crash whenever there is a division by zero, or uninitialized memory is accessed by the floating point unit, which in turns helps catching bugs much earlier and with fewer surprises. When the exception screen triggers, it shows the PC address where the exception triggered, that you can lookup in the map file to see the name of the function.
 
 
