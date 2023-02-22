@@ -99,3 +99,8 @@ In fact, it is possible to register multiple interrupts as there will probably b
 
  * [`debug_hexdump()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/debug.h#L206) dumps a binary buffer to the debug channel, with a nice formatted hexdump format, including ASCII conversion.
  * [`malloc_uncached_aligned()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/n64sys.c#L228-L242) allows to allocate an uncached memory buffer (just like `malloc_uncached`) but specifying an alignment for the base pointer.
+
+### Add workaround for AI hardware bug
+
+A [workaround](https://github.com/DragonMinded/libdragon/commit/dd87a633521bce2b34997a29b59887f26cf930f6) has been added for the rare case of hitting a AI hardware bug that causes sound corruptions when the audio buffers happen to have some specific page alignment. The bug is also accurately reproduced on emulators such as Ares.
+
