@@ -86,3 +86,16 @@ This is a building block upon which the new rdpq library will build upon (in the
 Historically, both `dma_read` and `dma_write` constrain the provided PI addresses to the ROM address space, and this is impossible to change for backward compatibility.
 
 The newer DMA APIs `dma_read_async` and `dma_write_async` (together with the raw counterparts: `dma_read_raw_async` and `dma_write_raw_asycn`) have been instead enhanced to work to the full address space, including for instance 64DD or SRAM.
+
+## 2022 Q2
+
+### Support for CART interrupts
+
+Devices on the cartridge connectors (eg: flashcarts, 64DD) can generate an interrupt called `CART`. It is now possible to register a handler for this interrupt via [`register_CART_handler()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L518) and enable it via [`set_CART_interrupt(true)`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L688). 
+
+In fact, it is possible to register multiple interrupts as there will probably be more libraries that could wait for it (eg: a flashcard library and a 64DD library).
+
+### Misc new APIs
+
+ * [`debug_hexdump()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/debug.h#L206) dumps a binary buffer to the debug channel, with a nice formatted hexdump format, including ASCII conversion.
+ * [`malloc_uncached_aligned()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/n64sys.c#L228-L242) allows to allocate an uncached memory buffer (just like `malloc_uncached`) but specifying an alignment for the base pointer.
