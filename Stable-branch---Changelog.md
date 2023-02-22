@@ -39,3 +39,9 @@ This is an example configure a custom 444x240 resolution:
 ```C
     display_init((resolution_t){ .width=444, .height=240, .interlaced=false }, DEPTH_16_BPP, GAMMA_NONE, ANTIALIAS_RESAMPLE);
 ```
+
+### New `surface_t` structure
+
+Libdragon now defines (`surface_t`)[https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h] which is an arbitrary rectangular surface, with a specific pixel format ((`tex_format_t`)[https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113]).
+
+This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also `graphics.h` (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
