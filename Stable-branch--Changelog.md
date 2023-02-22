@@ -80,3 +80,9 @@ Some initial support has also be added to help leaving the RCP in idle state. Fo
 Libdragon now defines [`surface_t`](https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
 
 This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
+
+### Make `dma_read_async` / `dma_write_async` APIs work on the full PI range
+
+Historically, both `dma_read` and `dma_write` constrain the provided PI addresses to the ROM address space, and this is impossible to change for backward compatibility.
+
+The new DMA APIs `dma_read_async` and `dma_write_async` (together with the raw counterparts: `dma_read_raw_async` and `dma_write_raw_asycn`) have been instead enhanced to work to the full address space, including for instance 64DD or SRAM.
