@@ -40,12 +40,6 @@ This is an example configure a custom 444x240 resolution:
     display_init((resolution_t){ .width=444, .height=240, .interlaced=false }, DEPTH_16_BPP, GAMMA_NONE, ANTIALIAS_RESAMPLE);
 ```
 
-### New `surface_t` structure
-
-Libdragon now defines [`surface_t`](https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
-
-This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
-
 ### Improved syntax for RSP assembly
 
 RSP assembly syntax has been improved. It is now possible to reduce the number of arguments avoiding redundant ones, like in the following example where all lines produce the same instruction:
@@ -80,3 +74,9 @@ In addition to `.eN` to specify a lane, there is also `.qN` and `.hN` for partia
 When the reset button is pressed, a pre-NMI interrupt is generated and a 500ms grace time is given before the console is reset (as the RCP must be in idle state before the NMI happens). It is now possible to register a handler for the pre-NMI interrupt via `register_RESET_handler()`. Moreover, for simpler use cases where it is sufficient to poll whether the reset button was pressed or not, it is possible to call `exception_reset_time()` that will return the number of ticks since the button was pressed (or 0 if it wasn't pressed).
 
 Some initial support has also be added to help leaving the RCP in idle state. For instance, the audio library will stop sending buffers to AI just before the NMI arrives, and the mixer library will also fade out the audio automatically during the 500ms grace time.
+
+### New `surface_t` structure
+
+Libdragon now defines [`surface_t`](https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
+
+This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
