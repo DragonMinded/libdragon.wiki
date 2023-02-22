@@ -85,4 +85,4 @@ This is a building block upon which the new rdpq library will build upon (in the
 
 Historically, both `dma_read` and `dma_write` constrain the provided PI addresses to the ROM address space, and this is impossible to change for backward compatibility.
 
-The new DMA APIs `dma_read_async` and `dma_write_async` (together with the raw counterparts: `dma_read_raw_async` and `dma_write_raw_asycn`) have been instead enhanced to work to the full address space, including for instance 64DD or SRAM.
+The newer DMA APIs `dma_read_async` and `dma_write_async` (together with the raw counterparts: `dma_read_raw_async` and `dma_write_raw_asycn`) have been instead enhanced to work to the full address space, including for instance 64DD or SRAM.
