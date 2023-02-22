@@ -45,3 +45,30 @@ This is an example configure a custom 444x240 resolution:
 Libdragon now defines [`surface_t`](https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
 
 This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
+
+### Improved syntax for RSP assembly
+
+RSP assembly syntax has been improved. It is now possible to reduce the number of arguments avoiding redundant ones, like in the following example where all lines produce the same instruction:
+
+```asm
+    vaddc $v01, $v01, $v02,e(0)
+    vaddc $v01, $v01, $v02
+    vaddc $v01, $v02,e(0)
+    vaddc $v01, $v02
+```
+
+Moreover, a new dot-based syntax has been added to element specifiers that is easier to write and read, more similar to GLSL shaders, and also more orthogonal in its usage across the different opcodes:
+
+```asm
+    vaddc $v01, $v02.e4      # Add the contents of lane 4 of $v02 to all lanes in $v01
+    vmov  $v01.e7, $v02.e1   # Move lane 1 of $v02 into lane 7 of $v01.
+```
+
+Expert users will notice that the syntax `.eN` always uniformly refers to a lane, even though it is ended differently in different opcodes. The equivalent version in SGI syntax for vmov would be:
+
+```asm
+    vaddc $v01, $v02[e4]
+    vmov  $v01[e15], $v02[e9]   # !!!
+```
+
+In addition to `.eN` to specify a lane, there is also `.qN` and `.hN` for partial broadcasts in math opcodes.
