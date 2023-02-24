@@ -16,12 +16,14 @@ To compress a binary file in libdragon format, a new tool (`mkasset`) is now ava
 
 ### New Mksprite and sprite API
 
-mksprite has been rewritten with many new features:
+[mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite) has been rewritten with many new features:
 
  * Convert PNG images in all texture formats (including palettized ones). 
  * Integrated with a best-in-class engine for color quantization (exoquant) so that it can handle generation of CI4/CI8 sprites from RGB PNGs with quality similar or superior to tools such as pngquant. 
  * Integrated generation of mip-map levels which are then bundled in the same `.sprite` file. 
  * Optional compression of sprite files via the new asset compression support.
+
+See also the [wiki guide to Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite).
 
 A new API has been added to help handling the (now more complex) sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/sprite.h).
 
