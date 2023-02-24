@@ -8,7 +8,7 @@ A `.sprite` is an image file that can contain:
  * (optional) a palette of colors
  * (optional) precalculated mipmap levels
 
-## Tutorial
+## Quick tutorial
 
 Running mksprite can be as easy as:
 
@@ -66,3 +66,61 @@ auto detected hslices: 40 (w=640/16)
 auto detected vslices: 25 (w=400/16)
 compressed: ./srtitle400.sprite (256584 -> 52378, ratio 20.4%)
 ```
+
+mksprite is also able to automatically generate mipmaps, even while quantizing:
+
+```
+$ mksprite --format CI4 --mipmap BOX --compress --verbose diamond0.png
+Converting: diamond0.png -> ./diamond0.sprite [fmt=CI4 tiles=0,0 mipmap=BOX dither=NONE]
+loaded diamond0.png (32x32, LCT_RGBA)
+mipmap: generated 16x16
+mipmap: generated 8x8
+mipmap: generated 4x4
+quantizing image(s) to 16 colors
+auto detected hslices: 2 (w=32/16)
+auto detected vslices: 2 (w=32/16)
+compressed: ./diamond0.sprite (784 -> 252, ratio 32.1%)
+```
+
+In this case, the input 32x32 RGBA image was automatically scaled multiple times to generate the various mipmaps, and then all the mipmaps were converted to a single 16 color palette through quantization. This is important as to achieve the better quality, the choice of colors should take all mipmap levels into account.
+
+## Command line options
+
+This is mksprite usage, that gives an overview of all options:
+
+```
+Usage: mksprite [flags] <input files...>
+
+Command-line flags:
+   -v/--verbose          Verbose output
+   -o/--output <dir>     Specify output directory (default: .)
+   -f/--format <fmt>     Specify output format (default: AUTO)
+   -t/--tiles  <w,h>     Specify single tile size (default: auto)
+   -m/--mipmap <algo>    Calculate mipmap levels using the specified algorithm (default: NONE)
+   -d/--dither <dither>  Dithering algorithm (default: NONE)
+   -c/--compress         Compress output files (using mksasset)
+   -d/--debug            Dump computed images (eg: mipmaps) as PNG files in output directory
+
+Supported formats: AUTO, RGBA32, RGBA16, CI8, I8, IA8, CI4, I4, IA4
+Supported mipmap algorithms: NONE (disable), BOX
+Supported dithering algorithms: NONE (disable), RANDOM, ORDERED.
+Note that dithering is only applied while quantizing an image.
+```
+
+All PNG files passed on the command line are converted separately, generating one `.sprite` file for each of them. By default, the `.sprite` file is generated in the current directory, but it is possible to change this via `-o/--output`.
+
+## Sprite formats
+
+This tables lists the formats supported by N64; for each one, it lists the PNG formats that are supported in input when using the `--format` option, and what kind of PNG must be supplied so that the format is autodetected by mksprite without an explicit `--format`.
+
+| N64 format  | Supported PNG formats | Autodetection |
+| ------------- | ------------- | ------------------ |
+| CI4  | LCT_PALETTE, LCT_RGB/LCT_RGBA (quantized)  | LCT_PALETTE with <= 16 actually used colors |
+| CI8  | LCT_PALETTE, LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE with > 16 actually used colors |
+| I4   | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY with bitdepth <= 4 |
+| I8   | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY with bitdepth > 4 |
+| IA4  | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth < 4 |
+| IA8  | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 4 and < 8 |
+| IA16 | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 8 |
+| RGBA16 | LCT_PALETTE, LCT_RGB/LCT_RGBA, LCT_GREY, LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
+| RGBA32 | LCT_PALETTE, LCT_RGB/LCT_RGBA, LCT_GREY, LCT_GREY_ALPHA | -- |
