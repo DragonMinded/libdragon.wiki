@@ -115,12 +115,12 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 
 | N64 format  | Supported PNG formats | Autodetection |
 | ------------- | ------------- | ------------------ |
-| CI4  | LCT_PALETTE, LCT_RGB/LCT_RGBA (quantized)  | LCT_PALETTE with <= 16 actually used colors |
-| CI8  | LCT_PALETTE, LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE with > 16 actually used colors |
-| I4   | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY with bitdepth <= 4 |
-| I8   | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY with bitdepth > 4 |
-| IA4  | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth < 4 |
-| IA8  | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 4 and < 8 |
-| IA16 | LCT_PALETTE (greyscaled), LCT_RGB/LCT_RGBA (greyscaled), LCT_GREY, LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 8 |
-| RGBA16 | LCT_PALETTE, LCT_RGB/LCT_RGBA, LCT_GREY, LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
-| RGBA32 | LCT_PALETTE, LCT_RGB/LCT_RGBA, LCT_GREY, LCT_GREY_ALPHA | -- |
+| CI4  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE with <= 16 actually used colors |
+| CI8  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE with > 16 actually used colors |
+| I4   | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY with bitdepth <= 4 |
+| I8   | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY with bitdepth > 4 |
+| IA4  | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth < 4 |
+| IA8  | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 4 and < 8 |
+| IA16 | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 8 |
+| RGBA16 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
+| RGBA32 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | -- |
