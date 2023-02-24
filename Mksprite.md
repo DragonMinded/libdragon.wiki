@@ -55,7 +55,7 @@ auto detected hslices: 40 (w=640/16)
 auto detected vslices: 25 (w=400/16)
 ```
 
-Moreover, mksprite also supports libdragon asset compression:
+Moreover, mksprite also supports libdragon asset compression. Compression ratio is usually similar or better than PNG compression.
 
 ```
 $ mksprite --format CI8 --dither ORDERED --compress --verbose ../srtitle400.png
