@@ -8,7 +8,16 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ### New Mksprite and sprite API
 
-mksprite has been rewritten to be able to convert images in all texture formats (including palettized ones), and a new API has been added to help handling the more complex sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/sprite.h).
+mksprite has been rewritten to be able to convert images in all texture formats (including palettized ones). It also integrates a best-in-class engine for color quantization (exoquant) so that it can handle generation of palettes from RGB PNGs with quality similar or superior to tools such as pngquant. Moreover, it also integrates generation of mip-map levels which are then bundled in the same `.sprite` file. 
+
+A new API has been added to help handling the (now more complex) sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/sprite.h).
+
+### Asset compression
+
+Libdragon now supports an "asset API" to load data files into memory from DragonFS with transparent compression. The chosen compression algorithm is LZH5 which has been benchmarked to provide better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. 
+
+The new asset API allows both to load the full file into memory in one go (`asset_load`), or to decompress it transparently while reading it from disk via a `FILE*` interface (`asset_fopen`). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively.
+
 
 ### RDPQ
 
