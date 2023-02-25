@@ -68,7 +68,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 These instructions work for Linux, macOS (Intel / Apple Silicon) and Windows with WSL2 or msys2.
 WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
-1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/libragon` or `export N64_INST=/usr/local`.
+1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/libdragon` or `export N64_INST=/usr/local`.
 2. If you are on macOS, make sure [homebrew](https://brew.sh) is installed.
 3. Make sure you have at least 7 GB of disk space available (notice that after build, only about 300 MB will be used, but during build a lot of space is required).
 4. Enter the `tools` directory and Run `./build-toolchain.sh`, let it build and install the toolchain. The process will take a while depending on your computer (1 hour is not unexpected).
