@@ -1,5 +1,7 @@
 # Mksprite
 
+**NOTE**: This documentation refers to mksprite in the unstable branch.
+
 Mksprite is libdragon's tool for converting images (such as textures or sprites) from the PNG format into a format compatible with Nintendo 64, saved on a file with the `.sprite` extension.
 
 A `.sprite` is an image file that can contain:
