@@ -1,4 +1,4 @@
-# Mksprite
+# Mksprite (unstable branch)
 
 **NOTE**: This documentation refers to mksprite in the unstable branch.
 
