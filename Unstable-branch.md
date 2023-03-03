@@ -12,7 +12,7 @@ Libdragon now supports an [asset API](https://github.com/DragonMinded/libdragon/
 
 The new asset API allows both to load the full file into memory in one go ([asset_load()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L65)), or to decompress it transparently while reading it from disk via a `FILE*` interface ([asset_fopen()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L81)). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively. The API is designed so that it's possible to either compress or not compress asset files, with no changes in application code.
 
-To compress a binary file in libdragon format, a new tool (`mkasset`) is now available, though transparent compression will also be integrated in existing conversion tools where it makes sense (eg: `mksprite`).
+To compress a binary file in libdragon format, a new tool (`mkasset`) is now available, though compression support will also be integrated in existing conversion tools where it makes sense to avoid having to change two different tools; for instance, `mksprite` now supports `--compress`, which is equivalent to running `mkasset` on the generated `.sprite` file.
 
 ### New Mksprite and sprite API
 
