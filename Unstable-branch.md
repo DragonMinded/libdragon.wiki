@@ -8,7 +8,7 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ### Asset compression
 
-Libdragon now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/unstable/include/asset.h) to load data files into memory from DragonFS with transparent compression. The chosen compression algorithm is LZH5 which has been benchmarked to provide better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. The whole system has been designed to transparently migrate to new algorithms in the future if needed.
+Libdragon now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/unstable/include/asset.h) to load data files into memory from DragonFS with transparent decompression. The chosen compression algorithm is LZH5 which has been benchmarked to provide better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. The whole system has been designed to transparently migrate to new algorithms in the future if needed.
 
 The new asset API allows both to load the full file into memory in one go ([asset_load()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L65)), or to decompress it transparently while reading it from disk via a `FILE*` interface ([asset_fopen()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L81)). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively. The API is designed so that it's possible to either compress or not compress asset files, with no changes in application code.
 
