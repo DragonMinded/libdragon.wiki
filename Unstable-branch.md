@@ -52,7 +52,7 @@ https://github.com/DragonMinded/libdragon/blob/unstable/examples/gldemo/gldemo.c
 
 Note that OpenGL 1.1 is still the "old style" or "legacy" way of OpenGL programming. If you are familiar with modern OpenGL you’ll know that it is all about programmable GLSL shaders which unfortunately cannot be implemented on N64 hardware. Therefore we chose version 1.1 because it fits the N64’s capabilities best. It is based on the “fixed function” pipeline, which implements [Goraud shading](https://en.wikipedia.org/wiki/Gouraud_shading). The feature set is very similar to what libultra’s official 3D pipeline offers.
 
-The implementation is based on rdpq and features a [full RSP T&L pipeline](https://github.com/DragonMinded/libdragon/blob/unstable/src/GL/rsp_gl_pipeline.S) which is the first open source 3D RSP ucode to be released. Moreover, a full CPU pipeline is also available, and is currently still the default. So if you test the GL implementation, you can activate the much faster RSP pipeline switching `RSP_PIPELINE` to `1` in [gl_constants.h](https://github.com/DragonMinded/libdragon/blob/unstable/src/GL/gl_constants.h#L136).
+The implementation is based on rdpq and features a [full RSP T&L pipeline](https://github.com/DragonMinded/libdragon/blob/unstable/src/GL/rsp_gl_pipeline.S) which is the first open source 3D RSP ucode to be released. Moreover, a full CPU pipeline is also available, and is automatically switched to whenever the current GL state is not supported by the RSP pipeline.
 
 [Sausage64](https://github.com/buu342/N64-Sausage64) is a third party project to handle sausage-link animations that supports libdragon. Besides this, we are currently lacking tools to import meshes, materials, etc.
 
