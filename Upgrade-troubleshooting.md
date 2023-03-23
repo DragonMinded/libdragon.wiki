@@ -71,6 +71,6 @@ ERROR: Invalid size argument: 256K; must be at least 1048576 bytes
 Smaller ROMs have compatibility problems with some flashcarts or emulators.
 ```
 
-The error is pretty much self-explaining: ROM files must be at least 1048576 (1MiB) (actually, they end up a bit bigger because of the header, but the command line argument must be at least `1M`). This happens because N64 official bootloader (aka IPL3) calculates a checksum of the first mebibyte of the ROM; providing a smaller ROMs means that different tools (flashcarts, emulators) might different on how the ROM is padded, causing problems during loading.
+The error is pretty much self-explanatory: ROM files must be at least 1048576 (1MiB) (actually, they end up a bit bigger because of the header, but the command line argument must be at least `1M`). This happens because N64 official bootloader (aka IPL3) calculates a checksum of the first mebibyte of the ROM; creating a smaller ROM means that different tools (flashcarts, emulators) might differ on how they internal pad the ROM, causing problems during loading. So even if the 256K ROM previously worked for you, it might not work for other people using other tools.
 
 Previous versions of n64tool didn't warn against this common error, while newer versions do. It is sufficient to change the Makefile to call `n64tool` specifying at least `1M` as size argument.
