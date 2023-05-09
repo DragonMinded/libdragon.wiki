@@ -55,7 +55,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Open the Start menu, search "Environment" to open the Control Panel in the Environment Variables window. Create a new variable with name `N64_INST` and set as value the path to the folder where you unpacked the toolchain **using forward slashes** (eg: `c:/n64-toolchain`). 
   3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. 
   4. Open a **MSYS2 MinGW x64** terminal (use the shortcut called like this), move to the directory where you unpacked libdragon (eg: `cd /c/Users/Foo/libdragon`).
-  5. Run `pacman -S base-devel mingw-w64-x86_64-gcc mingw-w64-x86_64-libpng git` to install the depedencies
+  5. Run `pacman -S base-devel mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-libpng git` to install the depedencies
   6. Run `./build.sh` to build and install libdragon.
 
 **Linux users**:
