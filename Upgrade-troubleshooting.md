@@ -74,3 +74,11 @@ Smaller ROMs have compatibility problems with some flashcarts or emulators.
 The error is pretty much self-explanatory: ROM files must be at least 1048576 (1MiB) (actually, they end up a bit bigger because of the header, but the command line argument must be at least `1M`). This happens because N64 official bootloader (aka IPL3) calculates a checksum of the first mebibyte of the ROM; creating a smaller ROM means that different tools (flashcarts, emulators) might differ on how they internal pad the ROM, causing problems during loading. So even if the 256K ROM previously worked for you, it might not work for other people using other tools.
 
 Previous versions of n64tool didn't warn against this common error, while newer versions do. It is sufficient to change the Makefile to call `n64tool` specifying at least `1M` as size argument.
+
+### UNFLoader errors out with "unknown data type"
+
+If you use `debugf()` to print logs through USB, and [UNFLoader](https://github.com/buu342/N64-UNFLoader) as host tool to display them, you might get this error after upgrading libdragon:
+
+![image](https://github.com/DragonMinded/libdragon/assets/1014109/c2aab460-3072-424a-8ae3-a735140d8535)
+
+This happens because libdragon is now using a newer USB protocol. You must upgrade UNFLoader too. The minimum supported version is currently 1.5, though you should probably upgrade to version 2 now.
