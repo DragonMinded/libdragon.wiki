@@ -99,7 +99,7 @@ The crash screen has also been rehauled and it is now a multi-page inspector off
 <img width="752" alt="Schermata 2022-12-26 alle 15 47 33" src="https://user-images.githubusercontent.com/1014109/214957173-4a18dfe6-61fc-47a2-9e7d-acd2c6145f12.png">
 
 
-### Overlays (DSO)
+### Dynamic libraries (DSO)
 
 It is now possible to create dynamic libraries (sometimes called "overlays") and load them at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
 
