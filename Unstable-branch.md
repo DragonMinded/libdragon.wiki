@@ -98,3 +98,20 @@ The crash screen has also been rehauled and it is now a multi-page inspector off
  
 <img width="752" alt="Schermata 2022-12-26 alle 15 47 33" src="https://user-images.githubusercontent.com/1014109/214957173-4a18dfe6-61fc-47a2-9e7d-acd2c6145f12.png">
 
+
+### Overlays (DSO)
+
+It is now possible to create dynamic libraries (sometimes called "overlays") and load them at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
+
+Dynamic libraries have the `.dso` extension, and can be loaded using the standard posix API `dlopen()`. Functions in the dynamic library can be accessed via `dlsym()` and then called through a normal function pointer. Moreover:
+
+ * All public (non-static) symbols in a dynamic library are accessible from the main binary via `dlsym()`. In ELF terms, all public symbols are visible.
+ * Dynamic library code can transparently call symbols in the main binary, such as libdragon itself, newlib, engine code, etc. No special provision is required, it is sufficient to just call the functions or access the variables. This makes it extremely easy to split existing code into a dynamic library, as no code changes are basically required.
+ * Dynamic libraries can also reference symbols in other dynamic libraries, assuming those were loaded first. For instance, if `a.dso` references a function in `b.dso`, it is necessary to load `b.dso` first, and only later load `a.dso`, otherwise an assert is hit. It is the responsibility of the programmer to assure that dynamic libraries are loaded in strict dependency order.
+ * DSO files can also be compressed, via asset compression just like any other data file, and they are automatically decompressed at load time.
+
+Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/unstable/examples/overlays.
+
+
+
+
