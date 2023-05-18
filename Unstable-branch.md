@@ -109,6 +109,8 @@ Dynamic libraries have the `.dso` extension, and can be loaded using the standar
  * Dynamic library code can transparently call symbols in the main binary, such as libdragon itself, newlib, engine code, etc. No special provision is required, it is sufficient to just call the functions or access the variables. This makes it extremely easy to split existing code into a dynamic library, as no code changes are basically required.
  * Dynamic libraries can also reference symbols in other dynamic libraries, assuming those were loaded first. For instance, if `a.dso` references a function in `b.dso`, it is necessary to load `b.dso` first, and only later load `a.dso`, otherwise an assert is hit. It is the responsibility of the programmer to assure that dynamic libraries are loaded in strict dependency order.
  * DSO files can also be compressed, via asset compression just like any other data file, and they are automatically decompressed at load time.
+ * The crash inspector features a new page that lists all loaded dynamic libraries, together with their current memory addresses.
+ * Stack traces and symbols are correctly resolved also across dynamic library boundaries.
 
 Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/unstable/examples/overlays.
 
