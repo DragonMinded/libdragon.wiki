@@ -103,7 +103,7 @@ Command-line flags:
    -c/--compress         Compress output files (using mksasset)
    -d/--debug            Dump computed images (eg: mipmaps) as PNG files in output directory
 
-Supported formats: AUTO, RGBA32, RGBA16, CI8, I8, IA8, CI4, I4, IA4
+Supported formats: AUTO, RGBA32, RGBA16, CI8, I8, IA8, CI4, I4, IA4, ZBUF
 Supported mipmap algorithms: NONE (disable), BOX
 Supported dithering algorithms: NONE (disable), RANDOM, ORDERED.
 Note that dithering is only applied while quantizing an image.
@@ -126,3 +126,10 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 | IA16 | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth >= 8 |
 | RGBA16 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
 | RGBA32 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | -- |
+| ZBUF | <li>LCT_GREY (8bpp or 16bpp) </li> | -- |
+
+### `ZBUF` format
+
+The special `ZBUF` format is used to create a sprite encoded in the same format of the RDP Z-Buffer (a custom 14-bit floating point format). This can be useful to preload the Z-Buffer with some precalculated values; for instance, it is useful to reproduce a 2D background which is intermexed with 3D models (like Final Fantasy 7, Resident Evil 2, etc.).
+
+The input image must be a greyscale PNG, where black is used for near pixels, and white for far pixels. Notice that the Z-Buffer has much more 8bpp of precision, so it is suggested to render the PNG with a depth of 16 bpp, to preserve information. 8-bit greyscale PNGs are accepted but the precision will be lower.
