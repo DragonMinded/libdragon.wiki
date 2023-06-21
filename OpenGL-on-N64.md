@@ -158,12 +158,9 @@ These are the main differences compared to `glTexImage2D`:
 
  * The input buffer is passed as a `surface_t`, which is Libdragon's data structure to define memory buffers used to store images.
  * There is no memory copy being performed nor change of ownership. OpenGL expected that the `surface_t` passed in will stay available during runtime. It is responsibility of the caller not to dispose the `surface_t`, as long as the texture object is being used.
- * The function accepts also an optional `rdpq_texparms_t` structure which can be used to configure texture parameters. This structure is defined in rdpq ([see definition]()) and allows to fully configure the RDP texture sampler, which is very peculiar; just to make an example, the RDP allows to configure a texture that wraps for 2.5 times (two times and a half!) and then clamps. This kind of functionality is not exposed via the OpenGL API (which limits to the basic clamp vs wrap), but can instead be defined via `rdpq_texparms_t`.
+ * The function accepts also an optional `rdpq_texparms_t` structure which can be used to configure the texture sampler parameters. See below for more information.
 
-This function must be called one time per each mipmap level, specifying the mipmap level in the parameter `level`. If `texparms` is NULL, the texture sampler will be configured according to the standard OpenGL API (`glTexParameteri()`), that must be configure **before** calling `glSurfaceTexImageN64()`. 
-
-**NOTE**: if you provide your own `rdpq_texparms_t` parameters and want to upload multiple mipmaps, make sure to also update the scaling factor (fields `.s.scale_log` and `.t.scale_log`), increasing it by 1 for each subsequent level.
-
+This function must be called one time per each mipmap level, specifying the mipmap level in the parameter `level`. 
 
 ## Texture sampler
 
@@ -199,6 +196,8 @@ The first two fields are for very specific cases and can be generally ignored wh
 In this case, we are configuring the `s` coordinate (horizontal) to repeat two and a half time before starting to clamp. Moreover the texture will be translated by 8 texels to the left (just as if all `s` coordinates in all vertices were added to `8`). On the `t` coordinate (vertical) instead, the texture will repeat infinite times, mirroring at each repetition.
 
 Notice the usage of C99 designated initializers, which are more readable and guarantee that all other fields are left to 0 (which is designed to be a good default for all the fields).
+
+**NOTE**: if you use `glTexSurfaceImageN64` to upload mipmaps one by one, and provide your own `rdpq_texparms_t` parameters, make sure to also update the scaling factor (fields `.s.scale_log` and `.t.scale_log`), increasing it by 1 for each subsequent level.
 
 ## Texture sampler via mksprite
 
