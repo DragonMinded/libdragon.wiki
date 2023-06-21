@@ -138,7 +138,7 @@ Then, at runtime, we can load the texture like this:
     GLuint twall;
     glGenTextures(1, &twall);
 
-    // Configure the texture
+    // Configure the texture, including all mipmaps
     glBindTexture(GL_TEXTURE_2D, wall);
     glSpriteTextureN64(GL_TEXTURE_2D, wall, NULL);
 ```
@@ -152,7 +152,9 @@ See below for the usage of the third parameter (`rdpq_texparms_t*`) to configure
 void glSurfaceTexImageN64(GLenum target, GLint level, surface_t *surface, rdpq_texparms_t *texparms);
 ```
 
-This function is similar to `glTexImage2D` but some important differences:
+While `glSpriteTextureN64` allows to configure the whole texture object in one go (all images for all mimaps), `glSurfaceTexImageN64`  is more similar to `glTexImage2D` and allows to configure one image at a time. Thus, it is a lower-level function which is probably more useful while porting existing code bases that do not use `.sprite` files.
+
+These are the main differences compared to `glTexImage2D`:
 
  * The input buffer is passed as a `surface_t`, which is Libdragon's data structure to define memory buffers used to store images.
  * There is no memory copy being performed nor change of ownership. OpenGL expected that the `surface_t` passed in will stay available during runtime. It is responsibility of the caller not to dispose the `surface_t`, as long as the texture object is being used.
