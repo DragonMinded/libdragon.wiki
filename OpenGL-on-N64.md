@@ -18,8 +18,56 @@ We also create two N64-specific extensions:
  * `GL_N64_surface_image`: this allows to define textures using libdragon's `surface_t` and `sprite_t` objects.
  * `GL_N64_RDPQ_interop`: this allows to mix-match OpenGL and the lower-level, native rdpq API in two specific areas (material definition and texturing).
 
-## Overview of an OpenGL main loop
+## Overview of an OpenGL render loop
 
+OpenGL itself does not define a way to initialize the context, and that is instead normally left to other libraries (like SDL, GLUT, etc.). In our case, we use the rest of libdragon itself to configure the context.
+
+This is some pseudo-code to achieve a working libdragon context, please refer to the gldemo examples for a fully working sample.
+
+```C
+    // Initialize 320x240x16, triple buffering.
+    // NOTE: anti-alias will only be active if activated later in GL.
+    display_init(RESOLUTION_320x240, DEPTH_16_BPP, 3, GAMMA_NONE, ANTIALIAS_RESAMPLE_FETCH_ALWAYS);
+ 
+    // Allocate a buffer that will be used as Z-Buffer.
+    surface_t zbuffer = surface_alloc(FMT_IA16, 320, 240);
+
+    // Initialize OpenGL
+    gl_init();
+
+    // Main loop
+    while (1) {
+        // Acquire a framebuffer. Wait until it's available.
+        surface_t *fb = display_get();
+
+        // Attach RDP to the framebuffer and the Z-Buffer.
+        // From now on, the RDP will draw to the specified buffer(s).
+        rdpq_attach(fb, &zbuffer);
+
+        // Just as an example, use rdpq to fill half of the screen with the green color.
+        // This is just to show that you can now issue rdpq commands.
+        rdpq_set_mode_fill(RGBA32(0, 255, 0, 255));
+        rdpq_fill_rectangle(0, 0, 320, 120);
+
+        // Enter the OpenGL context. From now on, you can start using OpenGL
+        // and you must NOT use rdpq to avoid conflicts.
+        gl_context_begin();
+        
+        // Fill the other half of the screen, using OpenGL
+        glScissor(0, 120, 320, 240);
+        glClearColor(0, 0, 1, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        
+        // Close the OpenGL context. You can open/close the context as many times as
+        // required. Now that the context is closed, you can call rdpq again.
+        gl_context_end();
+
+        // Detach RDP from the current attached buffer *and* flip it on the screen
+        // as soon as it's ready. This call is non-blocking, so the RSP/RDP might continue
+        // processing the issued commands in background.
+        rdpq_detach_show();
+    }
+```
 
 ## How to efficiently draw a mesh
 
@@ -73,7 +121,7 @@ If you try to use an ID not allocated via `glGen*` functions, you will get an er
 
 ## Texture limits
 
-Nintendo 64 supports rectangular textures. Width and height can be of any size when the texture is clamped. When using wrapping, instead, the texture size must be a power of two in the direction(s) in which wrapping is active.
+N64 supports both square and rectangular textures. Width and height can be of any size when the texture is clamped. When using wrapping, instead, the texture size must be a power of two in the direction(s) in which wrapping is active.
 
 In general, each texture (including all mipmaps, if present) must fit into TMEM, which is only 4096 bytes. This table shows the limits fo textures without mipmaps:
 
@@ -113,7 +161,7 @@ This is the highest level texture creation function, and the easiest to use. It 
 For instance, this is how to manually convert a texture to a `.sprite`.
 
 ```
-$ $N64_INST/bin/mksprite --format CI4 --mipmap BOX diamond.png --verbose --compress --mipmap BOX --format CI4 circle0.png
+$ $N64_INST/bin/mksprite --verbose --compress --mipmap BOX --format CI4 circle0.png
 Converting: circle0.png -> ./circle0.sprite [fmt=CI4 tiles=0,0 mipmap=BOX dither=NONE]
 loading image: circle0.png
 loaded circle0.png (32x32, LCT_RGBA)
@@ -132,15 +180,15 @@ Then, at runtime, we can load the texture like this:
 
 ```C
     // Load the sprite from ROM (decompressing it transparently if it is compressed)
-    sprite_t *wall = sprite_load("rom:/wall.sprite");
+    sprite_t *circle = sprite_load("rom:/circle0.sprite");
     
     // Allocate texture object ID
-    GLuint twall;
-    glGenTextures(1, &twall);
+    GLuint tcircle;
+    glGenTextures(1, & tcircle);
 
     // Configure the texture, including all mipmaps
-    glBindTexture(GL_TEXTURE_2D, wall);
-    glSpriteTextureN64(GL_TEXTURE_2D, wall, NULL);
+    glBindTexture(GL_TEXTURE_2D, tcircle);
+    glSpriteTextureN64(GL_TEXTURE_2D, circle, NULL);
 ```
 
 See below for the usage of the third parameter (`rdpq_texparms_t*`) to configure the texture sampler.
@@ -210,7 +258,7 @@ Sampling flags:
    --texparms <x,x,s,s,r,r,m,m>  Sampling parameters (different for S/T)
 ```
 
-The four parameters `x,s,r,m` corresponds respectively to the fields `translate`, `scale_log, `repeats`, `mirror` of the `rdpq_texparms_t` structure. There are two accepted syntax: the first one can be used when the sampler must be configured both horizontally and vertically in the same way; the second instead can be used when the configuration is different.
+The four parameters `x,s,r,m` corresponds respectively to the fields `translate`, `scale_log`, `repeats`, `mirror` of the `rdpq_texparms_t` structure. There are two accepted syntax: the first one can be used when the sampler must be configured both horizontally and vertically in the same way; the second instead can be used when the configuration is different.
 
 This example embeds within the sprite file the same configuration shown in the above example:
 
