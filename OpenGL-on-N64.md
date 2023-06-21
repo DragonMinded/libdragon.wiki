@@ -77,13 +77,12 @@ Nintendo 64 supports rectangular textures. Width and height can be of any size w
 
 In general, each texture (including all mipmaps, if present) must fit into TMEM, which is only 4096 bytes. This table shows the limits fo textures without mipmaps:
 
-| Format | Limit (square) | | Limit (texels) | Description
--------------------------------------------------------------
-| RGBA16 | 44x44 | 2048 | 16-bit texels, only 1 bit of alpha.
-| RGBA32 | 32x32 | 1024 | 32-bit texels
-| CI8    | 44x44 | 2048 | 256 colors, with palette
-| CI4    | 64x64 | 4096 | 16 colors, with palette
--------------------------------------------------------------
+| Format | Limit (square) | Limit (texels) | Description |
+| ------ | ----- | ---- | -------------------------------------------- |
+| RGBA16 | 44x44 | 2048 | 16-bit texels, only 1 bit of alpha. |
+| RGBA32 | 32x32 | 1024 | 32-bit texels |
+| CI8    | 44x44 | 2048 | 256 colors, with palette |
+| CI4    | 64x64 | 4096 | 16 colors, with palette |
 
 ## Texture loading
 
