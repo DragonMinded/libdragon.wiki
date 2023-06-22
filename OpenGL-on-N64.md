@@ -10,6 +10,7 @@ Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2 (specif
  * `GL_EXT_packed_pixels`
  * `GL_ARB_vertex_buffer_object`
  * `GL_ARB_texture_mirrored_repeat`. You can use `glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT_ARB)` to activate mirrored wrapping.
+ * `GL_ARB_texture_non_power_of_two`. You can use textures of any size, including sizes which are not powers of two. Notice that this is allowed only on clamped textures though, because of a hardware limit of the RDP.
  * `GL_ARB_vertex_array_object` 
  * `GL_ARB_matrix_palette`. This can be used to implement rigid skinning.
 
