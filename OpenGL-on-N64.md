@@ -8,7 +8,7 @@ Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2 (specif
 
  * `GL_ARB_multisample`. Use to activate the RDP/VI antialias, via `glEnable(GL_MULTISAMPLE_ARB)`.
  * `GL_EXT_packed_pixels`
- * `GL_ARB_vertex_buffer_object`
+ * `GL_ARB_vertex_buffer_object`. Implement VBOs (vertex buffer objects). This is mostly useful to help porting existing code, rather than for native N64 code (see below).
  * `GL_ARB_texture_mirrored_repeat`. You can use `glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT_ARB)` to activate mirrored wrapping.
  * `GL_ARB_texture_non_power_of_two`. You can use textures of any size, including sizes which are not powers of two. Notice that this is allowed only on clamped textures though, because of a hardware limit of the RDP.
  * `GL_ARB_vertex_array_object` 
@@ -72,6 +72,97 @@ This is some pseudo-code to achieve a working libdragon context, please refer to
 
 ## How to efficiently draw a mesh
 
+### Draw calls
+
+OpenGL on N64 supports 4 different ways of drawing triangles:
+
+ * Immediate mode: `glBegin()` + `glVertex()` + `glEnd()`
+ * Using `glDrawArrays()` and providing a vertex array
+ * Using `glDrawElements()` and providing both a vertex array and an array of indices
+ * Using VBOs (vertex buffer objects) to store vertices and/or indices
+
+At the moment, the suggested way to draw a mesh is to use `glDrawElements()` and record the whole mesh/sub-mesh drawing sequence in a display list. This section details why.
+
+### Vertex cache
+
+OpenGL automatically manages an internal vertex cache of 32 vertices, using the LRU cache eviction strategy. This means that if a polygon happens to reuse a vertex that was recently used by another polygon, it will not be necessary to transform the vertex again. Usage of the cache is automatic and transparent to the application.
+
+Notice that the cache is used only when OpenGL explicitly knows that a vertex is being reused: for instance, when using indices (via `glDrawElements`) or triangle fans/strips (via `glDrawArrays`). No attempt is made to use the cache when vertices are submitted via immediate mode (`glBegin()` + `glEnd()`) or in triangle lists (`glDrawArrays(GL_TRIANGLES, ...)`). In that case, each submitted vertex is considered a new one even if it happens to be a duplication of a previous one.
+
+To make better use of the vertex cache, make sure to sort triangles in a cache friendly way. There are several algorithms like [Forsyth's](https://tomforsyth1000.github.io/papers/fast_vert_cache_opt.html) that can be used in your asset pipeline. OpenGL itself does not attempt to reorder triangles submitted in a draw call.
+
+### Display lists
+
+OpenGL has a concept of "display list", which allows to record a sequence of commands, and later replay it. This is an example of display list creation:
+
+```C
+   // Allocate one display list.
+   GLuint dl_cube = glGenLists(1);
+
+   // Start recording ("compiling") the display list
+   glNewList(dl_cube, GL_COMPILE);
+
+   // Configure material
+   glEnable(GL_COLOR_MATERIAL);
+   glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
+
+   // Configure vertex arrays with the various vertex components
+   glEnableClientState(GL_VERTEX_ARRAY);
+   glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+   glEnableClientState(GL_NORMAL_ARRAY);
+   glEnableClientState(GL_COLOR_ARRAY);
+
+   glVertexPointer(3, GL_FLOAT, sizeof(vertex_t), (void*)(0*sizeof(float) + (void*)cube_vertices));
+   glTexCoordPointer(2, GL_FLOAT, sizeof(vertex_t), (void*)(3*sizeof(float) + (void*)cube_vertices));
+   glNormalPointer(GL_FLOAT, sizeof(vertex_t), (void*)(5*sizeof(float) + (void*)cube_vertices));
+   glColorPointer(4, GL_UNSIGNED_BYTE, sizeof(vertex_t), (void*)(8*sizeof(float) + (void*)cube_vertices));
+
+   // Draw the cube
+   glDrawElements(GL_TRIANGLES, sizeof(cube_indices) / sizeof(uint16_t), GL_UNSIGNED_SHORT, cube_indices);
+
+   // Disable vertex arrays
+   glDisableClientState(GL_VERTEX_ARRAY);
+   glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+   glDisableClientState(GL_NORMAL_ARRAY);
+   glDisableClientState(GL_COLOR_ARRAY);
+
+   // Disable material
+   glDisable(GL_COLOR_MATERIAL);
+
+   // Terminate display list recording
+   glEndList()
+```
+
+and this is how you would later use it to draw that mesh:
+
+```C
+    // Setup some transformation for the cube
+    glPushMatrix();
+    glRotatef(rotation*0.23f, 1, 0, 0);
+    glRotatef(rotation*0.98f, 0, 0, 1);
+    glRotatef(rotation*1.71f, 0, 1, 0);
+
+    // Draw the cube, replaying the display list
+    glCallList(dl_cube);
+
+    glPopMatrix();
+```
+ 
+The fundamental advantage is that, in our OpenGL implementations, display lists are compiled as an **optimized sequence of RSP commands**. This means that replaying a display list can be done with basically zero CPU usage: the CPU just tells the RSP to run a sequence of commands stored at some address in memory. 
+
+It is important to notice that the whole OpenGL implementation on N64 has been **carefully designed and optimized for display list usage**, to maximize the benefits: this means that it is strongly suggested to use them as much as possible.
+
+Just to give an example, this is a list of things that are optimal when using display lists:
+
+ * Internally, vertices must be converted to fixed point, as RSP does not have a floating point unit. This conversion normally happens as part of the draw call (eg: `glDrawElements()`), so any time the mesh is drawn. Instead, when using display lists, the conversion is only done once: the compiled display list in fact contains a copy of the vertices in fixed point format. In fact, once you created the display list, you could even dispose the original vertex array if you don't need it anymore for other tasks.
+ * OpenGL support a flexible vertex format: you can enable / disable vertex components for each draw call, and each vertex component can be at a different position in the vertex structure (or even in different arrays). To handle this flexibility with the maximum performance, our OpenGL implementation synthesizes a fragment of RSP code called "vertex loader" (with a process similar to JITs). When using display lists, the vertex loader is created only once and saved into the display list.
+ * As explained above, OpenGL handles a vertex cache to avoid transforming shared vertices twice. To do so, any time a new triangle is processed, it has to lookup the cache to check if each of the three vertices is still available there. When using display lists, all the cache lookups are done only at compilation time: the display list in fact already records for each triangle whether each vertex has been pre-transformed or not, and where in the cache it is stored.
+
+### VBOs
+
+The extension `GL_ARB_vertex_buffer_object` introduces the concept of VBOs (vertex buffer objects) that allow to store vertices and indices in the GPU memory. This is different from `glDrawArray()` / `glDrawElements()` that use standard vertex arrays, which are stored in RAM. Since N64 has a UMA architecture, there is no "GPU memory" where vertices or indices should be stored, and in fact they are implemented as OpenGL-managed buffers in RAM. Basically, right now, VBOs cause an additional copy of data without providing any real advantage. 
+
+For new code using OpenGL (rather than porting of existing code), VBOs should be avoided.
 
 ## Object allocations
 
