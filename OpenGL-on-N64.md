@@ -14,6 +14,8 @@ Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2. We als
  * `GL_ARB_vertex_array_object` 
  * `GL_ARB_matrix_palette`. This can be used to implement rigid skinning.
 
+Available extensions can be used directly, as the functions are simply declared in the global namespace (there is no need for a `dlsym`-like approach to access them).
+
 We also create two N64-specific extensions:
 
  * `GL_N64_surface_image`: this allows to define textures using libdragon's `surface_t` and `sprite_t` objects.
