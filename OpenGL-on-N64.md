@@ -408,7 +408,7 @@ There is currently no way to disable the CPU pipeline, nor there is a way to for
 
 **NOTE**: display lists are not available when using the CPU pipeline. So for instance at the moment you cannot record a display list drawing a mesh lighted with a spotlight. 
 
-### Unsupported functions
+## Unsupported functions
 
 The following functions are not supported by OpenGL on N64:
 
