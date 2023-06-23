@@ -47,7 +47,7 @@ New advanced RDP programming library. This is a very large new subsystem that of
 
 Libdragon unstable contains a full OpenGL 1.1 implementation, with some extensions and additions (include VBOs that are formally part of OpenGL 1.2). This is also similar to OpenGL ES 2.0.
 
-Have a look at the gldemo example:
+Read the [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64) documentation for more details. Have a look also at the gldemo example:
 https://github.com/DragonMinded/libdragon/blob/unstable/examples/gldemo/gldemo.c
 
 Note that OpenGL 1.1 is still the "old style" or "legacy" way of OpenGL programming. If you are familiar with modern OpenGL you’ll know that it is all about programmable GLSL shaders which unfortunately cannot be implemented on N64 hardware. Therefore we chose version 1.1 because it fits the N64’s capabilities best. It is based on the “fixed function” pipeline, which implements [Goraud shading](https://en.wikipedia.org/wiki/Gouraud_shading). The feature set is very similar to what libultra’s official 3D pipeline offers.
