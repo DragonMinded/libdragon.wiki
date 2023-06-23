@@ -415,6 +415,6 @@ There is currently no way to disable the CPU pipeline, nor there is a way to for
 The following functions are not supported by OpenGL on N64:
 
  * `glGet*` functions. These are currently not implemented. Notice that, even when they are implemented, they will be very slow as they would require a full sync (just like calling `glFinish`) which would remove the important parallelism between CPU, RSP, and RDP. We would probably like to implement them at some point, to help porting existing code, but their usage should be strongly avoided for new code.
- * `glSubTexImage2D`
+ * `glTexSubImage2D`
 
 Unsupported functions are simply not declared, so you will get a compilation error if you try to call them.
