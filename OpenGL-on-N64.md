@@ -4,7 +4,7 @@ This is not an OpenGL guide. Reading this page requires some previous knowledge 
 
 ## Implemented extensions
 
-Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2 (specifically, VBOs). We also implement the following extensions:
+Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2. We also implement the following extensions:
 
  * `GL_ARB_multisample`. Use to activate the RDP/VI antialias, via `glEnable(GL_MULTISAMPLE_ARB)`.
  * `GL_EXT_packed_pixels`
