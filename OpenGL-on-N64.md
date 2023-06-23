@@ -376,3 +376,42 @@ In fact, the semantic of passing `NULL` to `glSpriteTextureN64` is as follows:
  * If the sprite contains embedded parameters, use those.
  * Otherwise, if the user called `glTexParameteri` with values `GL_TEXTURE_WRAP_S`/`GL_TEXTURE_WRAP_T` on the texture object before calling `glSpriteTextureN64`, use those configurations.
  * Otherwise, fallback to OpenGL default which is making an infinite non-mirrored wrapping on both axis.
+
+## CPU and RSP usage
+
+It might be useful to understand the overall architecture of the OpenGL implementation with respect to hardware resources (specifically, CPU, RSP and RDP), to create a mental model of what happens when you run OpenGL functions. The implementation is based on libdragon's rspq and rdpq libraries, so for a better in-depth study please refer to the respective documentations (in rspq.h and rdpq.h).
+
+Most OpenGL functions, when run on the CPU, ends up creating one or more "commands" for the RSP to run. The commands are not run synchronously: the CPU only enqueues them for execution, by writing them into a ring buffer (similar to a work queue). The RSP runs in parallel to the CPU and constantly polls this work queue; as soon as commands are available, it starts running them. The RSP is very efficient to do 3D math computations, so it will take care of all matrix stacks, plus the full transform and lighting (T&L) CPU, that transforms each vertex, calculates lighting, assemble the final polygon, clip it onto the viewport, and hands it over the RDP for rasterization. In a similar fashion, the RSP just enqueues triangles (or render mode changes) as commands for the RDP into a ring buffer, again in RAM; the RDP will constantly fetches these commands (via DMA) and executes them in parallel to RSP (and CPU).
+
+The main takeaway is then that OpenGL functions are "non blocking", and just schedules work to the done. When, mainly for debugging reasons, you absolutely want to wait until the RSP and the RDP have finished executing whatever was scheduled, you can use `glFinish()`.
+
+### Pipelines
+
+The OpenGL implementation ships with two identical T&L pipeline implementations: one that runs on RSP (which is the faster one) and one that runs on the CPU. In general, OpenGL will run draw calls using the RSP pipeline as it is the most efficient, but it currently does not implement 100% of the supported features. When the user requests a feature that is not available on the RSP pipeline, OpenGL will fallback to the CPU implementation (which is instead complete), just for the draw calls that require those features. Switching between CPU and RSP pipeline does not carry any overhead, nor it creates syncing problem: it is completely transparent to the ruling application, if not for the performance impact.
+
+In the cases in which the CPU pipeline is triggered, a message is emitted on the debug spew (once):
+
+```
+GL WARNING: The CPU pipeline is being used because a feature is enabled that is not supported on RSP: <feature>
+```
+
+The CPU pipeline is several times slower than the RSP pipeline, but it can be still a reasonable fallback for a small subset of polygons in the scene. The list of features currently unimplemented on RSP (and that will thus cause a fallback on the CPU) are:
+
+ * Lines
+ * Points
+ * Texture mapping generation with spherical mapping
+ * Flat shading
+ * Spotlights
+ * Specular material
+
+There is currently no way to disable the CPU pipeline, nor there is a way to force it even if not necessary. In the future, we plan to explore using the CPU pipeline when the RSP is saturated, as a way to process more polygons than then RSP alone can process.
+
+**NOTE**: display lists are not available when using the CPU pipeline. So for instance at the moment you cannot record a display list drawing a mesh lighted with a spotlight. 
+
+### Unsupported functions
+
+The following functions are not supported by OpenGL on N64:
+
+ * `glGet*` functions. These are currently not implemented. Notice that, even when they are implemented, they will be very slow as they would require a full sync (just like calling `glFinish`) which would remove the important parallelism between CPU, RSP, and RDP. We would probably like to implement them at some point, to help porting existing code, but their usage should be strongly avoided for new code.
+ * `glSubTexImage2D`
+
