@@ -18,6 +18,24 @@ This happens fully automatic on recompilation after updating libdragon, provided
 
 It is also possible to manually print a stack trace from a certain calling point using the new [`debug_backtrace()`](https://libdragon.dev/ref/debug_8h.html#a48a47644097877a8b22a70951445524d) function.
 
+### Improved compatibility of SD card support
+
+Libdragon's debug library allows to read and write files to SD cards supported by flashcarts, through a simple file-based API (`fopen("sd:/file.txt", "w")`). The support has been greatly enhanced in compatibility thanks to the integration of [libcart](https://github.com/devwizard64/libcart/tree/main). SD support is now available on:
+
+ * 64Drive HW1 and HW2
+ * EverDrive-64 V1, V2, V2.5, V3, X7 and X5
+ * ED64Plus / Super 64
+ * SummerCart64
+
+### Improved USB debugging library
+
+Libdragon's [vendored usb library](https://github.com/buu342/N64-UNFLoader/tree/master/USB%2BDebug%20Library) has been upgraded to the latest version, which offers better performance and supports connection / disconnection of the host tool, to ease debugging. If you are using UNFLoader to see the `debugf()` logs from libdragon, make sure to upgrade it to the latest version.
+
+### Separate prefix for the toolchain
+
+It is now possible to install the toolchain in a different prefix from libdragon itself. Use `$N64_GCCPREFIX` to specify the prefix for the toolchain, while leaving `$N64_INST` pointing to libdragon installation directory. If `$N64_GCCPREFIX` is not defined, it will default to `$N64_INST`.
+
+
 ## 2023 Q1
 
 ### Support for usage of `fatfs`
