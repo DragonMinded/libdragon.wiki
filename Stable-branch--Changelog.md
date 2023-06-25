@@ -2,6 +2,20 @@
 
 This pages lists all main features that have been merge to the stable branch (`trunk`), and is updated quarterly. If you want to see the upcoming features, have a look at the [unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch) which is where features are developed and stabilized.
 
+## 2023 Q2
+
+### Stack traces on crashes and interactive crash inspector
+
+In case of any crash (unhandled MIPS exceptions, unhandled C++ exceptions) or assertion, you will automatically be shown a full stack trace (include source code file names and lines). This is very useful to quickly pinpoint the reason for the crash.
+
+<img width="752" alt="Schermata 2022-12-26 alle 15 55 22" src="https://user-images.githubusercontent.com/1014109/214957054-630276e3-5f6f-4753-b344-7ec2859bdbf2.png">
+
+The crash screen has also been rehauled and it is now a multi-page inspector offering also a builtin disassembler, in addition to register dumps:
+ 
+<img width="752" alt="Schermata 2022-12-26 alle 15 47 33" src="https://user-images.githubusercontent.com/1014109/214957173-4a18dfe6-61fc-47a2-9e7d-acd2c6145f12.png">
+
+This happens fully automatic on recompilation after updating libdragon, provided that you use a n64.mk-based Makefile.
+
 ## 2023 Q1
 
 ### Support for usage of `fatfs`
