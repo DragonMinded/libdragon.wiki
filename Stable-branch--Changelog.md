@@ -16,6 +16,8 @@ The crash screen has also been rehauled and it is now a multi-page inspector off
 
 This happens fully automatic on recompilation after updating libdragon, provided that you use a n64.mk-based Makefile.
 
+It is also possible to manually print a stack trace from a certain calling point using the new [`debug_backtrace()`](https://libdragon.dev/ref/debug_8h.html#a48a47644097877a8b22a70951445524d) function.
+
 ## 2023 Q1
 
 ### Support for usage of `fatfs`
