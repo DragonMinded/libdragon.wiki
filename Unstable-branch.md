@@ -82,23 +82,6 @@ Screenshots of a ROM playing the Big Buck Bunny video with libdragon MPEG-1 play
 <img width="280" alt="Schermata_2022-10-17_alle_18 17 50" src="https://user-images.githubusercontent.com/1014109/214957564-4a280030-ed18-47dd-9744-64bb097df8fe.png">
 
 
-
-
-
-
-
-
-### Stack traces on crashes
-
-When compiling code using the unstable branch, you will automatically be shown a full stack trace (include source code file names and lines) in case of any crash or assertion. This is very useful to quickly pinpoint the reason for the crash.
-
-<img width="752" alt="Schermata 2022-12-26 alle 15 55 22" src="https://user-images.githubusercontent.com/1014109/214957054-630276e3-5f6f-4753-b344-7ec2859bdbf2.png">
-
-The crash screen has also been rehauled and it is now a multi-page inspector offering also a builtin disassembler, in addition to register dumps:
- 
-<img width="752" alt="Schermata 2022-12-26 alle 15 47 33" src="https://user-images.githubusercontent.com/1014109/214957173-4a18dfe6-61fc-47a2-9e7d-acd2c6145f12.png">
-
-
 ### Dynamic libraries (DSO)
 
 It is now possible to create dynamic libraries (sometimes called "overlays") and load them at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
