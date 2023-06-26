@@ -2,9 +2,27 @@ This documents highlights how to best use OpenGL on Nintendo 64 via the libdrago
 
 This is not an OpenGL guide. Reading this page requires some previous knowledge of classic OpenGL programming, as it only underlines specific optimizations or tricks required for maximum performance on Nintendo 64.
 
+## Features
+
+Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2. In particular:
+
+ * Two rendering pipelines: "RSP", which is the production-ready pipeline, and "CPU", which is the reference implementation that can still be useful to increase the total throughput by supplementing the RSP one.
+ * Primitives: triangles (list, strips, fans), lines, points.
+ * OpenGL matrix stack, fully RSP accelerated
+ * Vertices: following OpenGL, we support a completely flexible vertex format. You can define as many components as you need through vertex arrays, and support both SoA and AoS layout.
+ * Support for rigid skinning of meshes (via the `GL_ARB_matrix_palette` extension).
+ * Textures: through a N64 specific extension (`GL_N64_surface_image`), we basically support the full set of RDP texture features on OpenGL, which includes: all texture formats, all sampling parameters, all filtering types.
+ * Materials and lights: we implement the standard OpenGL material (ambient, diffuse, specular, emissive, shininess). We also support directional, point and spot lights. **NOTE:** currently, specular materials and spotlights are not RSP accelerated, see below for more information.
+ * Possibility of using the native `rdpq` library to define materials using the whole set of RDP features (eg: custom color combiner). This is done via the `GL_N64_RDPQ_interop` extension.
+ * Support for all the standard rendering features: blending modes, fogging, z-buffering, alpha-testing.
+ * Texture coordinate generation: linear, eye-linear, spherical
+
+
+
+
 ## Implemented extensions
 
-Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2. We also implement the following extensions:
+We also implement the following extensions:
 
  * `GL_ARB_multisample`. Use to activate the RDP/VI antialias, via `glEnable(GL_MULTISAMPLE_ARB)`.
  * `GL_EXT_packed_pixels`
