@@ -24,7 +24,7 @@ Currently, we implement most of OpenGL 1.1, plus some bits of OpenGL 1.2. In par
 
 We also implement the following extensions:
 
- * `GL_ARB_multisample`. Use to activate the RDP/VI antialias, via `glEnable(GL_MULTISAMPLE_ARB)`.
+ * `GL_ARB_multisample`. Use to activate the RDP/VI antialias, via `glEnable(GL_MULTISAMPLE_ARB)`. Also see the proprietary extension `GL_N64_reduced_aliasing` to check how to switch between the two different antialias mode RDP supports (reduced and standard).
  * `GL_EXT_packed_pixels`
  * `GL_ARB_vertex_buffer_object`. Implement VBOs (vertex buffer objects). This is mostly useful to help porting existing code, rather than for native N64 code (see below).
  * `GL_ARB_texture_mirrored_repeat`. You can use `glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT_ARB)` to activate mirrored wrapping.
@@ -36,6 +36,8 @@ We also create two N64-specific extensions:
 
  * `GL_N64_surface_image`: this allows to define textures using libdragon's `surface_t` and `sprite_t` objects.
  * `GL_N64_RDPQ_interop`: this allows to mix-match OpenGL and the lower-level, native rdpq API in two specific areas (material definition and texturing).
+ * `GL_N64_half_fixed_point`: this allows vertex arrays to provide values in 16-bit fixed point with configurable precision.
+ * `GL_N64_reduced_aliasing`: this allows to configure the quality of anti-aliasing between reduced (`RA`) and standard (`AA`). Default is reduced; you can switch to the slower standard mode with `glHint(GL_MULTISAMPLE_HINT_N64, GL_NICEST)`.
 
 Available extensions can be used directly, as the functions are simply declared in the global namespace (there is no need for a `dlsym`-like approach to access them).
 
