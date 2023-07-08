@@ -37,7 +37,7 @@ We also create two N64-specific extensions:
  * `GL_N64_surface_image`: this allows to define textures using libdragon's `surface_t` and `sprite_t` objects.
  * `GL_N64_RDPQ_interop`: this allows to mix-match OpenGL and the lower-level, native rdpq API in two specific areas (material definition and texturing).
  * `GL_N64_half_fixed_point`: this allows vertex arrays to provide values in 16-bit fixed point with configurable precision.
- * `GL_N64_reduced_aliasing`: this allows to configure the quality of anti-aliasing between reduced (`RA`) and standard (`AA`). Default is reduced; you can switch to the slower standard mode with `glHint(GL_MULTISAMPLE_HINT_N64, GL_NICEST)`.
+ * `GL_N64_reduced_aliasing`: this allows to configure the quality of anti-aliasing between reduced (`RA`) and standard (`AA`). Default is standarx; you can switch to the faster reduced mode with `glHint(GL_MULTISAMPLE_HINT_N64, GL_FASTEST)`.
 
 Available extensions can be used directly, as the functions are simply declared in the global namespace (there is no need for a `dlsym`-like approach to access them).
 
