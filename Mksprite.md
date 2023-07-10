@@ -97,13 +97,24 @@ Command-line flags:
    -v/--verbose          Verbose output
    -o/--output <dir>     Specify output directory (default: .)
    -f/--format <fmt>     Specify output format (default: AUTO)
-   -t/--tiles  <w,h>     Specify single tile size (default: auto)
-   -m/--mipmap <algo>    Calculate mipmap levels using the specified algorithm (default: NONE)
-   -d/--dither <dither>  Dithering algorithm (default: NONE)
+   -D/--dither <dither>  Dithering algorithm (default: NONE)
    -c/--compress         Compress output files (using mksasset)
    -d/--debug            Dump computed images (eg: mipmaps) as PNG files in output directory
 
-Supported formats: AUTO, RGBA32, RGBA16, CI8, I8, IA8, CI4, I4, IA4, ZBUF
+Sampling flags:
+   --texparms <x,s,r,m>          Sampling parameters:
+                                 x=translation, s=scale, r=repetitions, m=mirror
+   --texparms <x,x,s,s,r,r,m,m>  Sampling parameters (different for S/T)
+
+Mipmapping flags:
+   -m/--mipmap <algo>                    Calculate mipmap levels using the specified algorithm (default: NONE)
+   --detail [<image>[,<fmt>]][,<factor>] Activate detail texture:
+                                         <image> is the file to use as detail (default: reuse input image)
+                                         <fmt> is the output format (default: AUTO)
+                                         <factor> is the blend factor in range 0..1 (default: 0.5)
+   --detail-texparms <x,x,s,s,r,r,m,m>   Sampling parameters for the detail texture
+
+Supported formats: AUTO, RGBA32, RGBA16, IA16, CI8, I8, IA8, CI4, I4, IA4, ZBUF
 Supported mipmap algorithms: NONE (disable), BOX
 Supported dithering algorithms: NONE (disable), RANDOM, ORDERED.
 Note that dithering is only applied while quantizing an image.
@@ -133,3 +144,27 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 The special `ZBUF` format is used to create a sprite encoded in the same format of the RDP Z-Buffer (a custom 14-bit floating point format). This can be useful to preload the Z-Buffer with some precalculated values; for instance, it is useful to reproduce a 2D background which is intermexed with 3D models (like Final Fantasy 7, Resident Evil 2, etc.).
 
 The input image must be a greyscale PNG, where black is used for near pixels, and white for far pixels. Notice that the Z-Buffer has much more 8bpp of precision, so it is suggested to render the PNG with a depth of 16 bpp, to preserve information. 8-bit greyscale PNGs are accepted but the precision will be lower.
+
+## Sampling parameters
+
+It is possible to optionally embed the RDP texture sampling parameters within the `.sprite` file. These parameters affect how RDP samples the texture while used, and they allow effect like wrapping, mirroring, etc. If a sprite embeds sampling parameters, they can be queried at runtime via `sprite_get_texparms()`, and they are automatically applied when running `rdpq_sprite_upload()` to load the sprite into TMEM.
+
+This is the option to specify the parameters:
+
+```
+   --texparms <x,s,r,m>          Sampling parameters:
+                                 x=translation, s=scale, r=repetitions, m=mirror
+```
+
+ * `translation`: this is a floating point signed value that specifies a translation value applied to the texture.
+ * `scale`: this is an integer scale factor to apply to the texture, expressed as a power-of-two exponent. For instance, specifying `3` makes the texture 8 times bigger (virtually). Notice that scale is applied before any translation. Negative values are also allowed (to shrink the texture).
+ * `repetitions`: a positive floating point value specifying how many times the texture (virtually) repeats, before clamping. For instance, assuming a 32x32 texture, specifying `2.5` as `repetitions` means that the texture repeats two and a half time (creating a virtual 80x80 texture), and outside that it is clamped. **NOTE**: only texture whose size is a power of two can repeat. Specifying `1` causes the texture to just clamp outside. Specifying a very high number or `inf` (for infinite) effectively causes the texture to repeat forever.
+ * `mirror`: either `0` or `1`. When `1`, at each repetition, the texture is mirrored.
+
+Notice that the above settings apply to both the horizontal and vertical coordinates. If you want to specify different behaviors for horizontal and vertical coordinates, you can use this variant of the command line option:
+
+```
+   --texparms <x,x,s,s,r,r,m,m>  Sampling parameters (different for S/T)
+```
+
+where each parameter must be specified twice (once per axis).
