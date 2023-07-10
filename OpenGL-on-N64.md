@@ -1,6 +1,16 @@
 This documents highlights how to best use OpenGL on Nintendo 64 via the libdragon unstable branch. This branch features a OpenGL 1.1/1.2 implementation that implements several official extensions, plus some N64-specific extensions. 
 
+## Learning OpenGL basics
+
 This is not an OpenGL guide. Reading this page requires some previous knowledge of classic OpenGL programming, as it only underlines specific optimizations or tricks required for maximum performance on Nintendo 64.
+
+This is a collection of links to study OpenGL:
+ * Read the "Red Book" for OpenGL 1.1 http://glprogramming.com/red/
+ * Reference the "Blue Book" for a per-function reference http://glprogramming.com/blue/ 
+ * Minimal-ish demos of using OpenGL: https://github.com/Dragorn421/n64homebrew/tree/main/gltest
+ * A demo with Sausage64 (a blender plugin for exporting N64 models including rigged meshes and animations) + OpenGL: https://github.com/buu342/N64-Sausage64/
+ * A demo with libdragon's model64 tool (Blender -> gltf -> model64) ⁠showcase-updates⁠ (note: model64 is wip and currently only supports static meshes and vertex colors): https://discord.com/channels/205520502922543113/587982213493030913/1125530636141215888
+
 
 ## Features
 
