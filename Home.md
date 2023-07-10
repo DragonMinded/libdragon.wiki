@@ -19,6 +19,6 @@ The reference documentation (which details of all the modules, header files, fun
 ### Unstable branch
 
  * [Overview of the unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch)
- * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch)
+ * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
 
