@@ -8,11 +8,14 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ### Asset compression
 
-Libdragon now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/unstable/include/asset.h) to load data files into memory from DragonFS with transparent decompression. The chosen compression algorithm is LZH5 which has been benchmarked to provide better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. The whole system has been designed to transparently migrate to new algorithms in the future if needed.
+Libdragon now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/unstable/include/asset.h) to load data files into memory from DragonFS with transparent decompression. There are two compression levels:
+
+ * Level 1: based on the modern [LZ4 compressor](https://lz4.org), it offers reasonable compression ratios with blazingly fast decompression. Loading *and* decompressing an asset compressed with level 1 is normally much faster than loading the same asset in its original uncompressed format.
+ * Level 2: based on the LZH5 algorithm (part of the LHA packer), it provides better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. Decompressions speed though is slower than level 1, and it can have an impact on loading times.
 
 The new asset API allows both to load the full file into memory in one go ([asset_load()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L65)), or to decompress it transparently while reading it from disk via a `FILE*` interface ([asset_fopen()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L81)). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively. The API is designed so that it's possible to either compress or not compress asset files, with no changes in application code.
 
-To compress a binary file in libdragon format, a new tool (`mkasset`) is now available, though compression support will also be integrated in existing conversion tools where it makes sense to avoid having to change two different tools; for instance, `mksprite` now supports `--compress`, which is equivalent to running `mkasset` on the generated `.sprite` file.
+To compress a custom binary file in libdragon format, a new tool (`mkasset`) is now available, though compression support will also be integrated in existing conversion tools where it makes sense to avoid having to change two different tools; for instance, `mksprite` now supports `--compress`, which is equivalent to running `mkasset` on the generated `.sprite` file.
 
 ### New Mksprite and sprite API
 
@@ -21,7 +24,8 @@ To compress a binary file in libdragon format, a new tool (`mkasset`) is now ava
  * Convert PNG images in all texture formats (including palettized ones). 
  * Integrated with a best-in-class engine for color quantization (exoquant) so that it can handle generation of CI4/CI8 sprites from RGB PNGs with quality similar or superior to tools such as pngquant. 
  * Integrated generation of mip-map levels which are then bundled in the same `.sprite` file. 
- * Optional compression of sprite files via the new asset compression support.
+ * Support for adding "detail textures" as special LOD level.
+ * Compression of sprite files via the new asset compression support. By default, sprites are compressed in the level 1 format, to both increase loading speed and reduce ROM size.
 
 See also the [wiki guide to Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite).
 
