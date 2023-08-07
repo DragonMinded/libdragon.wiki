@@ -329,8 +329,8 @@ While `glSpriteTextureN64` allows to configure the whole texture object in one g
 These are the main differences compared to `glTexImage2D`:
 
  * The input buffer is passed as a `surface_t`, which is Libdragon's data structure to define memory buffers used to store images.
- * There is no memory copy being performed nor change of ownership. OpenGL expected that the `surface_t` passed in will stay available during runtime. It is responsibility of the caller not to dispose the `surface_t`, as long as the texture object is being used.
- * The function accepts also an optional `rdpq_texparms_t` structure which can be used to configure the texture sampler parameters. See below for more information.
+ * There is no memory copy being performed nor change of ownership. OpenGL expected that the data referenced by the `surface_t` will stay available during runtime. It is responsibility of the caller not to dispose the data referenced by `surface_t`, as long as the texture object is being used (note that the `surface_t` structure itself is just a temporary; as long as the actual buffer stays available, the `surface_t` structure itself can be disposed immediately after the call).
+ * The function accepts also an optional `rdpq_texparms_t` structure which can be used to configure the texture sampler parameters. See below for more information. This structure is just a temporary, and can be disposed after the call.
 
 This function must be called one time per each mipmap level, specifying the mipmap level in the parameter `level`. 
 
