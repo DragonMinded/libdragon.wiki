@@ -16,6 +16,7 @@ The reference documentation (which details of all the modules, header files, fun
 
  * [Changelog](https://github.com/DragonMinded/libdragon/wiki/Stable-branch--Changelog)
  * [Upgrade troubleshooting](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting)
+ * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
 
 ### Unstable branch
 
