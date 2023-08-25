@@ -46,7 +46,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 
   1. make sure the package manager is up to date: `sudo apt-get update`.
   2. install prerequisites: `sudo apt install build-essential libpng-dev`
-  3. download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.deb) and install it via `sudo apt install gcc-toolchain-mips64-libdragon-x86_64.deb`
+  3. download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) and install it via `sudo apt install gcc-toolchain-mips64-libdragon-x86_64.deb`
   4. close the terminal and open a new one
   5. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
 
