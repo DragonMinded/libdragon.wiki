@@ -82,3 +82,16 @@ If you use `debugf()` to print logs through USB, and [UNFLoader](https://github.
 ![image](https://github.com/DragonMinded/libdragon/assets/1014109/c2aab460-3072-424a-8ae3-a735140d8535)
 
 This happens because libdragon is now using a newer USB protocol. You must upgrade UNFLoader too. The minimum supported version is currently 1.5, though you should probably upgrade to version 2 now.
+
+### Error building mikmod
+
+If you hit an error such as:
+
+```
+    [CC] game.c
+game.c:7:10: fatal error: mikmod.h: No such file or directory
+    7 | #include <mikmod.h>
+      |          ^~~~~~~~~~
+```
+
+this happens because, as of Sep 23, libdragon does not build and install a copy of mikmod anymore. Mikmod used to be the only way to play modules in background in libdragon many years ago, but since the native RSP mixer library and XM player were merged, it is not a recommended solution anymore (Mikmod has been ported only at the CPU level, so it uses between 30 and 50% of the available CPU time just to reproduce the module), so libdragon does not ship with it anymore. To compile and install mikmod, we ship a script in `tools/build-mikmod.sh` that will do everything for you.
