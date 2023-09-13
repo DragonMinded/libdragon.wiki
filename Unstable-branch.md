@@ -108,3 +108,13 @@ Two examples are provided to show how to use dynamic libraries. Have a look at h
 Libdragon includes some math primitives like `sinf`, `cosf`, `atan2f` `fmodf`, and others, designed to be used in a typical 3D old-skool game programming scenario, where floating point calculations are often performed in a `-ffast-math` context and do not need to have 1 ULP precision, like standard library. Moreover, most floating point numbers involved in 3d calculations are then eventually converted to fixed point to go into RSP for T&L, so wasting time to obtain 1 ULP is absolutely not necessary.
 
 The provided versions are much faster than the standard library counterparts because of these shortcuts. They do not hijack the standard ones for compatibility concerns, but can be expressly invoked using the `fm_` prefix. See the documentation in [fmath.h](https://github.com/DragonMinded/libdragon/blob/unstable/include/fmath.h) for more information.
+
+
+### VADPCM audio compression
+
+The audio mixer library now supports VADPCM compression. In particular, the wav64 format has been enhanced to support also optional VADPCM compression, for both mono and stereo files. VADPCM is a special variant of ADPCM that has been designed to be fast to decompress on RSP. VADPCM is very light on the RSP, and provides a very good audio quality, with a compression factor of 3.5:1 for 16-bit files.
+
+The format was designed by Nintendo but not documented; thanks to the work of Vanadium in [Skelly64](https://github.com/depp/skelly64/tree/main/lib/vadpcm), there is now a clean room, open source implementation available of both the compressor and decompressor in C, that we integrated in libdragon and rewrote in RSP for optimization.
+
+Compression is performed by audioconv64 during the conversion to .wav64. It is now active by default as it gives a very good balance between resource usage and quality. It is anyway controlled by the new `--wav-compress` option so that it can be disabled if needed.
+The runtime code is mostly unaffected: you can call `wav64_open` and `wav64_play` just like uncompressed files. If the file is compressed, though, you must call the new `wav64_close` to dispose it if not needed anymore.
