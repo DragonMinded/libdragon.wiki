@@ -59,7 +59,7 @@ MPEG1 videos must have width and height multiple of 16 (as they are encoded as s
 
 # Audio encoding
 
-Currently, the best option is to encode the audio with VADPCM compression which is supposed by the wav64 format. First you need to extract the audio as uncompressed WAV file from the original movie:
+Currently, the best option is to encode the audio with VADPCM compression which is supported by the wav64 format. First you need to extract the audio as uncompressed WAV file from the original movie:
 
 ```
 $ ffmpeg -i filename.mkv -vn -acodec pcm_s16le -ar 32000 -ac 1 filename.wav
