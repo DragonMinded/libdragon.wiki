@@ -31,7 +31,9 @@ TMPGEnc is a proprietary video encoder specialized in MPEG-1/2, which distribute
 
 <img width="581" alt="Screenshot 2023-09-23 alle 23 32 21" src="https://github.com/DragonMinded/libdragon/assets/1014109/f35f12ba-e4f0-4144-86b1-a3041c7dad81">
 
- * Click on Settings. Select `MPEG-1 Video`, the insert the resolution and select the desired framerate. In `Rate Control Mode`, select `Constant Quality (CQ)`, then click on `Setting` and move the slider to adjust the quality level. Try levels in the range 80-95, they usually work well enough. In that same screen, edit `Maximum Bitrate` and insert a value like `1000` that puts an upper cap to the per-frame bitrate.
+ * Click on Settings. Select `MPEG-1 Video`, the insert the resolution and select the desired framerate. At the bottom, in `Motion Search Precision`, you can bump the level to for instance `Highest Quality (very slow)`, though this will affect encoding time, In `Rate Control Mode`, select `Constant Quality (CQ)`, then click on `Setting` and move the slider to adjust the quality level. Try levels in the range 80-95, they usually work well enough. In that same screen, edit `Maximum Bitrate` and insert a value like `1000` that puts an upper cap to the per-frame bitrate.
 
 <img width="416" alt="Screenshot 2023-09-23 alle 23 33 34" src="https://github.com/DragonMinded/libdragon/assets/1014109/1e8bd49f-ff4d-498e-a247-47b83f2904ec">
+<img width="340" alt="Screenshot 2023-09-23 alle 23 36 56" src="https://github.com/DragonMinded/libdragon/assets/1014109/adcfe9c3-c37a-49c4-8acc-ca4f84d39a73">
 
+ * Confirm the settings, then press the `Start` button to begin encoding.
