@@ -65,7 +65,7 @@ Currently, the best option is to encode the audio with VADPCM compression which 
 $ ffmpeg -i filename.mkv -vn -acodec pcm_s16le -ar 32000 -ac 1 filename.wav
 ```
 
-This resamples the audio at 32 Khz, mono (1 channel). It is a good balance for full motion videos between code size and quality, but you can of course change these parameters as you please.
+This resamples the audio at 32 Khz, mono (1 channel). It is a good balance for full motion videos between file size and quality, but you can of course change these parameters as you please.
 
 Afterwards, you must convert the wav file to wav64 using the `audioconv64` libdragon tool, which compresses audio files by default:
 
