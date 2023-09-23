@@ -54,11 +54,5 @@ MPEG1 videos must have width and height multiple of 16 (as they are encoded as s
 | ------------ | ---------- | -------- |
 | 4:3          | 320x240    | This is the "default" for 4:3 videos. Consider that on a CRT screen, about 16 pixels on each edge are overscanned, so part of your video will not visible |
 | 4:3          | 288x208    | This is a "faster version" of 320x240, and if the video is displayed on a 320x240 framebuffer, it makes sure the whole image is visible on screen. The improvement in bitrate is evident, you can bump to 1 Mb or more |
-| 16:9         | 320x176    | Default resolution for letterboxed videos |
-
-
-
-
-
-
-
+| 16:9         | 320x176    | Default resolution for widescreen videos, letterboxed |
+| 16:9         | 288x160    | This is a "faster version" of 320x176, to be displayed on a 320x240 framebuffer to achieve a widescreen video, fully visible on CRTs.
