@@ -37,3 +37,28 @@ TMPGEnc is a proprietary video encoder specialized in MPEG-1/2, which distribute
 <img width="340" alt="Screenshot 2023-09-23 alle 23 36 56" src="https://github.com/DragonMinded/libdragon/assets/1014109/adcfe9c3-c37a-49c4-8acc-ca4f84d39a73">
 
  * Confirm the settings, then press the `Start` button to begin encoding.
+
+**NOTE**: TMPGEnc only supports AVI container as input file. Since the AVI format is very rare as a distribution format nowadays, it might be necessary to repackage the input file into AVI from MP4, MKV, OGG or other more modern format. This does not require a re-encoding, but just a change of container. With ffmpeg, you can do:
+
+```
+ffmpeg -i filename.mp4 -vcodec copy -acodec copy filename.avi
+```
+
+# Suggested resolutions
+
+In general, the resolution affects the decoding speed more than expected because of the infamous N64 memory access speed. It is generally suggested to decrease the resolution to recover room for increasing the bitrate.
+
+MPEG1 videos must have width and height multiple of 16 (as they are encoded as sequences of 16x16 macroblocks), but libdragon's MPEG video player currently has a further constraint: the width must be a multiple of 32.
+
+| Aspect Ratio | Resolution | Comments |
+| ------------ | ---------- | -------- |
+| 4:3          | 320x240    | This is the "default" for 4:3 videos. Consider that on a CRT screen, about 16 pixels on each edge are overscanned, so part of your video will not visible |
+| 4:3          | 288x208    | This is a "faster version" of 320x240, and if the video is displayed on a 320x240 framebuffer, it makes sure the whole image is visible on screen. The improvement in bitrate is evident, you can bump to 1 Mb or more |
+| 16:9         | 320x176    | Default resolution for letterboxed videos |
+
+
+
+
+
+
+
