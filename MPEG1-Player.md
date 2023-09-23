@@ -13,7 +13,7 @@ Libdragon's MPEG player works with raw MPEG1 video streams. Normally, MPEG1 vide
 ffmpeg is very popular for video encoding, even though it is a bit inflexible with MPEG-1 (probably the format is too old and less developed). To encode a video that libdragon can playback, use this command line:
 
 ```
-ffmpeg -i <INPUTFILE> -vb 800K -vf 'scale=320:240' -r 20 output.m1v
+$ ffmpeg -i <INPUTFILE> -vb 800K -vf 'scale=320:240' -r 20 output.m1v
 ```
 
 This creates a MPEG-1 file at resolution 320x240, at 20 FPS, with 800 Kbps of bitrate (average). You can play with the various encoding parameters to improve video quality or reduce stuttering. Notice that resolution disproportionately affect decoding speed, so see below for some suggested resolutions to try.
@@ -41,7 +41,7 @@ TMPGEnc is a proprietary video encoder specialized in MPEG-1/2, which distribute
 **NOTE**: TMPGEnc only supports AVI container as input file. Since the AVI format is very rare as a distribution format nowadays, it might be necessary to repackage the input file into AVI from MP4, MKV, OGG or other more modern format. This does not require a re-encoding, but just a change of container. With ffmpeg, you can do:
 
 ```
-ffmpeg -i filename.mp4 -vcodec copy -acodec copy filename.avi
+$ ffmpeg -i filename.mp4 -vcodec copy -acodec copy filename.avi
 ```
 
 # Suggested resolutions
@@ -56,3 +56,20 @@ MPEG1 videos must have width and height multiple of 16 (as they are encoded as s
 | 4:3          | 288x208    | This is a "faster version" of 320x240, and if the video is displayed on a 320x240 framebuffer, it makes sure the whole image is visible on screen. The improvement in bitrate is evident, you can bump to 1 Mb or more |
 | 16:9         | 320x176    | Default resolution for widescreen videos, letterboxed |
 | 16:9         | 288x160    | This is a "faster version" of 320x176, to be displayed on a 320x240 framebuffer to achieve a widescreen video, fully visible on CRTs.
+
+# Audio encoding
+
+Currently, the best option is to encode the audio with VADPCM compression which is supposed by the wav64 format. First you need to extract the audio as uncompressed WAV file from the original movie:
+
+```
+$ ffmpeg -i filename.mkv -vn -acodec pcm_s16le -ar 32000 -ac 1 filename.wav
+```
+
+This resample the audio at 32 Khz, mono (1 channel). It is a good balance for full motion videos between code size and quality, but you can of course change these parameters as you please.
+
+Afterwards, you must convert the wav file to wav64 using the `audioconv64` libdragon tool, which compresses audio files by default:
+
+```
+$ $N64_INST/bin/audioconv64 --verbose spring.wav
+Converting: spring.wav => ./spring.wav64 (16 bits, 32000 Hz, 1 channels, vadpcm)
+```
