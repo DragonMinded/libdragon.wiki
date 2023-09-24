@@ -46,7 +46,7 @@ auto detected vslices: 12 (w=200/16)
 
 in this case, the tool selected the CI8 format, and created a sprite file that contains the exact PNG palette, without an index remapping, preserving the input data as much as possible.
 
-It is possible to force a specific output format. If necessary, mksprite will quantize the image using an industry leading quantization algorithm (exoquant), with optional dithering. For instance:
+It is possible to force a specific output format, via a command line flag. If necessary, mksprite will quantize the image using an industry leading quantization algorithm (exoquant), with optional dithering. For instance:
 
 ```
 $ mksprite --format CI8 --dither ORDERED --verbose ../srtitle400.png
@@ -57,22 +57,27 @@ auto detected hslices: 40 (w=640/16)
 auto detected vslices: 25 (w=400/16)
 ```
 
-Moreover, mksprite also supports libdragon asset compression. Compression ratio is usually similar or better than PNG compression.
+Another way to tell mksprite that we want a specific format is to put it as part of the filename, in an extension. For instance, if we rename `srtitle400.png` to `srtitle400.ci8.png`, mksprite will default to CI8:
 
 ```
-$ mksprite --format CI8 --dither ORDERED --compress --verbose ../srtitle400.png
-Converting: ../srtitle400.png -> ./srtitle400.sprite [fmt=CI8 tiles=0,0 mipmap=NONE dither=ORDERED]
-loaded ../srtitle400.png (640x400, LCT_RGB)
+$ mksprite --verbose srtitle400.ci8.png
+Converting: srtitle400.ci8.png -> ./srtitle400.ci8.sprite [fmt=AUTO tiles=0,0 mipmap=NONE dither=NONE]
+loading image: srtitle400.ci8.png
+detected format from filename: CI8
+loaded srtitle400.ci8.png (640x800, LCT_RGB)
+auto selected format: CI8
 quantizing image(s) to 256 colors
 auto detected hslices: 40 (w=640/16)
-auto detected vslices: 25 (w=400/16)
-compressed: ./srtitle400.sprite (256584 -> 52378, ratio 20.4%)
+auto detected vslices: 50 (w=800/16)
+compressed: ./srtitle400.ci8.sprite (512648 -> 99883, ratio 19.5%)
 ```
+
+Notice that mksprite also supports libdragon asset compression, and by default it will compress images using the "level 1" compression. Compression ratio is usually similar or better than PNG compression.
 
 mksprite is also able to automatically generate mipmaps, even while quantizing:
 
 ```
-$ mksprite --format CI4 --mipmap BOX --compress --verbose diamond0.png
+$ mksprite --format CI4 --mipmap BOX --verbose diamond0.png
 Converting: diamond0.png -> ./diamond0.sprite [fmt=CI4 tiles=0,0 mipmap=BOX dither=NONE]
 loaded diamond0.png (32x32, LCT_RGBA)
 mipmap: generated 16x16
@@ -98,7 +103,7 @@ Command-line flags:
    -o/--output <dir>     Specify output directory (default: .)
    -f/--format <fmt>     Specify output format (default: AUTO)
    -D/--dither <dither>  Dithering algorithm (default: NONE)
-   -c/--compress         Compress output files (using mksasset)
+   -c/--compress <level> Compress output files (default: 1)
    -d/--debug            Dump computed images (eg: mipmaps) as PNG files in output directory
 
 Sampling flags:
@@ -138,6 +143,11 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 | RGBA16 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
 | RGBA32 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | -- |
 | ZBUF | <li>LCT_GREY (8bpp or 16bpp) </li> | -- |
+
+To select a specific format which is not the auto-selected default, you can:
+
+ * Use the `--format` command line option expliclty
+ * Rename the file so that it contains requested format as an additional extension (eg: `image.ia8.png`)
 
 ### `ZBUF` format
 
