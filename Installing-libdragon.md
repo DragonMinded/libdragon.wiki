@@ -61,7 +61,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 
 **Linux users**:
 
-  1. download either the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.deb) or [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-libdragon-x86_64.rpm). Install it as usual for your operating system. The packages will install the toolchain into `/opt/libdragon`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/libdragon`
+  1. download either the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) or [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.rpm). Install it as usual for your operating system. The packages will install the toolchain into `/opt/libdragon`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/libdragon`
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
   3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/libdragon`). The `./build.sh` will ask for sudo when needed to install into `/opt/libdragon`.
 
