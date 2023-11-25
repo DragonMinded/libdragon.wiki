@@ -9,7 +9,7 @@ This is a collection of links to study OpenGL:
  * Reference the "Blue Book" for a per-function reference http://glprogramming.com/blue/ 
  * Minimal-ish demos of using OpenGL: https://github.com/Dragorn421/n64homebrew/tree/main/gltest
  * A demo with Sausage64 (a blender plugin for exporting N64 models including rigged meshes and animations) + OpenGL: https://github.com/buu342/N64-Sausage64/
- * A demo with libdragon's model64 tool (Blender -> gltf -> model64) ⁠showcase-updates⁠ (note: model64 is wip and currently only supports static meshes and vertex colors): https://github.com/Dragorn421/n64homebrew/tree/main/brew3d
+ * A demo with libdragon's model64 tool (Blender -> gltf -> model64) ⁠showcase-updates⁠ (note: model64 is wip and currently supports static and animated meshes, but only vertex colors — materials must be handled manually): https://github.com/Dragorn421/n64homebrew/tree/main/brew3d
 
 
 ## Features
