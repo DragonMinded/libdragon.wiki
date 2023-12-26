@@ -431,7 +431,6 @@ The CPU pipeline is several times slower than the RSP pipeline, but it can be st
 
  * Lines
  * Points
- * Texture mapping generation with spherical mapping
  * Flat shading
  * Spotlights
  * Specular material
