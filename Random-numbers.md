@@ -14,6 +14,23 @@ srand(sys_boot_entropy());
 srand(get_ticks());
 ```
 
+After this call, `rand()` will return a new random number sequence, that is different after each boot.
+
 **NOTE:** online resources will advise to use `srand(time(NULL))`. Do not do that on N64. On N64, `time(NULL)` is not implemented because N64 by default does not have a RTC so it is not possible to return the current time.
+
+## Make it random on emulators too
+
+The above will work as expected on real hardware, but not on emulators. The reasons are multiple and in general we could attribute this to imperfect emulation, but emulator authors will in general value consistency and reproducibility.
+
+What we can do on emulators is instead trying to extract some randomness from user interaction. That is, we need to rely on the fact that the user will not press the start button (for instance) at exactly the same time; this difference in user interaction can be easily exploited by simply calling `rand()` every frame, with the expectation that when the game will truly need a random number (eg: to decide which enemy to spawn), a non deterministic number of frames will have been drawn.
+
+```C
+// Call rand() one per vertical blank.
+register_VI_handler((void(*)(void))rand);
+```
+
+
+
+
 
 
