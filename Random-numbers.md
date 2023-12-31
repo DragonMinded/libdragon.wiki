@@ -25,6 +25,8 @@ The above will work as expected on real hardware, but not on emulators. The reas
 What we can do on emulators is instead trying to extract some randomness from user interaction. That is, we need to rely on the fact that the user will not press the start button (for instance) at exactly the same time; this difference in user interaction can be easily exploited by simply calling `rand()` every frame, with the expectation that when the game will truly need a random number (eg: to decide which enemy to spawn), a non deterministic number of frames will have been drawn.
 
 ```C
+// Put this code in `main()`, during the initialization phase.
+
 // Call rand() at each vertical blank, ignore the result.
 register_VI_handler((void(*)(void))rand);
 ```
