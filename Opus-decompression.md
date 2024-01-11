@@ -25,13 +25,15 @@ In general, to obtain the highest possibile quality, provide the highest quality
 
 ## Benchmarks
 
-The opus decompression library has been RSP accelerated in several parts (mainly three areas: IMDCT/FFT, Comb Filter and Emphasis Filter). This table shows some benchmarks:
+This table shows some benchmarks:
 
 | Song name | Duration | Channels | Rate  | Raw size | Opus size | Opus CPU time |
 | --------  | -------  | -------- | ----  | -------- | --------- | ------------- |
 | Octane    |   19s    |  2       | 48000 | 3.5 MiB  |  232 KiB  |    6969 us    |
 | Octane    |   19s    |  2       | 32000 | 2.3 MiB  |  157 KiB  |    6543 us    |
 | Octane    |   19s    |  2       | 24000 | 1.8 MiB  |  119 KiB  |    6210 us    |
+
+The quoted CPU time is the amount of CPU time required to decompress one 20 ms audioframe (on average on the whole song). As you can see, the current impact of Opus is still quite high even with RSP acceleration, so it should be judiciously used.
 
 ## Technical details
 
@@ -40,3 +42,5 @@ The opus format is built upon two different codecs: CELT and SILK. Simplifying, 
 By default, Opus internally works by default at a sample rate of 48 Khz. Support for "custom modes" is available in the libopus codebase (though disabled by default), that allows for different sample rates. We activated such support for libdragon and we are experimenting with 32 Khz to reduce the resources, but currently this is not supported. If you inspect an opus-compressed wav64 file at runtime (via `wav->wave.frequency`) you will see that it will always look like a 48 Khz file (or an integer decimated version of it: 24 Khz, 12 Khz, etc.). Don't worry about that though: it is an internal detail of how Opus works. The input sample rate was still took into account to decide the compression factor, so if you compress a 22 Khz file it will be about half as small and sound worse than a 44 Khz file, as expected.
 
 Opus splits the input file in "frames" made of a fixed number of samples, and compress them separately. We use Opus in VBR (variable bitrate mode), which is the one that gives the best quality at any given file size; this in turns means that each frame will use a variable number of bytes in its compressed format. Currently, audioconv64 will always generate frames of exactly 20 ms of audio (960 samples, at the internal sample rate of 48 Khz), which is the default and suggested frame size for standard audio playback.
+
+The opus decompression library has been accelerated in several parts via custom RSP ucode, mainly in three areas: IMDCT/FFT, Comb Filter and Emphasis Filter. 
