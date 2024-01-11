@@ -29,9 +29,9 @@ This table shows some benchmarks:
 
 | Song name | Duration | Channels | Rate  | Raw size | Opus size | Opus CPU time |
 | --------  | -------  | -------- | ----  | -------- | --------- | ------------- |
-| Octane    |   19s    |  2       | 48000 | 3.5 MiB  |  232 KiB  |    6969 us    |
-| Octane    |   19s    |  2       | 32000 | 2.3 MiB  |  157 KiB  |    6543 us    |
-| Octane    |   19s    |  2       | 24000 | 1.8 MiB  |  119 KiB  |    6210 us    |
+| Octane    |   19s    |  2       | 48000 | 3.5 MiB  |  232 KiB  |    6969 us (35%) |
+| Octane    |   19s    |  2       | 32000 | 2.3 MiB  |  157 KiB  |    6543 us (33%) |
+| Octane    |   19s    |  2       | 24000 | 1.8 MiB  |  119 KiB  |    6210 us (31%) |
 
 The quoted CPU time is the amount of CPU time required to decompress one 20 ms audioframe (on average on the whole song). As you can see, the current impact of Opus is still quite high even with RSP acceleration, so it should be judiciously used.
 
