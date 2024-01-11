@@ -25,5 +25,5 @@ The reference documentation (which details of all the modules, header files, fun
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
  * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
- * [Opus decompression)(https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
+ * [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
 
