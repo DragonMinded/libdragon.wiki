@@ -43,4 +43,4 @@ By default, Opus internally works by default at a sample rate of 48 Khz. Support
 
 Opus splits the input file in "frames" made of a fixed number of samples, and compress them separately. We use Opus in VBR (variable bitrate mode), which is the one that gives the best quality at any given file size; this in turns means that each frame will use a variable number of bytes in its compressed format. Currently, audioconv64 will always generate frames of exactly 20 ms of audio (960 samples, at the internal sample rate of 48 Khz), which is the default and suggested frame size for standard audio playback.
 
-The opus decompression library has been accelerated in several parts via custom RSP ucode, mainly in three areas: IMDCT/FFT, Comb Filter and Emphasis Filter. 
+The opus decompression library has been accelerated in several parts via custom RSP ucode, mainly in three areas: IMDCT/FFT, Comb Filter and Emphasis Filter. RSP acceleration is fundamental to make Opus manageable on Nintendo 64: a CPU-only implementation in fact takes about 16/18 ms for each 20 ms audioframe, that is it uses 80-90% of CPU time. 
