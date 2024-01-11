@@ -23,7 +23,7 @@ $ $N64_INST/bin/audioconv64 --wav-compress 3 --wav-resample 22050 music.wav
 
 In general, to obtain the highest possibile quality, provide the highest quality version of your audio file to audioconv64, and let it handle resampling by itself (because in the case of opus, that resampling is actually also part of the compression process, which produces a better result if it is fed the highest-quality file).
 
-If you add the `--debug` option, `audioconv64` will also generate a `.opus.wav` file, which is the *decompressed* version of the compressed file just created. This allows you to quickly evaluate the quality by simply playing the wav file.
+If you add the `--debug` option, `audioconv64` will also generate a `.opus.wav` file, which is the *decompressed* version of the compressed file it just created. This allows you to quickly evaluate the quality by simply playing the wav file.
 
 ## Benchmarks
 
