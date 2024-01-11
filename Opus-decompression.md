@@ -34,8 +34,12 @@ This table shows some benchmarks:
 | Octane    |   19s    |  2       | 48000 | 3.5 MiB  |  232 KiB  |    6969 us (35%) |
 | Octane    |   19s    |  2       | 32000 | 2.3 MiB  |  157 KiB  |    6543 us (33%) |
 | Octane    |   19s    |  2       | 24000 | 1.8 MiB  |  119 KiB  |    6210 us (31%) |
+| Octane    |   19s    |  1       | 48000 | 1.7 MiB  |  119 KiB  |    4093 us (20%) |
+| Octane    |   19s    |  1       | 32000 | 1.2 MiB  |   82 KiB  |    3826 us (19%) |
+| Octane    |   19s    |  1       | 24000 | 0.9 MiB  |   63 KiB  |    3654 us (18%) |
 
-The quoted CPU time is the amount of CPU time required to decompress one 20 ms audioframe (on average on the whole song). As you can see, the current impact of Opus is still quite high even with RSP acceleration, so it should be judiciously used.
+
+The quoted CPU time is the amount of CPU time required to decompress one 20 ms audioframe (on average on the whole song). As you can see, the current impact of Opus is still quite high even with RSP acceleration, so it should be judiciously used, especially in stereo mode.
 
 ## Technical details
 
