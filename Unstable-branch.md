@@ -119,3 +119,10 @@ The format was designed by Nintendo but not documented; thanks to the work of Va
 
 Compression is performed by audioconv64 during the conversion to .wav64. It is now active by default as it gives a very good balance between resource usage and quality. It is anyway controlled by the new `--wav-compress` option so that it can be disabled if needed.
 The runtime code is mostly unaffected: you can call `wav64_open` and `wav64_play` just like uncompressed files. If the file is compressed, though, you must call the new `wav64_close` to dispose it if not needed anymore.
+
+
+### Opus audio compression
+
+The audio mixer library now supports Opus compression. Just like VADPCM, you can use `audioconv64` to compress a WAV file using the option `--wav-compress 3` to select the Opus compressed format. The implementation is based on the reference libopus library, with a custom RSP ucode to accelerate playback. You can read more about Opus support here: https://github.com/DragonMinded/libdragon/wiki/Opus-decompression
+
+
