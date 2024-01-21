@@ -7,8 +7,11 @@ As a starting point, C's `rand()` generates a number between 0 and `RAND_MAX` wh
 ```C
 // Put this code in `main()`, during the initialization phase.
 
-// On unstable branch, use sys_boot_entropy() as seed.
-srand(sys_boot_entropy());
+// On unstable branch, use getentropy() to generate a seed.
+#include <unistd.h>
+uint32_t seed;
+getentropy(&seed, 4);
+srand(seed);
 
 // On stable branch, use get_ticks() as seed
 srand(get_ticks());
