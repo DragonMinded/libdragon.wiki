@@ -73,3 +73,10 @@ Afterwards, you must convert the wav file to wav64 using the `audioconv64` libdr
 $ $N64_INST/bin/audioconv64 --verbose spring.wav
 Converting: spring.wav => ./spring.wav64 (16 bits, 32000 Hz, 1 channels, vadpcm)
 ```
+
+## Gamma correction
+
+If the colors of the video appear to be washed out (saturated to white) after conversion, when played back on a CRT TV or an emulator, there are a few things to check:
+
+ * Make sure that your display resolution (initialized by `display_init`) does not apply gamma correction (use `GAMMA_NONE`). This is a hardware feature to convert linear space colors to gamma-corrected (sRGB) colors while outputting the picture and is useful only if the source pixels are in linear color. That wouldn't be the case, as most assets are normally sRGB already.
+ * You can try applying gamma correction to the video, by passing `-vf 'eq=gamma=0.4545'` to ffmpeg. This might cause the video to look darker on PC (MPEG raw streams do not have metadata to indicate the presence of gamma correction), but it might reproduce correctly on N64.
