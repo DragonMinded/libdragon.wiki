@@ -20,6 +20,13 @@ This creates a MPEG-1 file at resolution 320x240, at 20 FPS, with 800 Kbps of bi
 
 Unfortunately, ffmpeg does not seem to respect the provided bitrate close enough, so there might still be scenes where bitrates go through the roof. The MPEG-1 encoder does not offer many knobs to avoid this (at least that we could find).
 
+### Gamma correction
+
+If the colors of the video appear to be washed out (saturated to white) after conversion, when played back on a CRT TV or an emulator, there are a few things to check:
+
+ * Make sure that your display resolution (initialized by `display_init`) does not apply gamma correction (use `GAMMA_NONE`). This is a hardware feature to convert linear space colors to gamma-corrected (sRGB) colors while outputting the picture and is useful only if the source pixels are in linear color. That wouldn't be the case, as most assets are normally sRGB already.
+ * You can try applying gamma correction to the video, by passing `-vf 'eq=gamma=0.4545'` to ffmpeg. This might cause the video to look darker on PC (MPEG raw streams do not have metadata to indicate the presence of gamma correction), but it might reproduce correctly on N64.
+
 ## Encode a video using TMPGEnc
 
 TMPGEnc is a proprietary video encoder specialized in MPEG-1/2, which distributes a free version that's quite feature packed. The software is pretty old but it still runs correctly on Windows 10/11. It is far slower than ffmpeg at encoding, but it offers many more tuning knobs and a more gradual quality control. It is GUI only.
@@ -73,10 +80,3 @@ Afterwards, you must convert the wav file to wav64 using the `audioconv64` libdr
 $ $N64_INST/bin/audioconv64 --verbose spring.wav
 Converting: spring.wav => ./spring.wav64 (16 bits, 32000 Hz, 1 channels, vadpcm)
 ```
-
-## Gamma correction
-
-If the colors of the video appear to be washed out (saturated to white) after conversion, when played back on a CRT TV or an emulator, there are a few things to check:
-
- * Make sure that your display resolution (initialized by `display_init`) does not apply gamma correction (use `GAMMA_NONE`). This is a hardware feature to convert linear space colors to gamma-corrected (sRGB) colors while outputting the picture and is useful only if the source pixels are in linear color. That wouldn't be the case, as most assets are normally sRGB already.
- * You can try applying gamma correction to the video, by passing `-vf 'eq=gamma=0.4545'` to ffmpeg. This might cause the video to look darker on PC (MPEG raw streams do not have metadata to indicate the presence of gamma correction), but it might reproduce correctly on N64.
