@@ -19,9 +19,9 @@ The reference documentation (which details of all the modules, header files, fun
  * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
 
-### Unstable branch
+### Preview branch
 
- * [Overview of the unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch)
+ * [Overview of the preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
  * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
