@@ -1,6 +1,4 @@
-# Mksprite (unstable branch)
-
-**NOTE**: This documentation refers to mksprite in the [unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch).
+# Mksprite
 
 Mksprite is libdragon's tool for converting images (such as textures or sprites) from the PNG format into a format compatible with Nintendo 64, saved on a file with the `.sprite` extension.
 
