@@ -1,6 +1,6 @@
-## Unstable branch
+## Preview branch
 
-The unstable branch is called "unstable" and can be downloaded from GitHub: https://github.com/DragonMinded/libdragon/tree/unstable.
+The preview branch is called `preview` and can be downloaded from GitHub: https://github.com/DragonMinded/libdragon/tree/preview.
 
 This is where development happens, so you can go fully bleeding edge. Notice that there is no guarantee that the APIs will be stable: they can be broken at any time and even removed, before finally landing on trunk. If this does not worry you, feel free to experiment with it.
 
@@ -8,11 +8,11 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ### Asset compression
 
-Libdragon stable now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/unstable/include/asset.h) to load data files into memory from DragonFS with transparent decompression. Compare to the stable version, the unstable version has 3 compression levels:
+Libdragon stable now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/preview/include/asset.h) to load data files into memory from DragonFS with transparent decompression. Compare to the stable version, the preview version has 3 compression levels:
 
  * Level 1: based on the modern [LZ4 compressor](https://lz4.org), it offers reasonable compression ratios with blazingly fast decompression. Loading *and* decompressing an asset compressed with level 1 is normally much faster than loading the same asset in its original uncompressed format. This is the same as stable, but the decompression code has been optimized to be even faster.
- * Level 2: on unstable, we use an algorithm called [aplib](https://github.com/emmanuel-marty/apultra) which is a byte oriented LZSS compressor, with better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. It compresses quite a bit more than the algorithm uses as level 2 on stable, but it's also faster at decompressing.
- * Level 3: on unstable, a third level was added based on [Shrinkler](https://github.com/askeksa/Shrinkler/). This implements just the core concept of LZMA, in a stripped down version that can use a small decompressor that uses little memory. Compression ratio is very very high (up to LZMA/XZ levels), especially for small files, but decompression speed can be 5-6 times slower than level 1. Decompression speed can thus visibly impact loading times.
+ * Level 2: on preview, we use an algorithm called [aplib](https://github.com/emmanuel-marty/apultra) which is a byte oriented LZSS compressor, with better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. It compresses quite a bit more than the algorithm uses as level 2 on stable, but it's also faster at decompressing.
+ * Level 3: on preview, a third level was added based on [Shrinkler](https://github.com/askeksa/Shrinkler/). This implements just the core concept of LZMA, in a stripped down version that can use a small decompressor that uses little memory. Compression ratio is very very high (up to LZMA/XZ levels), especially for small files, but decompression speed can be 5-6 times slower than level 1. Decompression speed can thus visibly impact loading times.
 
 The new asset API allows both to load the full file into memory in one go ([asset_load()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L65)), or to decompress it transparently while reading it from disk via a `FILE*` interface ([asset_fopen()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L81)). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively. The API is designed so that it's possible to either compress or not compress asset files, with no changes in application code.
 
@@ -31,34 +31,34 @@ To compress a custom binary file in libdragon format, a new tool (`mkasset`) is 
 
 See also the [wiki guide to Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite).
 
-A new API has been added to help handling the (now more complex) sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/sprite.h).
+A new API has been added to help handling the (now more complex) sprite files. See [sprite.h](https://github.com/DragonMinded/libdragon/tree/preview/include/sprite.h).
 
 ### RDPQ
 
 New advanced RDP programming library. This is a very large new subsystem that offers a comprehensive approach to RDP programming. It warrants its own feature-list.
 
-   * Low-level "raw" APIs to execute raw RDP commands, via RSP. Raw commands are close to the hardware, though they still hide a few quirks (fixing them up transparently on RSP). See: [rdpq.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq.h).
-   * Higher-level APIs for loading surfaces (eg: textures) into TMEM, including support for all palettized pixel formats (for instance, as generated by the new mksprite tool). See: [rdpq_tex.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_tex.h).
-   * Drawing RDP rectangles, including support for negative coordinates. See: [rdpq_quad.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_quad.h)
-   * Drawing all kinds of screen-space RDP triangles (shaded, textured, z-buffered), with fully correct subpixel precision (no seams). This allows for simple 3D use cases where the CPU can transform the polygons and use the RDP to rasterize them. See [rdpq_tri.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_tri.h)
-   * Higher-level API for drawing arbitrary-sized surfaces, including support for translation, scale and rotation (rotated surfaces are automatically drawn as triangles). This includes splitting the surface in multiple subrects maximizing TMEM usage, and also with optimal usage of the faster LOAD_BLOCK RDP command. See: `rdpq_tex_blit()` in [rdpq_tex.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_tex.h).
-   * High-level user-friendly render mode configuration API, based on simple on/off commands (eg: "enable mipmap", "disable antialias"). The RSP takes care of converting this higher-level configurations into the low-level RDP register configurations. This also takes care of the complex "1-cycle vs 2-cycle" hardware configuration, including adjusting automatically combiner and blender configuration. See [rdpq_mode.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_mode.h)
-   * High-level API for drawing text on screen, using TrueType fonts. A new tool (`mkfont`) is added to import and convert fonts in the TrueType/OpenType format to a more native, optimized format. The text engine supports variable width and kerning, and optimizes rendering minimizing texture switches. Full unicode range is supported via UTF-8 (but it is possible to specify specific ranges to `mkfont` to only import the required languages). See [rdpq_font.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_font.h) and the [fontdemo](https://github.com/DragonMinded/libdragon/blob/unstable/examples/fontdemo/fontdemo.c) example
-   * RDP validation engine: optionally, the final stream of RDP commands is piped through a validation engine that keeps track of the RDP state and emits warnings and errors for many common programming mistakes. For instance, drawing a palettized sprite without activating palette support in the render mode configuration. The validator contains 70+ different checks and is able to prevent many common mistakes (including ones that are not apparent with emulators). See [rdpq_debug.h](https://github.com/DragonMinded/libdragon/tree/unstable/include/rdpq_debug.h) or the implementation in [rdpq_debug.c](https://github.com/DragonMinded/libdragon/tree/unstable/src/rdpq/rdpq_debug.c)
+   * Low-level "raw" APIs to execute raw RDP commands, via RSP. Raw commands are close to the hardware, though they still hide a few quirks (fixing them up transparently on RSP). See: [rdpq.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq.h).
+   * Higher-level APIs for loading surfaces (eg: textures) into TMEM, including support for all palettized pixel formats (for instance, as generated by the new mksprite tool). See: [rdpq_tex.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_tex.h).
+   * Drawing RDP rectangles, including support for negative coordinates. See: [rdpq_quad.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_quad.h)
+   * Drawing all kinds of screen-space RDP triangles (shaded, textured, z-buffered), with fully correct subpixel precision (no seams). This allows for simple 3D use cases where the CPU can transform the polygons and use the RDP to rasterize them. See [rdpq_tri.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_tri.h)
+   * Higher-level API for drawing arbitrary-sized surfaces, including support for translation, scale and rotation (rotated surfaces are automatically drawn as triangles). This includes splitting the surface in multiple subrects maximizing TMEM usage, and also with optimal usage of the faster LOAD_BLOCK RDP command. See: `rdpq_tex_blit()` in [rdpq_tex.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_tex.h).
+   * High-level user-friendly render mode configuration API, based on simple on/off commands (eg: "enable mipmap", "disable antialias"). The RSP takes care of converting this higher-level configurations into the low-level RDP register configurations. This also takes care of the complex "1-cycle vs 2-cycle" hardware configuration, including adjusting automatically combiner and blender configuration. See [rdpq_mode.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_mode.h)
+   * High-level API for drawing text on screen, using TrueType fonts. A new tool (`mkfont`) is added to import and convert fonts in the TrueType/OpenType format to a more native, optimized format. The text engine supports variable width and kerning, and optimizes rendering minimizing texture switches. Full unicode range is supported via UTF-8 (but it is possible to specify specific ranges to `mkfont` to only import the required languages). See [rdpq_font.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_font.h) and the [fontdemo](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontdemo/fontdemo.c) example
+   * RDP validation engine: optionally, the final stream of RDP commands is piped through a validation engine that keeps track of the RDP state and emits warnings and errors for many common programming mistakes. For instance, drawing a palettized sprite without activating palette support in the render mode configuration. The validator contains 70+ different checks and is able to prevent many common mistakes (including ones that are not apparent with emulators). See [rdpq_debug.h](https://github.com/DragonMinded/libdragon/tree/preview/include/rdpq_debug.h) or the implementation in [rdpq_debug.c](https://github.com/DragonMinded/libdragon/tree/preview/src/rdpq/rdpq_debug.c)
    * RDP disassembly support. The validation engine can optionally also emit a textual stream of disassembled RDP commands in the debug log. This can be activated on specific portions of code to help debugging.
    * Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
    * Automatic, efficient handling of "sync" commands where required
 
 ### OpenGL support
 
-Libdragon unstable contains a full OpenGL 1.1 implementation, with some extensions and additions (include VBOs that are formally part of OpenGL 1.2). This is also similar to OpenGL ES 2.0.
+Libdragon preview contains a full OpenGL 1.1 implementation, with some extensions and additions (include VBOs that are formally part of OpenGL 1.2). This is also similar to OpenGL ES 2.0.
 
 Read the [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64) documentation for more details. Have a look also at the gldemo example:
-https://github.com/DragonMinded/libdragon/blob/unstable/examples/gldemo/gldemo.c
+https://github.com/DragonMinded/libdragon/blob/preview/examples/gldemo/gldemo.c
 
 Note that OpenGL 1.1 is still the "old style" or "legacy" way of OpenGL programming. If you are familiar with modern OpenGL you’ll know that it is all about programmable GLSL shaders which unfortunately cannot be implemented on N64 hardware. Therefore we chose version 1.1 because it fits the N64’s capabilities best. It is based on the “fixed function” pipeline, which implements [Gouraud shading](https://en.wikipedia.org/wiki/Gouraud_shading). The feature set is very similar to what libultra’s official 3D pipeline offers.
 
-The implementation is based on rdpq and features a [full RSP T&L pipeline](https://github.com/DragonMinded/libdragon/blob/unstable/src/GL/rsp_gl_pipeline.S) which is the first open source 3D RSP ucode to be released. Moreover, a full CPU pipeline is also available, and is automatically switched to whenever the current GL state is not supported by the RSP pipeline.
+The implementation is based on rdpq and features a [full RSP T&L pipeline](https://github.com/DragonMinded/libdragon/blob/preview/src/GL/rsp_gl_pipeline.S) which is the first open source 3D RSP ucode to be released. Moreover, a full CPU pipeline is also available, and is automatically switched to whenever the current GL state is not supported by the RSP pipeline.
 
 [Sausage64](https://github.com/buu342/N64-Sausage64) is a third party project to handle sausage-link animations that supports libdragon. Besides this, we are currently lacking tools to import meshes, materials, etc.
 
@@ -71,13 +71,13 @@ You can find lots of resources for old style OpenGL programming:
 
 ### MPEG1 video player
 
-This video player is able to reproduce raw MPEG1 stream. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg) but most of the decoding pipeline (after entropy decoding) has been replaced with a [custom RSP ucode](https://github.com/DragonMinded/libdragon/blob/unstable/src/video/rsp_mpeg1.S). This includes motion compensation, IDCT, dequantization / scaling / oddification, residual calculation. The final step of YUV to RGB conversion is handled through rdpq (so it is performed by the RDP).
+This video player is able to reproduce raw MPEG1 stream. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg) but most of the decoding pipeline (after entropy decoding) has been replaced with a [custom RSP ucode](https://github.com/DragonMinded/libdragon/blob/preview/src/video/rsp_mpeg1.S). This includes motion compensation, IDCT, dequantization / scaling / oddification, residual calculation. The final step of YUV to RGB conversion is handled through rdpq (so it is performed by the RDP).
 
 The player is extremely efficient. It is able to decode videos up to 2Mbit/s of bitrate at 320x240 at 20-25 FPS, or around 1.5Mbit at a somewhat higher resolution. The player has performed very well in a cross-platform video competition held by SegaXTreme in 2022, including outperforming many same-generation consoles. You can read more about the player performance in this [forum post](https://segaxtreme.net/threads/segaxtreme-cross-platform-fmv-competition.25130/page-2#post-182490) which includes also link to sample ROMs.
 
 Compared to Resident Evil 2, this player outperforms it by a wide margin, because most of the decoding is performed on RSP which is an extremely efficient chip for pixel processing and video decoding. In RE2, most of the decoding was performed on the CPU and only the YUV conversion was done on RSP (a step that, by the way, the RDP is even faster at). That was enough for the low-resolution, low-bitrate, low-framerate videos that RE2 had to use for space constraints, but would have not been enough as a stand-alone player for FMVs.
 
-You can have a look at the [videoplayer example](https://github.com/DragonMinded/libdragon/blob/unstable/examples/videoplayer/videoplayer.c) to see how to run the player. Notice that the API is subject to change as it will probably need to be redesigned before landing to trunk.
+You can have a look at the [videoplayer example](https://github.com/DragonMinded/libdragon/blob/preview/examples/videoplayer/videoplayer.c) to see how to run the player. Notice that the API is subject to change as it will probably need to be redesigned before landing to trunk.
 
 NOTE: normally, MPEG video files come in the MPEG container format that muxes audio/video; the video player in libdragon for now only handles video-only container-less streams that are normally distributed with extension `.M1V`. ffmpeg can convert from `.mpeg` to `.m1v`.
 
@@ -101,14 +101,14 @@ Dynamic libraries have the `.dso` extension, and can be loaded using the standar
  * The crash inspector features a new page that lists all loaded dynamic libraries, together with their current memory addresses.
  * Stack traces and symbols are correctly resolved also across dynamic library boundaries.
 
-Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/unstable/examples/overlays.
+Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/preview/examples/overlays.
 
 
 ### Fast math primitives for floating point 3D calculations
 
 Libdragon includes some math primitives like `sinf`, `cosf`, `atan2f` `fmodf`, and others, designed to be used in a typical 3D old-skool game programming scenario, where floating point calculations are often performed in a `-ffast-math` context and do not need to have 1 ULP precision, like standard library. Moreover, most floating point numbers involved in 3d calculations are then eventually converted to fixed point to go into RSP for T&L, so wasting time to obtain 1 ULP is absolutely not necessary.
 
-The provided versions are much faster than the standard library counterparts because of these shortcuts. They do not hijack the standard ones for compatibility concerns, but can be expressly invoked using the `fm_` prefix. See the documentation in [fmath.h](https://github.com/DragonMinded/libdragon/blob/unstable/include/fmath.h) for more information.
+The provided versions are much faster than the standard library counterparts because of these shortcuts. They do not hijack the standard ones for compatibility concerns, but can be expressly invoked using the `fm_` prefix. See the documentation in [fmath.h](https://github.com/DragonMinded/libdragon/blob/preview/include/fmath.h) for more information.
 
 
 ### VADPCM audio compression
