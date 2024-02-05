@@ -18,11 +18,11 @@ The reference documentation (which details of all the modules, header files, fun
  * [Upgrade troubleshooting](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting)
  * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
+ * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
 
 ### Preview branch
 
  * [Overview of the preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)
- * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
  * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
  * [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
