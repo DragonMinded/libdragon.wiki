@@ -1,4 +1,4 @@
-This documents highlights how to best use OpenGL on Nintendo 64 via the libdragon unstable branch. This branch features a OpenGL 1.1/1.2 implementation that implements several official extensions, plus some N64-specific extensions. 
+This documents highlights how to best use OpenGL on Nintendo 64 via the libdragon preview branch. This branch features a OpenGL 1.1/1.2 implementation that implements several official extensions, plus some N64-specific extensions. 
 
 ## Learning OpenGL basics
 
