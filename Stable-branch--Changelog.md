@@ -1,6 +1,6 @@
 # Changelog of the stable branch.
 
-This pages lists all main features that have been merge to the stable branch (`trunk`), and is updated quarterly. If you want to see the upcoming features, have a look at the [unstable branch](https://github.com/DragonMinded/libdragon/wiki/Unstable-branch) which is where features are developed and stabilized.
+This pages lists all main features that have been merge to the stable branch (`trunk`), and is updated quarterly. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
 ## 2023 Q2
 
