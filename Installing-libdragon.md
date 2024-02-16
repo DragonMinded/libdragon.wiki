@@ -77,9 +77,8 @@ WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows
 3. Install the following packages that are needed: these are the Debian names, but they should be similar on all systems: `build-essential` (GCC, binutils, make, autotools, etc.), `texinfo`.
 3. Make sure you have at least 7 GB of disk space available (notice that after build, only about 300 MB will be used, but during build a lot of space is required).
 4. Enter the `tools` directory and Run `./build-toolchain.sh`, let it build and install the toolchain. The process will take a while depending on your computer (1 hour is not unexpected).
-5. Install `libpng-dev` if not already installed.
-6. Make sure that you still have the `N64_INST` variable pointing to the correct directory where the toolchain was installed (`echo $N64_INST`).
-7. Run `./build.sh` at the top-level. This will install libdragon, its tools, and also build all examples.
+5. Make sure that you still have the `N64_INST` variable pointing to the correct directory where the toolchain was installed (`echo $N64_INST`).
+6. Run `./build.sh` at the top-level. This will install libdragon, its tools, and also build all examples.
 
 You are now ready to run the examples on your N64 or emulator.
 
