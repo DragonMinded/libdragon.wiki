@@ -32,6 +32,13 @@ To change the compression level of game code, simply adds this variable to your 
 N64_ROM_ELFCOMPRESS = 2
 ```
 
+DSOs (overlays, that is dynamic libraries of code that is loaded at runtime) are also compressed by default with level 1. To change that, a separate Makefile variable is used:
+
+```
+# Set DSOs compression to level 2
+DSO_COMPRESS_LEVEL = 2
+```
+
 This is an example testing the various compression levels on the "Brew Volley" game example in libdragon:
 
 | Level | Size | Ratio | Compression time |
