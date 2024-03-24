@@ -101,8 +101,7 @@ if (memcmp(id, "ID", 3) != 0) {
 
 Both `asset_load` and `asset_fopen` also works on uncompressed files, not processed via mkasset. This is made it so you can start using them from day zero has a way to load your data into the game, and then later on add compression if needed.
 
-
-
+Notice that `mkasset` default parameters are skewed towards allowing a performant `asset_fopen()`, so it forces compression algorithms to use a very small window (4 KiB). If you load your data files using `asset_load()` exclusively, you can probably obtain slightly better compressions by adding also `--window 256` to the `mkasset` call.
 
 ## Compressing game code
 
