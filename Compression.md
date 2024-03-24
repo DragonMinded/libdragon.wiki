@@ -20,7 +20,7 @@ This is a table that recaps some datapoints (measured against a fixed corpus of 
 
 ## Compressing and loading images (sprites, textures) and fonts
 
-Normally, images are processed via the (`mksprite`)[https://github.com/DragonMinded/libdragon/wiki/Mksprite] tool and converted into the `.sprite` format. Fonts instead are processed via the `mkfont` tool and converted into the `.font64` format.
+Normally, images are processed via the (mksprite)[https://github.com/DragonMinded/libdragon/wiki/Mksprite] tool and converted into the `.sprite` format. Fonts instead are processed via the `mkfont` tool and converted into the `.font64` format.
 
 Both of these formats accept the command line option `-c` or `--compress` which allows to specify the compression level to be used for these files. By default, level 1 is used. To change the compression level, you can add the option to your Makefile like this:
 
