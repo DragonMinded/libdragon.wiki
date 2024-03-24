@@ -39,9 +39,6 @@ Note that libdragon does not support any form of lossy image compression at the 
 
 ## Compressing game code
 
-> [!NOTE]
-> Compression of game code is only supported in the preview branch at the moment.
-
 Libdragon bootcode (IPL3) supports decompression of game code at boot time. Libdragon makefiles using n64.mk are already setup for that: by default, it compresses the game code with level 1 compression, which makes the ROM actually boots faster than uncompressed.
 
 To change the compression level of game code, simply adds this variable to your Makefile:
@@ -70,3 +67,6 @@ This is an example testing the various compression levels on the "Brew Volley" g
 Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
 
 For comparison, `gzip --best` produces a 188 KiB file, and `xz --best` produces a 150 KiB file.
+
+> [!NOTE]
+> Compression of game code is only supported in the preview branch at the moment.
