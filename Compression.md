@@ -18,6 +18,25 @@ This is a table that recaps some datapoints (measured against a fixed corpus of 
 | 2 | 30% | +10% | 200 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
 | 3 | 50% | +40% | 30 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
 
+## Compressing and loading images (sprites, textures) and fonts
+
+Normally, images are processed via the (`mksprite`)[https://github.com/DragonMinded/libdragon/wiki/Mksprite) tool and converted into the `.sprite` format. Fonts instead are processed via the `mkfont` tool and converted into the `.font64` format.
+
+Both of these formats accept the command line option `-c` or `--compress` which allows to specify the compression level to be used for these files. By default, level 1 is used. To change the compression level, you can add the option to your Makefile like this:
+
+```Makefile
+filesystem/%.sprite: assets/%.png
+	@mkdir -p $(dir $@)
+	@echo "    [SPRITE] $@"
+	@$(N64_MKSPRITE) --compress 2 -o "$(dir $@)" "$<"
+```
+
+Note that libdragon does not support any form of lossy image compression at the moment (es: jpeg).
+
+
+
+
+
 ## Compressing game code
 
 > [!NOTE]
