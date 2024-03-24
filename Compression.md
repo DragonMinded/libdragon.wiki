@@ -18,7 +18,7 @@ This is a table that recaps some datapoints (measured against a fixed corpus of 
 | 2 | 30% | +10% | 200 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
 | 3 | 50% | +40% | 30 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
 
-## Compressing main ELF (game code)
+## Compressing game code
 
 > [!NOTE]
 > Compression of game code is only supported in the preview branch at the moment.
