@@ -38,6 +38,8 @@ Note that libdragon does not support any form of lossy image compression at the 
 
 Libdragon compression library can be used also to compress your own arbitrary files. To do so, you must use the `mkasset` tool to compress the files, and then load them using the asset library ([asset.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/asset.h)). 
 
+### Compressing the files 
+
 Invoking `mkasset` manually is quite easy:
 
 ```bash
@@ -56,6 +58,8 @@ filesystem/%.dat: assets/%.dat
 ```
 
 The above rule will compress via `mkasset` all `.dat` files in the `assets/` directory, and put the compressed files into the `filesystem` directory.
+
+### Loading the compressed files 
 
 Before loading the assets, you must initialize the compression algorithms. This is required so that libdragon can avoid linking in too much code into the final game: if a certain compression algorithm is not used by your assets, it will no the linked. To initalize each compression algorithm, use `asset_init_compression`:
 
