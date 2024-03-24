@@ -14,9 +14,9 @@ This is a table that recaps some datapoints (measured against a fixed corpus of 
 
 | Level | Ratio | Ratio vs gzip | Load+Decomp speed | Notes |
 | ---- | --- | -- | -- | -- |
-| 1 | 20% | +2% | 100 KiB/s | Faster than uncompressed, used by default on everything |
-| 2 | 30% | +10% | 200 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
-| 3 | 50% | +40% | 30 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
+| 1 |  | | ? KiB/s | Faster than uncompressed, used by default on everything |
+| 2 |  |  | ? KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
+| 3 |  | | ? KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
 
 > [!NOTE]
 > Compression level 3 is only supported in the preview branch at the moment.
