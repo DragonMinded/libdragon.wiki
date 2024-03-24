@@ -34,6 +34,66 @@ filesystem/%.sprite: assets/%.png
 Note that libdragon does not support any form of lossy image compression at the moment (es: jpeg).
 
 
+## Compressing arbitrary data files
+
+Libdragon compression library can be used also to compress your own arbitrary files. To do so, you must use the `mkasset` tool to compress the files, and then load them using the asset library ([asset.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/asset.h)). 
+
+Invoking `mkasset` manually is quite easy:
+
+```bash
+$ $N64_INST/bin/mkasset --compression 1 -o filesystem myfile.dat
+```
+
+By default, the file will be overwritten with the compressed version, or you can use `-o` to specify an output directory. You can even pass multiple files on the command line if you want.
+
+Invoking mkasset from a Makefile can be done with a custom rule:
+
+```Makefile
+filesystem/%.dat: assets/%.dat
+	@mkdir -p $(dir $@)
+	@echo "    [DAT] $@"
+	@$(N64_BINDIR)/mkasset --compress 2 -o "$(dir $@)" "$<"
+```
+
+The above rule will compress via `mkasset` all `.dat` files in the `assets/` directory, and put the compressed files into the `filesystem` directory.
+
+Before loading the assets, you must initialize the compression algorithms. This is required so that libdragon can avoid linking in too much code into the final game: if a certain compression algorithm is not used by your assets, it will no the linked. To initalize each compression algorithm, use `asset_init_compression`:
+
+```C
+// Initialize compression level 3
+asset_init_compression(3);
+```
+
+Notice that compression level 1 is initialized by default, so you don't need to do anything if you use the default compression level.
+
+The asset library provides two main entrypoints: `asset_load()` and `asset_fopen()`.
+
+`asset_load()` just loads the whole file into memory, uncompresses it and return a pointer to it:
+
+```C
+int sz;
+void *data = asset_load("rom:/mydata.dat", &sz);
+```
+
+It also returns the (uncompressed) size of the asset in case it is useful. The returned buffer can be disposed via `free()`.
+
+`asset_fopen()` can be used to parse the file as it is being read (and uncompressed) from disk, without reading it all into RAM:
+
+```C
+int sz;
+FILE *f = asset_fopen("rom:/mydata.dat", &sz);
+
+char id[3];
+fread(id, 1, 3, f); 
+if (memcmp(id, "ID", 3) != 0) {
+   ....
+}
+
+[ ... proceed reading the file ... ]
+```
+
+Both `asset_load` and `asset_fopen` also works on uncompressed files, not processed via mkasset. This is made it so you can start using them from day zero has a way to load your data into the game, and then later on add compression if needed.
+
 
 
 
