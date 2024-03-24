@@ -42,3 +42,5 @@ This is an example testing the various compression levels on the "Brew Volley" g
 | 3 | 155 KiB |  37.6% | 6.09 s |
 
 Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
+
+For comparison, `gzip --best` produces a 188 KiB file, and `xz --best` produces a 150 KiB file.
