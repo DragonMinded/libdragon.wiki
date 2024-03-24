@@ -43,14 +43,14 @@ Libdragon bootcode (IPL3) supports decompression of game code at boot time. Libd
 
 To change the compression level of game code, simply adds this variable to your Makefile:
 
-```
+```Makefile
 # Set game code compression to level 2
 N64_ROM_ELFCOMPRESS = 2
 ```
 
 DSOs (overlays, that is dynamic libraries of code that is loaded at runtime) are also compressed by default with level 1. To change that, a separate Makefile variable is used:
 
-```
+```Makefile
 # Set DSOs compression to level 2
 DSO_COMPRESS_LEVEL = 2
 ```
