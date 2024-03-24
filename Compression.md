@@ -23,3 +23,22 @@ This is a table that recaps some datapoints (measured against a fixed corpus of 
 > [!NOTE]
 > Compression of game code is only supported in the preview branch at the moment.
 
+Libdragon bootcode (IPL3) supports decompression of game code at boot time. Libdragon makefiles using n64.mk are already setup for that: by default, it compresses the game code with level 1 compression, which makes the ROM actually boots faster than uncompressed.
+
+To change the compression level of game code, simply adds this variable to your Makefile:
+
+```
+# Set game code compression to level 2
+N64_ROM_ELFCOMPRESS = 2
+```
+
+This is an example testing the various compression levels on the "Brew Volley" game example in libdragon:
+
+| Level | Size | Ratio | Compression time |
+| --  | -- | -- | -- |
+| 0 | 412 KiB | 100.0% | 0.00 s | 
+| 1 | 245 KiB |  59.5% | 0.39 s |
+| 2 | 177 KiB |  43.0% | 2.93 s |
+| 3 | 155 KiB |  37.6% | 6.09 s |
+
+Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
