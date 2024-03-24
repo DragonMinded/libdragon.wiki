@@ -19,6 +19,7 @@ The reference documentation (which details of all the modules, header files, fun
  * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
+ * [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression)
 
 ### Preview branch
 
