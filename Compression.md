@@ -14,10 +14,10 @@ This is a table that recaps some datapoints and give some advice:
 
 | Level | Size | Ratio | Size vs gzip | Load time | Load speed | Notes |
 | ---- | --- | --- | -- | -- | -- | -- |
-| 0 | 1024 KiB |  100% | --     | 220 s | 4652 KiB/s | Uncompressed data. This is normally never used, given that level 1 is faster |
-| 1 | 364 KiB  | 35,5% | +9.6%  | 156 s | 6577 KiB/s | Faster than uncompressed, used by default on everything |
-| 2 | 309 KiB  | 30.2% | -6.9%  | 237 s | 4318 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
-| 3 | 284 KiB  | 27,7% | -14.5% | 1133 s | 904 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
+| 0 | 1024 KiB |  100% | --     | 220 ms | 4652 KiB/s | Uncompressed data. This is normally never used, given that level 1 is faster |
+| 1 | 364 KiB  | 35,5% | +9.6%  | 156 ms | 6577 KiB/s | Faster than uncompressed, used by default on everything |
+| 2 | 309 KiB  | 30.2% | -6.9%  | 237 ms | 4318 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
+| 3 | 284 KiB  | 27,7% | -14.5% | 1133 ms | 904 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
 
 The corpus of 1 MiB is made of mixed game assets (mainly pictures in various pixel formats). For comparison `gzip --best` compresses the corpus to 332 KiB, and `xz --best` to 292 KiB. The load time is measured as the total time for the `asset_load()` function to return, so includes the whole asset loading process (filesystem lookup, memory allocation, file reading, and decompression) and all the internal overheads: it is really the real world loading time to be expected in games.
 
