@@ -123,14 +123,16 @@ DSO_COMPRESS_LEVEL = 2
 
 This is an example testing the various compression levels on the "Brew Volley" game example in libdragon:
 
-| Level | Size | Ratio | Compression time |
-| --  | -- | -- | -- |
-| 0 | 412 KiB | 100.0% | 0.00 s | 
-| 1 | 245 KiB |  59.5% | 0.39 s |
-| 2 | 177 KiB |  43.0% | 2.93 s |
-| 3 | 155 KiB |  37.6% | 6.09 s |
+| Level | Size | Ratio | Compression time | Boot time |
+| --  | -- | -- | -- | -- |
+| 0 | 412 KiB | 100.0% | 0.00 s | 139 ms |
+| 1 | 245 KiB |  59.5% | 0.39 s | 112 ms |
+| 2 | 177 KiB |  43.0% | 2.93 s | 161 ms |
+| 3 | 155 KiB |  37.6% | 6.09 s | 647 ms |
 
-Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
+Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Boot time is the time at which the N64 calls the C `main()` function, so it also includes the game code decompression.
+
+Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
 
 For comparison, `gzip --best` produces a 188 KiB file, and `xz --best` produces a 150 KiB file.
 
