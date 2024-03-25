@@ -10,13 +10,16 @@ The actual algorithm behind each level is considered an implementation detail; a
  * **Level 2**: this is a good intermediate compression level. The ratio is quite good (better than `gzip -9` in most cases), but it is still decently fast at decompressing. Currently, the algorithm uses is [LHA-LH5](https://en.wikipedia.org/wiki/LHA_(file_format)#Canonical_LZH) in the stable branch, and [Aplib](https://ibsensoftware.com/products_aPLib.html) in the preview branch.
  * **Level 3**: this is an ultra high compression level. It is tuned for absolutely maximum compression at the expense of decompression time. The compression ratio is incredibly high, and it approaches best-in-class on PC too (like xz or 7zip), thanks also to the fact that N64 files are generally quite small by today's standard. Decompression time is quite high though: turning it on for all assets will definitely, noticeably increase loading times for your game, and possibly making them too long. It is mostly meant to be used for rarely loaded assets (eg: error screens) or in situations where loading times are not important. It is currently available only in the preview branch, and it uses the [Shrinkler](https://github.com/askeksa/Shrinkler) algorithm
 
-This is a table that recaps some datapoints (measured against a fixed corpus of game assets) and give some advice.
+This is a table that recaps some datapoints and give some advice:
 
-| Level | Ratio | Ratio vs gzip | Load+Decomp speed | Notes |
-| ---- | --- | -- | -- | -- |
-| 1 |  | | ? KiB/s | Faster than uncompressed, used by default on everything |
-| 2 |  |  | ? KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
-| 3 |  | | ? KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
+| Level | Size | Ratio | Size vs gzip | Load time | Load speed | Notes |
+| ---- | --- | --- | -- | -- | -- | -- |
+| 0 | 1024 KiB |  100% | --     | 220 s | 4652 KiB/s | Faster than uncompressed, used by default on everything |
+| 1 | 364 KiB  | 35,5% | +9.6%  | 156 s | 6577 KiB/s | Faster than uncompressed, used by default on everything |
+| 2 | 309 KiB  | 30.2% | -6.9%  | 237 s | 4318 KiB/s | Good for assets loaded during level changes; might not be fast enough for data streamed during game |
+| 3 | 284 KiB  | 27,7% | -14.5% | 1133 s | 904 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
+
+The corpus of 1 MiB is made of mixed game assets (mainly pictures in various pixel formats). For comparison `gzip --best` compresses the corpus to 332 KiB, and `xz --best` to 292 KiB. The load time is measured as the total time for the `asset_load()` function to return, so includes the whole asset loading process (filesystem lookup, memory allocation, file reading, and decompression) and all the internal overheads: it is really the real world loading time to be expected in games.
 
 > [!NOTE]
 > Compression level 3 is only supported in the preview branch at the moment.
