@@ -9,11 +9,7 @@ Installing the toolchain can be fast (if you get a binary version) or slow (if y
 
 Viceversa, compiling libdragon and its tools takes one minute or so, and you can do this as many times as you want, including upgrading libdragon every day (especially if you follow the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)). You can upgrade libdragon freely and even have ten different versions on your computer. But you still just need one toolchain.
 
-## Binary installation of the toolchain
-
-This is the recommended installation procedure as it is the fastest. You will download a precompiled toolchain and install it on your system. There are a few different options, also depending on the operating system you work on.
-
-### Option 1: installation through Docker, with the libdragon CLI
+## Option 1: binary installation through Docker, with the libdragon CLI
 
 **Supported OS:** Windows, Linux, macOS x86/arm
 
@@ -30,13 +26,18 @@ See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quick
    b. Or, if you have `npm` installed (at least verstion 14), run `npm install -g libdragon`.
 
 3. Run `libdragon init` to create a skeleton project. The first time ever you run this, it will also download the libdragon Docker image that contains the toolchain. It will also download libdragon itself and builds it for you.
-4. Run `libdragon make` to compile a build a ROM
+4. If you want to use the preview branch of libdragon, you can switch to it now as follows:
+```
+git -C ./libdragon checkout preview
+libdragon install
+```
+4. Run `libdragon make` to compile and build an initial test ROM
 
 If you want, you can also compile and run one of the examples that will be found in `libdragon/examples` in the skeleton project.
 
 Note for Apple Silicon users: we ship and update the docker container image for both x86-64 and arm64, so this option works on Apple Silicon machines too.
 
-### Option 2: download a prebuilt toolchain via zip file or deb/rpm
+## Option 2: download a prebuilt binary toolchain via zip file or deb/rpm
 
 **Supported OS:** Windows (requires WSL2 or msys2), Linux
 
@@ -65,7 +66,10 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
   3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/libdragon`). The `./build.sh` will ask for sudo when needed to install into `/opt/libdragon`.
 
-## Compile and install the toolchain from sources
+## Option 3: compile and install the toolchain from sources
+
+> [!NOTE]
+> Building a toolchain from sources can take a long time. Time of 1 hr or more are not unexpected, especially if you don't have the latest gaming PC on the market.
 
 **Supported OS**: Windows via WSL2 or msys2, Linux, macOS x86/arm
 
