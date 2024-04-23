@@ -7,7 +7,7 @@ Libdragon ships with three different data compression algorithms, generically id
 The actual algorithm behind each level is considered an implementation detail; as new algorithms are tested on N64, libdragon can change the algorithms at any point, even in the stable branch (that is, a change of compression algorithm is not considered a breaking change). It is thus important that compression of data happens during build, and compressed data is **not** committed to the game repository: such pre-compressed, committed data might in fact turn out to be unusable with future libdragon versions.
 
  * **Level 1**: this is fastest compression level. The ratio is not great (normally worse than gzip, just to give a ballpark) but it is so fast at decompressing that it achieves an important property: data compressed at level 1 is **faster at loading and decompressing, than loading uncompressed data**. This surprising result happens because the time saved by loading data fewer bytes from ROM is enough to counterbalance the time spent in decompressing the data. This property has been proven true with so many different kind of data, that can be considered true for all data. Currently, the algorithm used is [LZ4 by Yann Collet](https://lz4.org).
- * **Level 2**: this is a good intermediate compression level. The ratio is quite good (better than `gzip -9` in most cases), but it is still decently fast at decompressing. Currently, the algorithm uses is [LHA-LH5](https://en.wikipedia.org/wiki/LHA_(file_format)#Canonical_LZH) in the stable branch, and [Aplib](https://ibsensoftware.com/products_aPLib.html) in the preview branch.
+ * **Level 2**: this is a good intermediate compression level. The ratio is quite good (better than `gzip -9` in most cases), but it is still decently fast at decompressing. Currently, the algorithm is [Aplib](https://ibsensoftware.com/products_aPLib.html).
  * **Level 3**: this is an ultra high compression level. It is tuned for absolutely maximum compression at the expense of decompression time. The compression ratio is incredibly high, and it approaches best-in-class on PC too (like xz or 7zip), thanks also to the fact that N64 files are generally quite small by today's standard. Decompression time is quite high though: turning it on for all assets will definitely, noticeably increase loading times for your game, and possibly making them too long. It is mostly meant to be used for rarely loaded assets (eg: error screens) or in situations where loading times are not important. It is currently available only in the preview branch, and it uses the [Shrinkler](https://github.com/askeksa/Shrinkler) algorithm
 
 This is a table that recaps some datapoints and give some advice:
@@ -20,9 +20,6 @@ This is a table that recaps some datapoints and give some advice:
 | 3 | 284 KiB  | 27,7% | -14.5% | 1133 ms | 904 KiB/s | Loading is very slow; good for assets loaded very rarely like error screen, or for situations where loading time is not a huge issue |
 
 The corpus of 1 MiB is made of mixed game assets (mainly pictures in various pixel formats). For comparison `gzip --best` compresses the corpus to 332 KiB, and `xz --best` to 292 KiB. The load time is measured as the total time for the `asset_load()` function to return, so includes the whole asset loading process (filesystem lookup, memory allocation, file reading, and decompression) and all the internal overheads: it is really the real world loading time to be expected in games.
-
-> [!NOTE]
-> Compression level 3 is only supported in the preview branch at the moment.
 
 ## Compressing and loading images (sprites, textures) and fonts
 
