@@ -6,17 +6,13 @@ This is where development happens, so you can go fully bleeding edge. Notice tha
 
 ## Features
 
-### Asset compression
+### Improve boot (open-source IPL3)
 
-Libdragon stable now supports an [asset API](https://github.com/DragonMinded/libdragon/blob/preview/include/asset.h) to load data files into memory from DragonFS with transparent decompression. Compare to the stable version, the preview version has 3 compression levels:
+In the preview branch, the IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/preview/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and support decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
 
- * Level 1: based on the modern [LZ4 compressor](https://lz4.org), it offers reasonable compression ratios with blazingly fast decompression. Loading *and* decompressing an asset compressed with level 1 is normally much faster than loading the same asset in its original uncompressed format. This is the same as stable, but the decompression code has been optimized to be even faster.
- * Level 2: on preview, we use an algorithm called [aplib](https://github.com/emmanuel-marty/apultra) which is a byte oriented LZSS compressor, with better-than-gzip ratios for small compressible assets like those normally bundled in a N64 rom. It compresses quite a bit more than the algorithm uses as level 2 on stable, but it's also faster at decompressing.
- * Level 3: on preview, a third level was added based on [Shrinkler](https://github.com/askeksa/Shrinkler/). This implements just the core concept of LZMA, in a stripped down version that can use a small decompressor that uses little memory. Compression ratio is very very high (up to LZMA/XZ levels), especially for small files, but decompression speed can be 5-6 times slower than level 1. Decompression speed can thus visibly impact loading times.
+Thanks to ELF file compressions and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive).
 
-The new asset API allows both to load the full file into memory in one go ([asset_load()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L65)), or to decompress it transparently while reading it from disk via a `FILE*` interface ([asset_fopen()](https://github.com/DragonMinded/libdragon/blob/3452a10cb722d389347b2ca6589eeb6f37b2e94b/include/asset.h#L81)). Moreover, both the sprite API and the rdpq font API have been updated to transparently handle compressed `.sprite` and `.font64` files, respectively. The API is designed so that it's possible to either compress or not compress asset files, with no changes in application code.
-
-To compress a custom binary file in libdragon format, a new tool (`mkasset`) is now available, though compression support will also be integrated in existing conversion tools where it makes sense to avoid having to change two different tools; for instance, `mksprite` now supports `--compress`, which is equivalent to running `mkasset` on the generated `.sprite` file.
+You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/preview/boot/README.md) for more details. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using the preview branch, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
 
 ### New Mksprite and sprite API
 
