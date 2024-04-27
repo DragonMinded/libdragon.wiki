@@ -1,6 +1,13 @@
 # Changelog of the stable branch.
 
-This pages lists all main features that have been merge to the stable branch (`trunk`), and is updated quarterly. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
+This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bugfixes are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
+
+## 2023 Q4
+
+### Upgrade builtin FatFS
+
+Builtin FatFS has been upgraded to R0.15 Patch3.
+
 
 ## 2023 Q3
 
