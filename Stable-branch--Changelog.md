@@ -11,6 +11,16 @@ Libdragon now has a nice logo, designed by Spooky Илюха and Cedar Branch:<b
 
 See the wiki page about [Logos](https://github.com/DragonMinded/libdragon/wiki/Logos) for more information.
 
+### Reworked display filtering options
+
+`display_init` has been reworked to clarify the various filters performed by VI and rule out invalid configurations that might create video errors on specific configurations. The old `ANTIALIAS_*` macros have been deprecated (as in general antialias is just one of the possible filters) and in their place, you can now use the new `FILTER_*` macros:
+
+ * `FILTER_NONE`: disable any kind of filtering; the framebuffer is scaled to the TV resolution just skipping pixels or duplicating them, with no interpolation at all.
+ * `FILTER_RESAMPLE`: the framebuffer is scaled to the TV size using bilinear interpolation.
+ * `FILTER_DEDITHER`: Post-process dithering as performed by RDP during triangle drawing, trying to reconstruct a 32-bpp cleaner output. Scaling is performed without bilinear.
+ * `FILTERS_RESAMPLE_ANTIALIAS`: Post-process outer triangle edges to smooth them with the nearest pixels to avoid jagged lines; this is a crude form of anti-aliasing. Scaling is performed with bilinear filter.
+ * `FILTERS_RESAMPLE_ANTIALIAS_DEDITHER`: Post-process using both dedither and antialiasing. Scaling is performed with bilinear filter.
+
 
 ## 2023 Q2
 
