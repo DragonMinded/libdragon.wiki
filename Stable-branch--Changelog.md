@@ -2,6 +2,16 @@
 
 This pages lists all main features that have been merge to the stable branch (`trunk`), and is updated quarterly. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
+## 2023 Q3
+
+### New logo
+
+Libdragon now has a nice logo, designed by Spooky Илюха and Cedar Branch:<br/>
+<img src="https://github.com/DragonMinded/libdragon/assets/127010686/1167a1e7-6773-4a67-97d4-d251c12ef8ba" width="200">
+
+See the wiki page about [Logos](https://github.com/DragonMinded/libdragon/wiki/Logos) for more information.
+
+
 ## 2023 Q2
 
 ### Stack traces on crashes and interactive crash inspector
