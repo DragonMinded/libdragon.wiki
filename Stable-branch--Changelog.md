@@ -21,6 +21,22 @@ See the wiki page about [Logos](https://github.com/DragonMinded/libdragon/wiki/L
  * `FILTERS_RESAMPLE_ANTIALIAS`: Post-process outer triangle edges to smooth them with the nearest pixels to avoid jagged lines; this is a crude form of anti-aliasing. Scaling is performed with bilinear filter.
  * `FILTERS_RESAMPLE_ANTIALIAS_DEDITHER`: Post-process using both dedither and antialiasing. Scaling is performed with bilinear filter.
 
+### Mikmod is not built anymore by default
+
+Libdragon previously always built the mikmod module player library. This was a very old port using CPU only, that doesn't perform very well. The new RSP mixer library together with the xm64 player is a superior option for a game (even if it supports only the .XM format, you can use tools OpenMPT to convert other module formats to XM, with minimal to none loss).
+
+If you still need mikmod, you can build it manually using the provided script `tools/build-mikmod.sh`.
+
+### New asset library
+
+Libdragon now features a library to help loading asset files from the filesystem, with transparent compression support. The library is used via two main functions:
+
+ * `asset_load()`: fully load a file from the filesystem into RDRAM, allocating the required memory from the heap. If the file is compressed, it is transparently decompressed during load.
+ * `asset_fopen()`: return a FILE* which can be used to read and parse a file a bit at a time, with optional transparent decompression. This can be used for file formats that require parsing or for files that can be streamed.
+
+To compress files, you can use the new `mkasset` tool. Currently two compression levels are support: level 1 which is very fast and with lower compression ratio, and level 2 which is slower but with higher compression ratio. The actual algorithms at the moment are LZ4 and LZH5 respectively but this is an implementation detail. Do not commit compressed assets to your repo as the compressed format can change at any time; instead, compress them during the build.
+
+For more information, refer to the new [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression) page in the wiki.
 
 ## 2023 Q2
 
