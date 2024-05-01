@@ -27,8 +27,7 @@
      instance, drawing a palettized sprite without activating palette support
      in the render mode configuration. The validator contains 70+ different 
      checks and is able to prevent many common mistakes (including ones that
-     are not apparent with emulators). See rdpq_debug.h or the implementation in rdpq_debug.c
-    
-RDP disassembly support. The validation engine can optionally also emit a textual stream of disassembled RDP commands in the debug log. This can be activated on specific portions of code to help debugging.
-Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
-Automatic, efficient handling of "sync" commands where required
+     are not apparent with emulators). See rdpq_debug.h or the implementation in rdpq_debug.c 
+   * RDP disassembly support. The validation engine can optionally also emit a textual stream of disassembled RDP commands in the debug log. This can be activated on specific portions of code to help debugging.
+   * Ability to pre-compile "blocks" of commands to execute many times with zero CPU usage (based on rspq).
+   * Automatic, efficient handling of "sync" commands where required
