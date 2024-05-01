@@ -1,3 +1,5 @@
+# WIP - NOT READY
+
    * Low-level "raw" APIs to execute raw RDP commands, via RSP. Raw commands are
      close to the hardware, though they still hide a few quirks (fixing them up
      transparently on RSP). [rdpq.h](https://github.com/DragonMinded/libdragon/tree/trunk/include/rdpq.h)
