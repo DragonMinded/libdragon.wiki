@@ -11,7 +11,7 @@ The reference documentation (which details of all the modules, header files, fun
 
  * [Installing libdragon](https://github.com/DragonMinded/libdragon/wiki/Installing-libdragon)
  * [Logos](https://github.com/DragonMinded/libdragon/wiki/Logos)
- * [Projects using libdragon]
+ * [Projects using libdragon](https://github.com/DragonMinded/libdragon/wiki/Projects-using-libdragon)
 
 ### Stable branch
 
