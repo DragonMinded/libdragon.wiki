@@ -73,9 +73,27 @@ collecting kerning information
 compressed: ./Roboto-Medium.font64 (4680 -> 3459, ratio 73.9%)
 ```
 
-![Roboto-Medium font64_0](https://github.com/DragonMinded/libdragon/assets/1014109/e4b0f818-3801-4c77-be4c-655dc626f506)
+<img width="258" src="https://github.com/DragonMinded/libdragon/assets/1014109/e4b0f818-3801-4c77-be4c-655dc626f506">
 
+But if you try to raise the size to 16, it ends up being split into two atlases:
 
+```
+$ $N64_INST/bin/mkfont -v --size 16 Roboto-Medium.ttf
+Converting: Roboto-Medium.ttf -> ./Roboto-Medium.font64
+processing codepoint range: 0020 - 007F
+aliased glyphs detected (format: 4 bpp)
+created atlas 0: 126 x 64 pixels (83 glyphs)
+created atlas 1: 14 x 60 pixels (11 glyphs)
+collecting kerning information
+compressed: ./Roboto-Medium.font64 (6592 -> 4699, ratio 71.3%)
+```
+
+First atlas:<br/>
+<img width="378" src="https://github.com/DragonMinded/libdragon/assets/1014109/e32b84f3-2c5f-4b6a-952a-e7c9709f9412">
+<br/>Second atlas:<br/>
+<img width="42" src="https://github.com/DragonMinded/libdragon/assets/1014109/d10c1c40-fcff-47c7-8c7c-0ea9f31897aa">
+
+Multiple atlases are handled just as well at runtime by minimizing texture loads and switches, but they are still more resource intensive to handle.
 
 ### `--range` and Unicode
 
@@ -86,8 +104,19 @@ To export more glyphs, you must explicitly use `--range`, possibly multiple time
 For instance, if you want to also export Katakana glyphs to be able to write Japanese text, use:
 
 ```
-$ $N64_INST/bin/mkfont --range 20-7F --range 30A0—30FF Roboto-
+$ $N64_INST/bin/mkfont -v --size 13 --range 20-7F --range 30A0—30FF arial-unicode-ms.ttf
+Converting: arial-unicode-ms.ttf -> ./arial-unicode-ms.font64
+asc: 14 dec: -4 scalable:1 fixed:0
+processing codepoint range: 0020 - 007F
+aliased glyphs detected (format: 4 bpp)
+created atlas 0: 100 x 53 pixels (94 glyphs)
+processing codepoint range: 30A0 - 30FF
+created atlas 0: 128 x 64 pixels (69 glyphs)
+created atlas 1: 126 x 20 pixels (25 glyphs)
+compressed: ./arial-unicode-ms.font64 (11672 -> 7210, ratio 61.8%)
+```
 
+In the above example, mkfont generates one atlas for the ASCII range, and two of them for the Katakana range. mkfont will always generate disjoint atlases for different ranges. This is because normally characters from different ranges are less likely to be used in the same text (eg: how many times the same text will mix Japanese and Greek glyphs?), with the obvious exceptions of ASCII characters.
 
 
 ### `--no-kerning`
