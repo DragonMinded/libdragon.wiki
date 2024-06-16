@@ -106,14 +106,13 @@ For instance, if you want to also export Katakana glyphs to be able to write Jap
 ```
 $ $N64_INST/bin/mkfont -v --size 13 --range 20-7F --range 30A0—30FF arial-unicode-ms.ttf
 Converting: arial-unicode-ms.ttf -> ./arial-unicode-ms.font64
-asc: 14 dec: -4 scalable:1 fixed:0
 processing codepoint range: 0020 - 007F
 aliased glyphs detected (format: 4 bpp)
-created atlas 0: 100 x 53 pixels (94 glyphs)
+created atlas 0: 192 x 28 pixels (94 glyphs)
 processing codepoint range: 30A0 - 30FF
 created atlas 0: 128 x 64 pixels (69 glyphs)
-created atlas 1: 126 x 20 pixels (25 glyphs)
-compressed: ./arial-unicode-ms.font64 (11672 -> 7210, ratio 61.8%)
+created atlas 1: 80 x 28 pixels (25 glyphs)
+compressed: ./arial-unicode-ms.font64 (11560 -> 7214, ratio 62.4%)
 ```
 
 In the above example, mkfont generates one atlas for the ASCII range, and two of them for the Katakana range. mkfont will always generate disjoint atlases for different ranges. This is because normally characters from different ranges are less likely to be used in the same text (eg: how many times the same text will mix Japanese and Greek glyphs?), with the obvious exceptions of ASCII characters.
