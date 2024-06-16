@@ -40,4 +40,8 @@ By default, mkfont exports kerning information from the TTF font, if provided. K
 
 Left image is without kerning adjustments, right image is with kerning adjustment.
 
-Kerning does increase `.font64` file size and brings some runtime overhead. Normally, it is suggested to leave it on unless the performance must be kept to the bare minimum (though in that case, it might be better to choose a font that doesn't require kerning rather than ignoring the kerning that the designer thought it was needed).
+Kerning does increase `.font64` file size and brings some very tiny runtime overhead. For instance, the Pacifico font used in these screenshots is 10568 bytes (with default libdragon compression), and its size can be reduced to 9821 bytes by disabling kerning.
+
+Normally, it is suggested to leave kerning on, unless the performance must be kept to the bare minimum (though in that case, it might be better to choose a font that doesn't require kerning rather than ignoring the kerning that the designer thought it was needed).
+
+
