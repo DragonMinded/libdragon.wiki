@@ -167,7 +167,8 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 
 <img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/DragonMinded/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
 
-By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoit
+By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
+
 
 
 
