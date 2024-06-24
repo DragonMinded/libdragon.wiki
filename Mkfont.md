@@ -1,5 +1,9 @@
 Mkfont is the tool that is used to import a font from TrueType / OpenType format and convert it into the libdragon native `.font64` format. Mkfont is a sophisticated tool that performs many advanced optimizations automatically depending on the provided file. This page explains the various options and give some examples of the possible conversions.
 
+In addition to TrueTypes, mkfont also supports bitmap fonts in the [BMFont format](https://www.angelcode.com/products/bmfont/doc/file_format.html). AngelCode BMFont is a tool that is normally used to convert TrueTypes to bitmaps, but it has also become a standard for providing bitmap fonts in PNG format and their associated metadata (list of glyphs, positions within the picture, etc.). Notice that you shouldn't use the BMFont to convert TrueType fonts (mkfont has many more N64-specific optimizations); the support is meant just for bitmap formats.
+
+To quickly test a font, just drop it among the assets of the [fontgallery example](https://github.com/DragonMinded/libdragon/tree/preview/examples/fontgallery) and rebuild it. You can tweak conversions options in the `Makefile` if needed, but default conversion often gives a first reasonable result.
+
 If you want to learn how to draw text on the screen using a `.font64` file crated by Mkfont, you can have a look at the documentation at the top of [rdpq_text.h](https://github.com/DragonMinded/libdragon/blob/preview/include/rdpq_text.h) to get a feeling of the API. The documentation there contains also several examples.
 
 ## Basic mkfont usage
@@ -19,10 +23,10 @@ rdpq_text_register_font(ROBOTO, rdpq_font_load("rom:/Roboto-Medium.font64"));
 
 [...]
 
-rdpq_text_printf(NULL, ROBOTO, 100, 100, "Hello, world!");
+rdpq_text_printf(NULL, ROBOTO, 100, 100, "Hello, %s!", "world");
 ```
 
-You will normally want to run this as part of your Makefile (see fontdemo's [Makefile](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontdemo/Makefile) for an example), but running `mkfont` manually can be useful to test its features.
+You will normally want to run this as part of your Makefile (see fontgallery's [Makefile](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontgallery/Makefile) for an example), but running `mkfont` manually can be useful to test its features.
 
 > [!TIP]
 > If you use libdragon docker, remember to use `libdragon exec mkfont` to run mkfont, or any other tool.
@@ -32,7 +36,7 @@ You will normally want to run this as part of your Makefile (see fontdemo's [Mak
 These are the command line options supported by mkfont:
 
 ```
-mkfont -- Convert TTF/OTF fonts into the font64 format for libdragon
+mkfont -- Convert TTF/OTF/BMFont fonts into the font64 format for libdragon
 
 Usage: ./mkfont [flags] <input files...>
 
@@ -52,8 +56,9 @@ TTF/OTF specific flags:
    --monochrome              Force monochrome output, with no aliasing (default: off)
    --outline <width>         Add outline to font, specifying its width in (fractional) pixels
 
-It is possible to convert multiple ranges of codepoints, by specifying
---range more than one time.
+BMFont specific flags:
+   --format <format>         Specify the output texture format. Valid options are:
+                             RGBA16, RGBA32, CI4, CI8 (default: RGBA16)
 ```
 
 ### `--size`
