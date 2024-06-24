@@ -18,6 +18,22 @@ rdpq_font currently supports 5 different font types:
 | **Aliased with outlines**. Just like for monochrome fonts, mkfont also allows to create outlines for aliased fonts. In this case, the size of the outline can be tuned with subpixel precision, so for instance it is possible to request a 1.5 pixel outline for a slightly bolder look. Both the outline color and the fill color can be changed at runtime. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 45" src="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 51" src="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"></a> |
 | **Bitmap fonts**. These fonts do not come from TTF files but rather BMFont files, so they are shipped as PNGs. This gives full creativity to the designer, as the font can embed gradients, or colors of any sort. Obviously, the font color cannot be changed at runtime, as it is pre-colored. At the same time, the font can contain outlines or drop-shadows to help in low contrast settings. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"><img width="752" alt="Screenshot 2024-06-24 alle 15 51 13" src="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"> <img width="752" alt="Screenshot 2024-06-24 alle 15 51 19" src="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"></a>
 
+### Technical details on atlas generations
+
+When mkfont processes a font, it creates texture atlases, which are bitmaps where all glyphs are rasterized and packed together in the smallest possible form factor, while still respecting N64 RDP hardware texture limits.
+
+<img width="894" alt="Screenshot 2024-06-17 alle 17 50 32" src="https://github.com/DragonMinded/libdragon/assets/1014109/d260b5f7-9081-4176-8d27-a63d71445780">
+
+Depending on the texture type (explained before), atlases use different pixel formats. 
+
+ * Monochrome, no outline: in this case, atlases are generated using a special 1 bpp packed format, since each texel requires just 1 bit to encoded. While RDP does not natively support 1 bpp, a trick is used by encoding 4 layers into a CI4 atlas and then using special palettes to isolate each layer. Fonts packed in this format are extremely tight.
+ * Monochrome, outline: in this case, atlases are generated using a special 2 bpp packed format. In fact, for each texel we have 3 possible values to encode: either the texel is transparent, or it is part of the outline, or it is part of the glyph. This means that 2 bits are enough, and using a trick similar to the previous one, we can encode two layers into a CI4 atlas.
+ * Aliased, no outline: in this case, atlases are generated using the I4 texture format (4 bpp). Each texel encodes up to 16 levels of transparency (coverage) that are used to reproduce the aliasing effect. As described above, the effect happens to work much better on CRTs than on emulators.
+ * Aliased, outline: in this case, atlases are generated using the IA8 texture format (8 bpp). Each texel encodes up to 16 levels of transparency in the alpha channel, and up to 16 color gradients interpolating between the fill color and the outline color.
+ * Bitmap: by default, fonts are converted into textures in RGBA16 format, as we assume this format is used for very colorful fonts. mkfont currently doesn't have any logic to automatically switch to a lighter texture format, but you can use `--format` to change it manually. Supported formats are: `RGBA32`, `RGBA16`, `CI8`, `CI4`.
+
+Excluding the bitmap format, in all other cases, fonts are encoded without specific colors, so that it is possible to choose the colors at runtime, and even switch between different styles using the same font.
+
 ## Basic mkfont usage
 
 In its most basic usage, just call `mkfont` specifying the truetype font:
@@ -112,66 +128,11 @@ First atlas:<br/>
 
 Multiple atlases are handled just as well at runtime by minimizing texture loads and switches, but they are still more resource intensive to handle.
 
-#### `--size` and bitmap fonts
+#### `--size` and monochrome fonts
 
-`--size` is optional: if it is not specified, the font will be output to the default size decided by the font designer. In case of a modern, aliased TrueType fonts like those used on modern PCs, this size is pretty arbitrary and probably has little to do with your needs. On the other hand, especially in the retro gaming niche, there can be found many TTF fonts which are actually "bitmap" fonts, that is, they were hand-drawn into a 2D editor and then converted into the TTF format. In this case, assuming the conversion was done accurately, the default size will be the one at which the font reproduces itself correctly.
-
-This is how a modern font like Roboto looks like in the Mac font previewer:
-
-<img width="627" alt="Screenshot 2024-06-17 alle 17 25 53" src="https://github.com/DragonMinded/libdragon/assets/1014109/c78d32b6-1a77-4d9c-9283-87103e95b3e5">
-
-The high resolution of the glyphs show that this is a vectorial font. This is how the atlas looks like after conversion by mkfont, with a zoom:
-
-<img width="153" alt="Screenshot 2024-06-17 alle 17 27 24" src="https://github.com/DragonMinded/libdragon/assets/1014109/014d2265-d86c-4ea2-82e9-51dfc31a4f95">
-<img width="115" alt="Screenshot 2024-06-17 alle 17 27 57" src="https://github.com/DragonMinded/libdragon/assets/1014109/5995e4da-89eb-4036-9c66-7bc7c63c85f5">
-
-Looking at it in the context of an emulator will give to the font a blurred look:
-
-<img width="407" alt="Screenshot 2024-06-17 alle 17 30 02" src="https://github.com/DragonMinded/libdragon/assets/1014109/61cb932a-5f9d-42c4-af09-fd92d7af8de1">
-
-Emulators seem to somehow highlight the artifacts of aliasing at a low resolution. Things improve by turning on upscaling (eg: in Ares, turn on the "UHD Quality" option):
-
-<img width="416" alt="Screenshot 2024-06-17 alle 17 29 29" src="https://github.com/DragonMinded/libdragon/assets/1014109/abb36113-c452-47f1-8096-f620448c7eb4">
-
-This same text looks instead perfect on a CRT: it is very sharp and there doesn't seem to be evident aliasing artifacts.
-
-This is instead an example a bitmap font in TTF format, when displayed in the Mac preview tool:
-
-<img width="608" alt="Screenshot 2024-06-17 alle 17 36 45" src="https://github.com/DragonMinded/libdragon/assets/1014109/8e033f2a-3d51-4fdb-99d6-2e25b86320df">
-
-It's pretty clear that this font was drawn pixel by pixel, and it is indeed a bitmap font. This is one of the atlases generated by mkfont, exporting at the font native size (that can be obtained by *not* specifying `--size` on the mkfont command line):
-
-<img width="378" alt="Screenshot 2024-06-17 alle 17 39 12" src="https://github.com/DragonMinded/libdragon/assets/1014109/8a1a297d-79c8-4a5a-8a9e-8540c5b4db2e">
-
-Glyphs are tightly packed but you can still tell each letter if you look closely. You can see that there is no antialiasing here, and each pixel is either fully solid or fully transparent.
-
-Notice that sometimes, bitmap fonts like the one above are incorrectly converted to ttf format without specifying their native size. In this case, even if you don't specify `--size` on the command line, a wrong size will be automatically selected and the font will have aliasing artifacts. This is an example of the above font, forced at a non native size, and you can see that there is indeed aliasing:
-
-<img width="894" alt="Screenshot 2024-06-17 alle 17 50 32" src="https://github.com/DragonMinded/libdragon/assets/1014109/b532687e-0421-4b71-a15b-5665fccc428a">
-
-Even without looking at the atlas itself, you can check the output of mkfont in verbose mode. For bitmap fonts, you should see something like this:
-
-```
-monochrome glyphs detected (format: 1bpp)
-```
-
-while aliased fonts will make mkfont output this line instead:
-
-```
-aliased glyphs detected (format: 4 bpp)
-```
+`--size` is optional: if it is not specified, the font will be output to the default size decided by the font designer. In case of an aliased font, this size is pretty arbitrary and probably has little to do with your needs. Monochrome fonts instead, when shipped in TTF format, expect to be rendered exactly at a specific size; when `--size` is not specified, mkfont will try and find the correct native size for the font, so that it is rendered correctly.
 
 
-### Technical details on atlas generations
-
-Internally, mkfont and rdpq_font handle 4 different types of fonts, with different atlases:
-
- * Aliased, no outline: in this case, atlases are generated using the I4 texture format (4 bpp). Each texel encodes up to 16 levels of transparency (coverage) that are used to reproduce the aliasing effect. As described above, the effect happens to work much better on CRTs than on emulators.
- * Aliased, outline: in this case, atlases are generated using the IA8 texture format (8 bpp). Each texel encodes up to 16 levels of transparency in the alpha channel, and up to 16 color gradients interpolating between the fill color and the outline color.
- * Monochrome, no outline: in this case, atlases are generated using a special 1 bpp packed format, since each texel requires just 1 bit to encoded. While RDP does not natively support 1 bpp, a trick is used by encoding 4 layers into a CI4 atlas and then using special palettes to isolate each layer. Fonts packed in this format are extremely tight.
- * Monochrome, outline: in this case, atlases are generated using a special 2 bpp packed format. In fact, for each texel we have 3 possible values to encode: either the texel is transparent, or it is part of the outline, or it is part of the glyph. This means that 2 bits are enough, and using a trick similar to the previous one, we can encode two layers into a CI4 atlas.
-
-In all the above cases, fonts are encoded without specific colors, and it is possible to choose the colors at runtime.
 
 ### Choosing the look on N64: `--monochrome` and `--outline`
 
