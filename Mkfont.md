@@ -6,6 +6,25 @@ To quickly test a font, just drop it among the assets of the [fontgallery exampl
 
 If you want to learn how to draw text on the screen using a `.font64` file crated by Mkfont, you can have a look at the documentation at the top of [rdpq_text.h](https://github.com/DragonMinded/libdragon/blob/preview/include/rdpq_text.h) to get a feeling of the API. The documentation there contains also several examples.
 
+## Supported font types
+
+rdpq_font currently supports 5 different font types:
+
+| Name | High contrast | Low contrast |
+| -- |  -- | -- |
+| **Monochrome**. Old school fonts, hand drawn pixel by pixel. Each pixel is either solid or transparent, there is no aliasing. Today they are shipped in TTF format. These fonts lack an outline so typically they don't look very well in a low contrast setting. | <img width="700" alt="Screenshot 2024-06-24 alle 13 59 49" src="https://github.com/DragonMinded/libdragon/assets/1014109/beac397f-afa9-4d01-b25c-bafc095caf1f"> | <img width="700" alt="Screenshot 2024-06-24 alle 13 59 52" src="https://github.com/DragonMinded/libdragon/assets/1014109/7d651152-b17a-496a-a345-fecdc53ed94c"> |
+| **Monochrome with outline**. mkfont allows to add an outline to monochrome fonts during conversion. Doing this to monochrome fonts usually helps a lot with readability in low-contrast setting, at the expense of making the font roughly twice as big in memory. | <img width="752" alt="Screenshot 2024-06-24 alle 13 57 11" src="https://github.com/DragonMinded/libdragon/assets/1014109/2ab62366-60c1-4ac0-ba12-8d4ed265f9c3"> | <img width="752" alt="Screenshot 2024-06-24 alle 13 57 34" src="https://github.com/DragonMinded/libdragon/assets/1014109/c085d8cb-50fe-40cc-bcb2-39d23732a67a"> |
+| **Aliased**. This is a standard, modern font face. While technically the font is still made of a single color, the font is fully anti-aliased (as each pixel encodes a transparency factor, like an alpha channel). Aliased fonts look extremely beautiful and round on CRTs even at 320x240, but sometimes they look a bit "blurry" in emulators (especially without upscaling). | <img width="752" alt="Screenshot 2024-06-24 alle 13 58 23" src="https://github.com/DragonMinded/libdragon/assets/1014109/2170799c-3504-4b39-a5ff-f7606bd8d67a"> | <img width="752" alt="Screenshot 2024-06-24 alle 13 58 26" src="https://github.com/DragonMinded/libdragon/assets/1014109/304f19b0-6e8b-469a-80b8-2fd66ff720de"> |
+
+
+
+
+
+
+
+
+
+
 ## Basic mkfont usage
 
 In its most basic usage, just call `mkfont` specifying the truetype font:
