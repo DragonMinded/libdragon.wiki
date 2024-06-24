@@ -18,6 +18,8 @@ rdpq_font currently supports 5 different font types:
 | **Aliased with outlines**. Just like for monochrome fonts, mkfont also allows to create outlines for aliased fonts. In this case, the size of the outline can be tuned with subpixel precision, so for instance it is possible to request a 1.5 pixel outline for a slightly bolder look. Both the outline color and the fill color can be changed at runtime. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 45" src="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 51" src="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"></a> |
 | **Bitmap fonts**. These fonts do not come from TTF files but rather BMFont files, so they are shipped as PNGs. This gives full creativity to the designer, as the font can embed gradients, or colors of any sort. Obviously, the font color cannot be changed at runtime, as it is pre-colored. At the same time, the font can contain outlines or drop-shadows to help in low contrast settings. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"><img width="752" alt="Screenshot 2024-06-24 alle 15 51 13" src="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"> <img width="752" alt="Screenshot 2024-06-24 alle 15 51 19" src="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"></a>
 
+For TTF fonts, `mkfont` will automatically detect if a file is aliased or monochrome and choose the appropriate type. To add an outline, you must specify `--outline 1` on the command line (see below). If you want an aliased font file to render in monochrome, you can use `--monochrome`, but normally the result is not very pretty.
+
 ### Technical details on atlas generations
 
 When mkfont processes a font, it creates texture atlases, which are bitmaps where all glyphs are rasterized and packed together in the smallest possible form factor, while still respecting N64 RDP hardware texture limits.
@@ -132,19 +134,13 @@ Multiple atlases are handled just as well at runtime by minimizing texture loads
 
 `--size` is optional: if it is not specified, the font will be output to the default size decided by the font designer. In case of an aliased font, this size is pretty arbitrary and probably has little to do with your needs. Monochrome fonts instead, when shipped in TTF format, expect to be rendered exactly at a specific size; when `--size` is not specified, mkfont will try and find the correct native size for the font, so that it is rendered correctly.
 
+### `--outline <size>`
 
+To add an outline to fonts, use `--outline <size>`, where `<size>` specifies the size of the outline in fractional pixels. For monochrome fonts, `1` is normally the only reasonable option and it does provide the best outcome. For aliased fonts, you can play a bit with fractional values like `1.2` or `1.5` to give a slightly bolder look to the font.
 
-### Choosing the look on N64: `--monochrome` and `--outline`
+Outlines are drawn by mkfont and baked into the `font64` file, so they cannot be turned on and off at runtime. If for some reason you need this, you will have to export the same font twice, with and without outlines.
 
-These two options control the way the font will look like on the N64. Specifically:
-
- * `--monochrome` will force the font to be fully monochromatic (1 color without alpha). This means that there will be no aliasing performed on glyphs contours, as each pixel will be either "full" or "empty". This option is automatically selected when the provided TTF is a "bitmap" font, which is common 
-
-
-
-
-
-
+In general, outlines make the font64 file twice as big in memory (and also in ROM, before compression at least -- though compression ratios tend to be similar in the two cases).
 
 ### `--range` and Unicode
 
@@ -219,9 +215,3 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 <img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/DragonMinded/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
-
-
-
-
-
-
