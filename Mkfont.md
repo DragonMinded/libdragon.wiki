@@ -26,7 +26,7 @@ When mkfont processes a font, it creates texture atlases, which are bitmaps wher
 
 <img width="894" alt="Screenshot 2024-06-17 alle 17 50 32" src="https://github.com/DragonMinded/libdragon/assets/1014109/d260b5f7-9081-4176-8d27-a63d71445780">
 
-Depending on the texture type (explained before), atlases use different pixel formats. 
+Depending on the font type (explained before), atlases use different pixel formats. 
 
  * Monochrome, no outline: in this case, atlases are generated using a special 1 bpp packed format, since each texel requires just 1 bit to encoded. While RDP does not natively support 1 bpp, a trick is used by encoding 4 layers into a CI4 atlas and then using special palettes to isolate each layer. Fonts packed in this format are extremely tight.
  * Monochrome, outline: in this case, atlases are generated using a special 2 bpp packed format. In fact, for each texel we have 3 possible values to encode: either the texel is transparent, or it is part of the outline, or it is part of the glyph. This means that 2 bits are enough, and using a trick similar to the previous one, we can encode two layers into a CI4 atlas.
