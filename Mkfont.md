@@ -170,9 +170,9 @@ After exporting, using Unicode glyphs is as easy as referencing them in your sou
 rdpq_text_printf(NULL, FONT_ARIAL_UNICODE, 100, 100, "いつ にほんに いきますか。");
 ```
 
-The string must be written in UTF-8 in the source code, which should be the default of any modern programming editor.
-
 <img width="360" alt="Screenshot 2024-06-17 alle 12 31 08" src="https://github.com/DragonMinded/libdragon/assets/1014109/c0bec270-f94f-4764-aa1f-523bc5969361">
+
+The string must be written in UTF-8 in the source code, which should be the default of any modern programming editor.
 
 > [!TIP]
 > mkfont will create separate texture groups for each different `--range` option. This provides the maximum performance if each `--range` roughly specifies one character set / language, with the implicit assumption that within a single printed text, there will mostly be only letters of a single charset (plus ASCII). So try to avoid large ranges like `--range 20-5FF` and instead split in multiple ranges, keeping always ASCII by itself.
