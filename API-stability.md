@@ -2,11 +2,17 @@ The stable branch guarantees API stability "forever". The idea is that if you bu
 
 ## General overview
 
-The API stability guarantees covers:
+The API stability guarantee covers:
 
  * Public functions, as exposed by libdragon headers and documented in the [reference manual](https://libdragon.dev/ref/modules.html). Libdragon will not change the prototype of the functions in a way that make calling code not work anymore (eg: adding a parameter). It might sometimes make changes to them as long as it is backwards compatible (eg: a `int` parameter could be changed to `float` in the future, as this is deemed to be a backward compatibile change).
  * Public structures, as exposed by libdragon headers. Libdragon will not rename or delete a field of the public structures. We instead reserve the right instead add more fields, or reorder them, so some care must be taken while filling them. See below for some examples.
  * Asset conversion tools. Tools like `mksprite`, `audioconv64`, etc. are guaranteed to change only in a backward compatible way. This means that existing command line options will not be removed.
+
+The API stability guarantee **DOES NOT COVER**:
+
+ * Binary file formats, such as `.sprite` or `.wav64`. These can change at any time.
+ * Compression algorithms shipped as part of the asset pipeline. 
+ * Internal building tools used by `n64.mk` (eg: `n64tool`, `n64sym`, etc.). 
 
 ## Rules to follow
 
