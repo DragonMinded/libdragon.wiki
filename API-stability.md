@@ -2,7 +2,7 @@ The stable branch guarantees API stability "forever". The idea is that if you bu
 
 We feel that API stability is paramount for our small community of N64 homebrewers. If libdragon kept on continuously breaking its API, it would be impossible for people to leave a stable legacy. Some code written a few years ago (or even weeks ago) could fail to compile on newer libdragon versions, which in turn might contain important bugfixes, even for full hardware compatibility.
 
-Given [Hyrum's law](https://www.hyrumslaw.com), despite our best efforts, some code might end up relying on some grey-area behavior and eventually break. This page tries to provide a guidance on how we intend the API stability to be used. 
+Given [Hyrum's law](https://www.hyrumslaw.com), despite our best efforts, some code might end up relying on some grey-area behavior and eventually break. This page tries to provide a guidance on how we intend the API stability to be used, to try to minimize these cases. 
 
 If you found an old ROM that you can't build anymore with a newer libdragon, have a look at the (upgrade troubleshooting)[https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting] guide.
 
