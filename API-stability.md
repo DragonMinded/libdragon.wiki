@@ -4,7 +4,7 @@ We feel that API stability is paramount for our small community of N64 homebrewe
 
 Given [Hyrum's law](https://www.hyrumslaw.com), despite our best efforts, some code might end up relying on some grey-area behavior and eventually break. This page tries to provide a guidance on how we intend the API stability to be used, to try to minimize these cases. 
 
-If you found an old ROM that you can't build anymore with a newer libdragon, have a look at the (upgrade troubleshooting)[https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting] guide.
+If you found an old ROM that you can't build anymore with a newer libdragon, have a look at the [upgrade troubleshooting](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting) guide.
 
 
 ## General overview
