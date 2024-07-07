@@ -20,11 +20,11 @@ To benefit from API stability in the stable branch, follow these simple rules:
  * **Use designated initializers for C structures**. When initializing a structure defined by libdragon, make sure to use designated initializer to specify the value of one or multiple members of the structure. For instance:
 
 ```C
-resolution_t res = { .width = 320, .height = 240 };
+resolution_t res = { .width = 320, .height = 240, .interlace=false };
 display_init(res, ...);
 
 // or you can do that inline if you prefer
-display_init((resolution_t){.width=320, .height=240}, ...);
+display_init((resolution_t){.width=320, .height=240, .interlace=false}, ...);
 ```
 
 This allows libdragon maintainers to add more fields to the structure (as long as 0 is a good, backward compatible default for them), and freely reorder fields in the definition. Using other approaches might create problems in the future. For instance:
