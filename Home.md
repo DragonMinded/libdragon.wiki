@@ -16,6 +16,7 @@ The reference documentation (which details of all the modules, header files, fun
 ### Stable branch
 
  * [Changelog](https://github.com/DragonMinded/libdragon/wiki/Stable-branch--Changelog)
+ * [API stability](https://github.com/DragonMinded/libdragon/wiki/API-stability)
  * [Upgrade troubleshooting](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting)
  * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
