@@ -1,4 +1,4 @@
-The stable branch guarantees API stability "forever". The idea is that if you build your ROM against libdragon stable, we will strive to make sure that your ROM will build against newer libdragon versions as well.
+The stable branch guarantees API stability "forever". The idea is that if you build your ROM against libdragon stable, we will strive to make sure that your ROM will build against newer libdragon versions as well. There maybe transient failures where we messed something up and we broke something inadvertently. We will always aim at fixing such incompatibilities once identified and we expect those to be temporary.
 
 We feel that API stability is paramount for our small community of N64 homebrewers. If libdragon kept on continuously breaking its API, it would be impossible for people to leave a stable legacy. Some code written a few years ago (or even weeks ago) could fail to compile on newer libdragon versions, which in turn might contain important bugfixes, even for full hardware compatibility.
 
