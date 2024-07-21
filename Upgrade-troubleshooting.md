@@ -95,3 +95,7 @@ game.c:7:10: fatal error: mikmod.h: No such file or directory
 ```
 
 this happens because, as of Sep 23, libdragon does not build and install a copy of mikmod anymore. Mikmod used to be the only way to play modules in background in libdragon many years ago, but since the native RSP mixer library and XM player were merged, it is not a recommended solution anymore (Mikmod has been ported only at the CPU level, so it uses between 30 and 50% of the available CPU time just to reproduce the module), so libdragon does not ship with it anymore. To compile and install mikmod, we ship a script in `tools/build-mikmod.sh` that will do everything for you.
+
+### Global constructors
+
+With the introduction of `n64.mk`, libdragon started to link everything using `g++` instead of the older manual linking strategy with `ld`. Due to the differences between the two methods, the updated `__do_global_ctors` method stopped working correctly for old builds living out in the wild. At that point, reverting it back would mean breaking newer projects to fail running correctly and thus a two way compatible solution was introduced. When using the new build system, it provides `--wrap __do_global_ctors` flag to use the newer method instead. When linking directly with `ld` it should not be passed in as it was always the case previously. In the unlikely case you have a project with the new build system but before this additional fix, you may have problems running ROMs. The simple fix is just upgrading to a newer version of libdragon.
