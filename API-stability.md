@@ -58,3 +58,5 @@ display_init(res, ...);
 resolution_t res = {320, 240, false};
 display_init(res, ...);
 ```
+
+NOTE: Recent C++ versions (like C++17 with GNU extensions, that libdragon defaults to) support designated initializers, but they force them to be in the same order of the structure definition.
