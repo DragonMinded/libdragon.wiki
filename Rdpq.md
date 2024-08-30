@@ -1,4 +1,4 @@
-# WIP - NOT READY
+# WIP - DOCS NOT READY
 
    * Low-level "raw" APIs to execute raw RDP commands, via RSP. Raw commands are
      close to the hardware, though they still hide a few quirks (fixing them up
