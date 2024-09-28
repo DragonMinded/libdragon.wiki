@@ -80,11 +80,16 @@ Command-line flags:
 
 TTF/OTF specific flags:
    -s/--size <pt>            Point size of the font (default: whatever the font defaults to)
+   --monochrome              Force monochrome output, with no aliasing (default: off)
+   --outline <width>         Add outline to font, specifying its width in (fractional) pixels
+   --char-spacing <width>    Add extra spacing between characters (default: 0)
+
+   Glyph selection modes (choose one of the followings):
+   --charset <file>          Create a font that covers all and only the glyphs used in the
+                             specified file (in UTF-8 format).
    -r/--range <start-stop>   Range of unicode codepoints to convert, as hex values (default: 20-7F)
                              Can be specified multiple times. Use "--range all" to extract all
                              glyphs in the font.
-   --monochrome              Force monochrome output, with no aliasing (default: off)
-   --outline <width>         Add outline to font, specifying its width in (fractional) pixels
 
 BMFont specific flags:
    --format <format>         Specify the output texture format. Valid options are:
