@@ -85,7 +85,7 @@ The audio mixer library now supports Opus compression. Just like VADPCM, you can
 
 ### Kernel and multithreading
 
-Libdragon now features an experimental, optional kernel for multithreading programming. You can have a look at (`src/kernel`)[https://github.com/DragonMinded/libdragon/tree/preview/src/kernel], and in particular (`kernel.h`)(https://github.com/DragonMinded/libdragon/blob/preview/include/kernel.h) for an overview of the APIs.
+Libdragon now features an experimental, optional kernel for multithreading programming. You can have a look at [`src/kernel`](https://github.com/DragonMinded/libdragon/tree/preview/src/kernel), and in particular [`kernel.h`](https://github.com/DragonMinded/libdragon/blob/preview/include/kernel.h) for an overview of the APIs.
 
 The kernel currently features most basic multithreading primitives:
 
