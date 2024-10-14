@@ -135,6 +135,3 @@ Compression times were measured on an Apple MacBook Pro 2021 with M1 Pro. Boot t
 Notice that compression times do impact the development cycle when activated in the Makefile, as the time is paid every time a new ROM is made. It is advised to keep compression at level 1 for the standard development cycle.
 
 For comparison, `gzip --best` produces a 188 KiB file, and `xz --best` produces a 150 KiB file.
-
-> [!NOTE]
-> Compression of game code is only supported in the preview branch at the moment.
