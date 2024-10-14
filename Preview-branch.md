@@ -82,6 +82,26 @@ The runtime code is mostly unaffected: you can call `wav64_open` and `wav64_play
 
 The audio mixer library now supports Opus compression. Just like VADPCM, you can use `audioconv64` to compress a WAV file using the option `--wav-compress 3` to select the Opus compressed format. The implementation is based on the reference libopus library, with a custom RSP ucode to accelerate playback. You can read more about Opus support here: https://github.com/DragonMinded/libdragon/wiki/Opus-decompression
 
+
+### Kernel and multithreading
+
+Libdragon now features an experimental, optional kernel for multithreading programming. You can have a look at (`src/kernel`)[https://github.com/DragonMinded/libdragon/tree/preview/src/kernel], and in particular (`kernel.h`)(https://github.com/DragonMinded/libdragon/blob/preview/include/kernel.h) for an overview of the APIs.
+
+The kernel currently features most basic multithreading primitives:
+
+ * Preemptive threads, with hard priority
+ * Support for both joinable threads and detached threads
+ * Mutexes (both reentrant and normal)
+ * Condition variables
+ * Semaphores and queues
+ * C11 atomic variables (`atomic_int`, etc.)
+ * C11 thread-local storage (`thread_local` keyword)
+ * Stack overflow detection via canaries
+ * Newlib is now build with threading support so it correctly protects with mutexes global state (eg: the heap allocator)
+
+You are free to experiment with threading at this point, as basic support seems stable. The main issue is that libdragon itself is not thread safe as it's never been designed with multi-threading in mind. Work is ongoing to add proper threading support to it. A main hurdle is adapting `rspq` and thus all RSP-based libraries.
+
+
 ### Frame limiter
 
 Libdragon now supports a sophisticated FPS limiter which works also with non integer divides of the TV refresh rate. So it is now possible for instance to limit a game to 40 FPS (for instance) and get a smooth frame-limited result. This is done via the new API `display_set_fps_limit()`.
