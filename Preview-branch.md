@@ -82,6 +82,15 @@ The runtime code is mostly unaffected: you can call `wav64_open` and `wav64_play
 
 The audio mixer library now supports Opus compression. Just like VADPCM, you can use `audioconv64` to compress a WAV file using the option `--wav-compress 3` to select the Opus compressed format. The implementation is based on the reference libopus library, with a custom RSP ucode to accelerate playback. You can read more about Opus support here: https://github.com/DragonMinded/libdragon/wiki/Opus-decompression
 
+### Frame limiter
+
+Libdragon now supports a sophisticated FPS limiter which works also with non integer divides of the TV refresh rate. So it is now possible for instance to limit a game to 40 FPS (for instance) and get a smooth frame-limited result. This is done via the new API `display_set_fps_limit()`.
+
+In addition to this, there is also a new API to estimate the delta time at which next frame should be calculated (`display_get_delta_time()`). It uses a kalman filter over the times required by previous frames to be displayed, which provides for a more stable (smoother) estimation compared to just measuring CPU time between frames in the main loop.
+
+The FPS calculation (`display_get_fps()`) has also been updated to match the same algorithm; compared to the previous one, it reacts more quickly to sudden frame changes, and is also more stable in its output.
+
+
 ### Added several iQue APIs
 
  * Added interrupt callback support for iQue-specific interrupts
