@@ -46,7 +46,7 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 **Windows users with WSL2**:
 
   1. make sure the package manager is up to date: `sudo apt-get update`.
-  2. install prerequisites: `sudo apt install build-essential libpng-dev`
+  2. install prerequisites: `sudo apt install build-essential`
   3. download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) and install it via `sudo dpkg -i gcc-toolchain-mips64-x86_64.deb`
   4. close the terminal and open a new one
   5. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
@@ -57,13 +57,14 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Open the Start menu, search "Environment" to open the Control Panel in the Environment Variables window. Create a new variable with name `N64_INST` and set as value the path to the folder where you unpacked the toolchain **using forward slashes** (eg: `c:/n64-toolchain`). 
   3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. 
   4. Open a **MSYS2 MinGW x64** terminal (use the shortcut called like this), move to the directory where you unpacked libdragon (eg: `cd /c/Users/Foo/libdragon`).
-  5. Run `pacman -S base-devel mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-libpng git` to install the depedencies
+  5. Run `pacman -S base-devel mingw-w64-x86_64-gcc mingw-w64-x86_64-make git` to install the dependencies
   6. Run `./build.sh` to build and install libdragon.
 
 **Linux users**:
 
   1. download either the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) or [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.rpm). Install it as usual for your operating system. The packages will install the toolchain into `/opt/libdragon`, and will also create a script file in `/etc/profile.d` to automatically configure for you the environment variable `$N64_INST=/opt/libdragon`
   2. Open a new terminal after installation. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
+  3. Install standard build tools (GCC compiler) for your Linux system. In Debian and Ubuntu, you can install a package called `build-essential` that contains everything (`sudo apt install build-essential`). For Fedora, you must do `yum install gcc gcc-c++`.
   3. Download libdragon (eg: `git clone`) and run `./build.sh` to compile and install libdragon (it will be installed again under `/opt/libdragon`). The `./build.sh` will ask for sudo when needed to install into `/opt/libdragon`.
 
 ## Option 3: compile and install the toolchain from sources
