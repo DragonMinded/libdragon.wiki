@@ -1,9 +1,9 @@
 ## Original homebrew games
 
-•    <https://github.com/joshiggins/chip8-n64>- A CHIP-8 emulator, using libdragon
-    •    Sodiumn64 - a SNES emulator for n64, using lib dragon - <https://github.com/Hydr8gon/sodium64>
-    •    ClassiCube <https://github.com/ClassiCube/ClassiCube> - Multi-platform Minecraft Classic / ClassiCube client with early N64 support, using libdragon
-    •    mvs64 - A NeoGeo emu <https://github.com/rasky/mvs64>
+ * <https://github.com/joshiggins/chip8-n64>- A CHIP-8 emulator, using libdragon
+ * Sodiumn64 - a SNES emulator for n64, using lib dragon - <https://github.com/Hydr8gon/sodium64>
+ * ClassiCube <https://github.com/ClassiCube/ClassiCube> - Multi-platform Minecraft Classic / ClassiCube client with early N64 support, using libdragon
+ * mvs64 - A NeoGeo emu <https://github.com/rasky/mvs64>
     •    n64_bullet_demo - <https://github.com/alexvnesta/n64_bullet_demo> Bullet Physics example  with libdragon’s OpenGL branch to create physics simulations
     •    FlappyBird N64 <https://github.com/meeq/FlappyBird-N64>- A demake of Flappy Bird using libdragon (2017)
     •    Happy Little Frog Game <https://github.com/s4Ys369/hlfg> - An in-progress platformer made with libdragon & tiny3d
