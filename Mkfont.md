@@ -182,6 +182,13 @@ The string must be written in UTF-8 in the source code, which should be the defa
 > [!TIP]
 > mkfont will create separate texture groups for each different `--range` option. This provides the maximum performance if each `--range` roughly specifies one character set / language, with the implicit assumption that within a single printed text, there will mostly be only letters of a single charset (plus ASCII). So try to avoid large ranges like `--range 20-5FF` and instead split in multiple ranges, keeping always ASCII by itself.
 
+### `--charset` for fixed list of glyphs
+
+An alternative to specifying ranges is to let mkfont figure it out by itself all glyphs that need to be included by providing a list of all texts that will need to be displayed. While this probably requires some effort in collecting the text (a practice that is often useful also for other goals such as translations), it might allow to decreases the actual font sizes a lot especially for huge Unicode ranges such CJK.
+
+The option `--charset` allows to specify a file, which should contain the list of all texts that must be displayed with the font. Mkfont will scan it and extract a list of all glyphs used at least once, and then proceed to create a font that only contains those glyphs. It will also automatically decide how many atlases to create (will split them by Unicode ranges, to group glyphs used within the same language scripts). If you are going to use CJK fonts, this is going to be important because otherwise the font might become too big.
+
+The file must be encoded in UTF-8 format. When `--charset` is specified, there is no need to specify `--range`, as it will be implied by the charset itself.
 
 ### `--no-kerning`
 
@@ -223,3 +230,32 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 <img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/DragonMinded/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
+
+
+## Encoding CJK fonts
+
+Mkfont is quite flexible and implements several tricks to allow to use it also for CJK fonts. There are a few suggestions that you might want to follow to create fonts that are small enough:
+
+* Use the `--charset` option. N64 environment is too constrained and you cannot expect to convert and use a runtime a whole CJK font with 20K+ glyphs. To limit the font to the glyphs that you actually then need to display, you must use `--charset` to provide the glyph list (or, simply, a list of all texts that will be later printed at runtime). This will trim down the font size quite a bit.
+* Consider using `--monochrome`. Your font might or might not be a monochrome font already, but in any case you should consider converting it to monochrome. This will drop aliasing detail from each glyph but might make your font 50% smaller. It can help quite a bit.
+* Remember to convert texts to UTF-8, possibly at build time. Especially if you are porting an older codebase, your text might be encoded in a local encoding like Shift-JIS or Big-5. Mkfont and rdpq_font *only* support UTF-8, and libdragon does not offer conversion functions from other encodings. To make sure the font works correctly, make sure to convert the text to UTF-8. If possible, do that at build time, because CJK encoding conversion at runtime requires very large lookup tables that would waste RDRAM.
+
+To give an example, let's consider the font `JF-Dot-K12.ttf` (2.4 MiB), a 12x12 CJK font. Let's first try to convert the ASCII range and the main CJK range. We will disable compression to see the uncompressed file size that also matches the memory usage at runtime.
+
+```
+$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --compression 0 JF-Dot-K12.ttf
+```
+
+These creates a 669 KiB font64 file, containing 9589 glyphs. Let's now try to switch to the monochrome version:
+
+```
+$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --monochrome --compression 0 JF-Dot-K12.ttf
+```
+
+The font has now decreased to 242 KiB which is already a huge saving. Let's now provide a charset that shows that only 1203 glyphs are actually used at runtime:
+
+```
+$N64_INST/bin/mkfont --charset texts.txt --monochrome --compression 0 JF-Dot-K12.ttf
+```
+
+Now the font file is just 33 KiB. This is a huge saving compared to the initial, naive attempt. 
