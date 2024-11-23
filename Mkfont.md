@@ -246,7 +246,7 @@ To give an example, let's consider the font `JF-Dot-K12.ttf` (2.4 MiB), a 12x12 
 $N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --compression 0 JF-Dot-K12.ttf
 ```
 
-These creates a 669 KiB font64 file, containing 9589 glyphs. Let's now try to switch to the monochrome version:
+This creates a 669 KiB font64 file, containing 9589 glyphs. Let's now try to switch to the monochrome version:
 
 ```
 $N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --monochrome --compression 0 JF-Dot-K12.ttf
@@ -258,4 +258,4 @@ The font has now decreased to 242 KiB which is already a huge saving. Let's now 
 $N64_INST/bin/mkfont --charset texts.txt --monochrome --compression 0 JF-Dot-K12.ttf
 ```
 
-Now the font file is just 33 KiB. This is a huge saving compared to the initial, naive attempt. 
+Now the font file is just 33 KiB. This is a huge saving compared to the initial, naive attempt.
