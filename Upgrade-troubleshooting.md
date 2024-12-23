@@ -99,3 +99,12 @@ this happens because, as of Sep 23, libdragon does not build and install a copy 
 ### Global constructors
 
 With the introduction of `n64.mk`, libdragon started to link everything using `g++` instead of the older manual linking strategy with `ld`. Due to the differences between the two methods, the updated `__do_global_ctors` method stopped working correctly for old builds living out in the wild. At that point, reverting it back would mean breaking newer projects to fail running correctly and thus a two way compatible solution was introduced. When using the new build system, it provides `--wrap __do_global_ctors` flag to use the newer method instead. When linking directly with `ld` it should not be passed in as it was always the case previously. In the unlikely case you have a project with the new build system but before this additional fix, you may have problems running ROMs. The simple fix is just upgrading to a newer version of libdragon.
+
+### `filesystem` directory does not exist
+
+If you get this error after upgrading:
+```
+Error creating 'game.dfs': directory 'filesystem' is empty or does not exist
+```
+
+you need to be aware that `n64.mk` was changed to default to use `filesystem` as directory name for the DragonFS filesystem. If you arranged your build so that the files are in another directory, you must now explicitly declare that by setting the `N64_MKDFS_ROOT` variable to point to the path where your files are stored.
