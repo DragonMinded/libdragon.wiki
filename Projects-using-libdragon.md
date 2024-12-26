@@ -1,5 +1,5 @@
 ## Original homebrew games
-* ClassiCube <https://github.com/ClassiCube/ClassiCube> - Multi-platform Minecraft Classic / ClassiCube client with early N64 support, using libdragon
+* ClassiCube - Multi-platform Minecraft Classic / ClassiCube client with early N64 support, using libdragon - <https://github.com/ClassiCube/ClassiCube>
 * n64_bullet_demo - Bullet physics example built with libdragon’s OpenGL implementation to create physics simulation - <https://github.com/alexvnesta/n64_bullet_demo>
 * FlappyBird N64 - A demake of Flappy Bird using libdragon (2017) - <https://github.com/meeq/FlappyBird-N64>
 * Happy Little Frog Game - An in-progress platformer made with libdragon & tiny3d - <https://github.com/s4Ys369/hlfg>
