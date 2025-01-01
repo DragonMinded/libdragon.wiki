@@ -9,6 +9,7 @@
 * Vlak 64 - A reimplementation of the classic DOS game Vlak using libdragon - <https://github.com/thekovic/vlak64>
 * BrewReality - A 3D flight sim tech demo built with libdragon, featuring 128x128 textures & dynamic sky and lighting - <https://github.com/SpookyIluha/BrewReality>
 * Juic'n 64 - Game made for the 2020 N64 Homebrew Game Jam - <https://github.com/N64brew-Game-Jam-2020/Juicn-64>
+* The GameJam 2024 ROM is a collection of 21 mini-games. Everything is done using libdragon - <https://github.com/n64brew/N64brew-GameJam2024-Template>
 
 ## Game ports
 * Wolfenstein 64 - Source port of Wolfenstein 3D and Spear of Destiny, adapted from Wolf4SDL, using libdragon - <https://github.com/thekovic/wolfenstein64>
