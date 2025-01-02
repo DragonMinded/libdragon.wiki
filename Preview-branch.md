@@ -44,6 +44,30 @@ Screenshots of a ROM playing the Big Buck Bunny video with libdragon MPEG-1 play
 <img width="280" alt="Schermata_2022-10-17_alle_18 18 50" src="https://user-images.githubusercontent.com/1014109/214957545-185d1def-ca48-40bd-8032-1f4172b50f9d.png">
 <img width="280" alt="Schermata_2022-10-17_alle_18 17 50" src="https://user-images.githubusercontent.com/1014109/214957564-4a280030-ed18-47dd-9744-64bb097df8fe.png">
 
+### TrueType/Bitmap font support in rdpq
+
+rdpq features a new library to do hardware-accelerated text drawing. This is the feature list:
+
+ * Support direct conversion from TrueType/OpenType fonts. Conversion includes many goodies:
+   * Selection of Unicode code point ranges to export
+   * Support for limiting glyphs to a closed list of characters (useful for CJK fonts)
+   * Automatic detection of "monochrome" fonts (aka bitmap/pixel fonts shipped in TTF container)
+   * Support for adding an outline to glyphs during conversion to improve readability (the color can be adjusted at runtime)
+   * Full kerning table conversion
+   * Automatic optimization of font atlases for maximum performance and maximum TMEM usage, packing fonts in 1bpp, 2bpp, 4bpp or 8bpp depending on the font type.
+ * Support for bitmap fonts (PNGs) in BMFont format, to import also pre-colored fonts (with gradients or patterns)
+ * Very simply top-level API with a printf-like interface: `rdpq_text_printf`
+ * A fully-fledged runtime layout engine, optimized for performance:
+   * Horizontal alignment within a box (left, center, right)
+   * Vertical alignment within a box (top, center, bottom)
+   * Optional word-wrapping, at the char or word level, with optional elision with ellipsis
+ * Possibility to change font or style within the same string using special escape codes
+ * Possibility to layout the text separately from rendering.
+
+Reading pointers:
+
+ * rdpq_text docs: https://github.com/DragonMinded/libdragon/blob/preview/include/rdpq_text.h
+ * Mkfont docs: https://github.com/DragonMinded/libdragon/wiki/Mkfont
 
 ### Dynamic libraries (DSO)
 
