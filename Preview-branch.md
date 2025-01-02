@@ -63,11 +63,18 @@ rdpq features a new library to do hardware-accelerated text drawing. This is the
    * Optional word-wrapping, at the char or word level, with optional elision with ellipsis
  * Possibility to change font or style within the same string using special escape codes
  * Possibility to layout the text separately from rendering.
+ * Two builtin fonts are shipped with libdragon for debugging purposes: a fixed-font one, and a more compact variable-width one
+ * Fontgallery example with 30+ ready-to-use fonts with free license
 
 Reading pointers:
 
  * rdpq_text docs: https://github.com/DragonMinded/libdragon/blob/preview/include/rdpq_text.h
  * Mkfont docs: https://github.com/DragonMinded/libdragon/wiki/Mkfont
+
+Also check the fontgallery example that showcases most of the features
+
+<img width="752" alt="Screenshot 2025-01-02 alle 13 06 15" src="https://github.com/user-attachments/assets/3c168db4-06d4-4cbe-aa91-e40285df6515" />
+
 
 ### Dynamic libraries (DSO)
 
