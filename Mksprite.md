@@ -149,7 +149,7 @@ To select a specific format which is not the auto-selected default, you can:
  * Use the `--format` command line option expliclty
  * Rename the file so that it contains requested format as an additional extension (eg: `image.ia8.png`)
 
-### `IHQ / SHQ` texture formats (unstable branch)
+### `IHQ / SHQ` texture formats (preview branch)
 
 The IHQ and SHQ formats allow to import 64x64 textures (or equivalent 128x32 etc.) that:
 
