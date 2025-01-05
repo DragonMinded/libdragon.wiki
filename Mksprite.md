@@ -117,7 +117,7 @@ Mipmapping flags:
                                          <factor> is the blend factor in range 0..1 (default: 0.5)
    --detail-texparms <x,x,s,s,r,r,m,m>   Sampling parameters for the detail texture
 
-Supported formats: AUTO, RGBA32, RGBA16, IA16, CI8, I8, IA8, CI4, I4, IA4, ZBUF
+Supported formats: AUTO, RGBA32, RGBA16, IA16, CI8, I8, IA8, CI4, I4, IA4, ZBUF, IHQ, SHQ
 Supported mipmap algorithms: NONE (disable), BOX
 Supported dithering algorithms: NONE (disable), RANDOM, ORDERED.
 Note that dithering is only applied while quantizing an image.
@@ -141,11 +141,27 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 | RGBA16 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_RGB/LCT_RGBA |
 | RGBA32 | <li>LCT_PALETTE<br><li> LCT_RGB/LCT_RGBA<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | -- |
 | ZBUF | <li>LCT_GREY (8bpp or 16bpp) </li> | -- |
+| IHQ  | <li>LCT_RGB/LCT_RGBA </li>| -- |
+| SHQ  | <li>LCT_RGB/LCT_RGBA </li>| -- |
 
 To select a specific format which is not the auto-selected default, you can:
 
  * Use the `--format` command line option expliclty
  * Rename the file so that it contains requested format as an additional extension (eg: `image.ia8.png`)
+
+### `IHQ / SHQ` texture formats (unstable branch)
+
+The IHQ and SHQ formats allow to import 64x64 textures (or equivalent 128x32 etc.) that:
+
+- Fit into texture cache 
+- Use direct color with no palletes
+- Have full mipmap chains (IHQ only)
+- Support per-pixel 1-bit alpha
+
+And so they are recommended (but still experimental) to be used as textures in 3D models with higher total fidelity than other formats allow.
+
+The special `IHQ / SHQ` formats stand for **Interpolated High Quality** and **Subtractive High Quality**. These formats optimize the texture cache space usage with custom configurations and a special detail texture in hardware. The main idea is to use a I4 or IA4 texture as the highly detailed intensity texture and a lower scale RGBA16 texture as the source of the hue.
+The difference between the formats is how the detail textures are interpolated, IHQ uses a direct linear mipmap interpolation, providing support for full mipmap chains, while SHQ uses subtractive blending which gives better colors overall, but has no mipmaps.
 
 ### `ZBUF` format
 
