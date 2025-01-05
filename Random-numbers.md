@@ -7,16 +7,17 @@ As a starting point, C's `rand()` generates a number between 0 and `RAND_MAX` wh
 ```C
 // Put this code in `main()`, during the initialization phase.
 
-// On preview branch, use getentropy32() to generate a seed.
+// Option 1: just use the current CPU tick counter. Since this is reset at boot, this value will be similar across boots, but still not identical, so it might be sufficient.
+srand(get_ticks());
+
+// Option 2: use libdragon entropy pool, which uses real hardware entropy. 
 srand(getentropy32());
 
-// On stable branch, use get_ticks() as seed
-srand(get_ticks());
+// FORBIDDEN: do not use time(NULL). Nintendo64 doesn't normally have a RTC, so this will return -1, so a fixed seed
+srand(time(NULL));  // DON'T DO THIS
 ```
 
 After this call, `rand()` will return a new random number sequence, that is different after each boot.
-
-**NOTE:** online resources will advise to use `srand(time(NULL))`. Do not do that on N64. On N64, `time(NULL)` is not implemented because N64 by default does not have a RTC so it is not possible to return the current time.
 
 ## Make it random on emulators too
 
@@ -30,9 +31,3 @@ What we can do on emulators is instead trying to extract some randomness from us
 // Call rand() at each vertical blank, ignore the result.
 register_VI_handler((void(*)(void))rand);
 ```
-
-
-
-
-
-
