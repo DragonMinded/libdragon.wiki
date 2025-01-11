@@ -18,6 +18,8 @@ You can refer to the [README file](https://github.com/DragonMinded/libdragon/blo
 
 The asset library has been improved by changing the level 2 algorithm (from lzh5 to aplib/apultra) and adding a new level 3 algorithm (Shinkler). Level 2 algorithm is now a compelling choice because it is only a bit slower than level 1 (LZ4) while providing a much higher compression ratio (similar or better to gzip). On the other hand, level 3 has best in class ratio (similar to xz on PC), and is quite slow at decompressing, so it can be a good choice for cold data.
 
+See our [wiki page on compression](https://github.com/DragonMinded/libdragon/wiki/Compression) for more information and benchmarks.
+
 Remember that compression algorithms and bitstreams are [**not** guaranteed to be stable](https://github.com/DragonMinded/libdragon/wiki/API-stability#general-overview) so you should not commit compressed files as source assets in your repository. Always commit the original files and let the compression happens as part of the build pipeline.
 
 
