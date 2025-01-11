@@ -1,4 +1,14 @@
-Libdragon features a realtime Opus (CELT) decompressor that can be used for compressed audio. This page explains how to use it and give some technical details.
+Libdragon features a realtime Opus (CELT) decompressor that can be used for compressed audio. 
+
+This is the same state-of-the-art audio algorithm that is currently mainstream on PCs. It is also probably the last one that would be able to run on N64 because all the new research is moved into deep-learning based model whose inference will be impossible to run at interactive rate.
+
+Compression ratios are around 15:1 for audio files (see below for more data), which makes them 4 or 5 times smaller than their VADPCM counterparts. This means around 3-5 minutes of mono audio per megabyte of ROM, depending on the wanted quality. 
+
+The playback is RSP-accelerated with a custom microcode that obtains decent performance, though it can still impact on framerate (depending on your game resource usage). Normally, a mono stream takes about 18-20% of CPU usage and about 15% of RSP usage. This makes it a good fit for the following uses:
+
+ * Background music for menus or similar scenes with low performance 
+ * Background music for lighter, less resource intensive games, such as 2D ones
+ * Speech. With Opus compression ratios, a fully talkie game is indeed possible.
 
 ## How to compress a WAV file
 
