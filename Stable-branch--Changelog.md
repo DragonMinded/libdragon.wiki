@@ -12,6 +12,25 @@ Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/
 You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/preview/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using the preview branch, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
 --->
 
+## 2024 Q1
+
+### New sprite library and new mksprite tool
+
+The sprite format, together with the `mksprite` generation tool, has been vastly enhanced to support:
+
+ * All RDP pixel formats
+ * Quantization to create best CI4/CI8 palettes from a true color image
+ * Dithering
+ * Generation of mipmaps
+ * Embedding of texture parameters (repetitions, mirroring, etc.)
+ * Compression
+
+See the page dedicate to the [`mksprite` tool](https://github.com/DragonMinded/libdragon/wiki/Mksprite) for more information. The command line syntax is also changed to adhere the common standard for CLI tools (options prefixed with dashes, etc.), though the old syntax is silently accepted for full backward compatibility.
+
+Together with these changes, a new [sprite library](https://github.com/DragonMinded/libdragon/blob/trunk/include/sprite.h) has been added. You can now call `sprite_load()` to load a sprite, and there are several functions to access all the above features (eg: access the single mipmaps, or the embedded palette).
+
+```NOTE:``` Compatibility with existing codebases that call `mksprite` with the old syntax and manually loads sprites from the filesystem and cast their contents to `sprite_t` has been preserved, but is limited to the old functionalities. Once you switch to the new `mksprite` syntax, you need also to switch to the sprite library, or the code will not work anymore.
+
 
 ## 2023 Q4
 
