@@ -1,4 +1,4 @@
-Libdragon preview branch features a realtime Opus (CELT) decompressor that can be used for compressed audio. This page explains how to use it and give some technical details.
+Libdragon features a realtime Opus (CELT) decompressor that can be used for compressed audio. This page explains how to use it and give some technical details.
 
 ## How to compress a WAV file
 
