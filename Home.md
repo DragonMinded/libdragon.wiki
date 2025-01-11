@@ -24,6 +24,7 @@ The reference documentation (which details of all the modules, header files, fun
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression)
  * [Rdpq](https://github.com/DragonMinded/libdragon/wiki/Rdpq)
+ * [DSO (dynamic libraries)](https://github.com/DragonMinded/libdragon/wiki/DSO)
 
 ### Preview branch
 
