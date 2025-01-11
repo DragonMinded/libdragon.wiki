@@ -12,15 +12,33 @@ Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/
 You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/preview/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using the preview branch, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
 --->
 
+## 2024 Q2
+
+### Add FPS calculator
+
+You can now call [`display_get_fps()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/display.h#L265-L270) to acquire the current framerate. This is a very common request, especially while developing.
+
+
+### Added `audio_push` API
+
+A new [`audio_push()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L179-L205) has been added to the low-level audio library, to simplify the task of pushing samples out to the hardware. This is an alternative to `audio_write_begin()` / `audio_write_end()`, which are the zero-copy APIs for maximum performance but more stringent requirements. A third, older alternative (`audio_write()`) is now deprecated.
+
+
 ## 2024 Q1
+
+### Added support for single display buffer
+
+`display.h` now supports calling `display_init()` specifying a single framebuffer. This can be useful to display static images without allocating too much memory. Obviously, you will get tearing if you keep drawing while the framebuffer is displayed.
+
+Moreover, `display_lock()` is now deprecated. Use `display_get()` instead, that blocks until a framebuffer is available.
 
 ### New sprite library and new mksprite tool
 
 The sprite format, together with the `mksprite` generation tool, has been vastly enhanced to support:
 
  * All RDP pixel formats
- * Quantization to create best CI4/CI8 palettes from a true color image
- * Dithering
+ * Quantization to create best CI4/CI8 palettes from a true color image, using state-of-the-art algorithms
+ * Dithering (random or ordered)
  * Generation of mipmaps
  * Embedding of texture parameters (repetitions, mirroring, etc.)
  * Compression
