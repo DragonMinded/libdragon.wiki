@@ -14,6 +14,13 @@ You can refer to the [README file](https://github.com/DragonMinded/libdragon/blo
 
 ## 2024 Q2
 
+### Improve asset library algorithms
+
+The asset library has been improved by changing the level 2 algorithm (from lzh5 to aplib/apultra) and adding a new level 3 algorithm (Shinkler). Level 2 algorithm is now a compelling choice because it is only a bit slower than level 1 (LZ4) while providing a much higher compression ratio (similar or better to gzip). On the other hand, level 3 has best in class ratio (similar to xz on PC), and is quite slow at decompressing, so it can be a good choice for cold data.
+
+Remember that compression algorithms and bitstreams are [**not** guaranteed to be stable](https://github.com/DragonMinded/libdragon/wiki/API-stability#general-overview) so you should not commit compressed files as source assets in your repository. Always commit the original files and let the compression happens as part of the build pipeline.
+
+
 ### Add FPS calculator
 
 You can now call [`display_get_fps()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/display.h#L265-L270) to acquire the current framerate. This is a very common request, especially while developing.
@@ -21,7 +28,7 @@ You can now call [`display_get_fps()`](https://github.com/DragonMinded/libdragon
 
 ### Added `audio_push` API
 
-A new [`audio_push()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L179-L205) has been added to the low-level audio library, to simplify the task of pushing samples out to the hardware. This is an alternative to `audio_write_begin()` / `audio_write_end()`, which are the zero-copy APIs for maximum performance but more stringent requirements. A third, older alternative (`audio_write()`) is now deprecated.
+A new [`audio_push()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L179-L205) has been added to the low-level audio library, to simplify the task of pushing samples out to the hardware. This is an alternative to [`audio_write_begin()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L147-L167) / [`audio_write_end()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L169-L177), which are the zero-copy APIs for maximum performance but more stringent requirements. A third, older alternative (`audio_write()`) is now deprecated.
 
 
 ## 2024 Q1
