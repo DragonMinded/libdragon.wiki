@@ -10,6 +10,7 @@ Dynamic libraries have the `.dso` extension, and can be loaded using the standar
  * DSO files can also be compressed, via asset compression just like any other data file, and they are automatically decompressed at load time.
  * The crash inspector features a new page that lists all loaded dynamic libraries, together with their current memory addresses.
  * Stack traces and symbols are correctly resolved also across dynamic library boundaries, so they also show symbol names, filenames and line numbers for source files linked into a DSO.
+ * GDB debugging integration is also provided automatically; when you debug via gdb (eg: with Ares), you will be able to put breakpoints also in DSOs that are not loaded yet, and they will resolve correctly when the DSO is loaded.
 
 Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/preview/examples/overlays.
 
