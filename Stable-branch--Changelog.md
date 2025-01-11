@@ -14,6 +14,31 @@ You can refer to the [README file](https://github.com/DragonMinded/libdragon/blo
 
 ## 2024 Q2
 
+### VADPCM support for wav64 and audioconv64 improvements
+
+wav64 now supports RSP-accelerated VADPCM decompression at runtime. VADPCM is a variant of ADPCM that is amenable of being accelerated with SIMD instructions such as those on the RSP processor. `audioconv64` has grown support for compressing wav64 files in VADPCM format through the new `--wav-compress` option. Since VADPCM is extremely fast at runtime, we activate it by default in `audioconv64`.
+
+`audioconv64` now also supports `--wav-resample` to resample the input WAV file during conversion. Resampling is performed using state-of-the-art algorithms with the same quality level of professional DAWs. This allows to keep a high-quality version of the original asset in the repository, and change the resampling quality during the build, adjusting the size / quality ratio at will. 
+
+Moreover, `audioconv64` now also accepts MP3 files as source files instead of plain WAVs, to keep the high quality version of music tracks smaller.
+
+
+### New `fmath.h` library
+
+A new library [`fmath.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/fmath.h) has been added to provide fast approximations of mathematical functions that are useful in the game programming context.
+
+Moreover, `n64.mk` now enables `-ffast-math` by default, which is meant to provide a better programming environment for (retro) game programming, in addition to producing faster code.
+
+### `get_ticks()` now returns a 64-bit counter
+
+`get_ticks()` now returns a 64-bit counter that never wraps. The previous version was identical to `TICKS_READ()` and returned a 32-bit counter that overflows every ~90 seconds. This means that you can safely use it without worrying of overflow.
+
+The `timer_ticks()` function used to be more complicated and required the timer module to be initialized, but it is now just an alias of `get_ticks()`.
+
+### `dumpdfs` improvements
+
+You can now run `dumpdfs` to list and exact filesystem contents directly on a `.z64` file (instead of only a `.dfs` file). `dumpdfs` will in fact search for the filesystem embedded in the ROM and parse it.
+
 ### Improve asset library algorithms
 
 The asset library has been improved by changing the level 2 algorithm (from lzh5 to aplib/apultra) and adding a new level 3 algorithm (Shinkler). Level 2 algorithm is now a compelling choice because it is only a bit slower than level 1 (LZ4) while providing a much higher compression ratio (similar or better to gzip). On the other hand, level 3 has best in class ratio (similar to xz on PC), and is quite slow at decompressing, so it can be a good choice for cold data.
@@ -22,11 +47,9 @@ See our [wiki page on compression](https://github.com/DragonMinded/libdragon/wik
 
 Remember that compression algorithms and bitstreams are [**not** guaranteed to be stable](https://github.com/DragonMinded/libdragon/wiki/API-stability#general-overview) so you should not commit compressed files as source assets in your repository. Always commit the original files and let the compression happens as part of the build pipeline.
 
-
 ### Add FPS calculator
 
 You can now call [`display_get_fps()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/display.h#L265-L270) to acquire the current framerate. This is a very common request, especially while developing.
-
 
 ### Added `audio_push` API
 
