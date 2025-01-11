@@ -19,11 +19,11 @@ The reference documentation (which details of all the modules, header files, fun
  * [API stability](https://github.com/DragonMinded/libdragon/wiki/API-stability)
  * [Upgrade troubleshooting](https://github.com/DragonMinded/libdragon/wiki/Upgrade-troubleshooting)
  * [Audio playback](https://github.com/DragonMinded/libdragon/wiki/Audio-playback)
+ * [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression)
  * [Rdpq](https://github.com/DragonMinded/libdragon/wiki/Rdpq)
- * [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
 
 ### Preview branch
 
