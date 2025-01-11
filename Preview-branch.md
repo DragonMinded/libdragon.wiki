@@ -76,20 +76,6 @@ Also check the fontgallery example that showcases most of the features
 <img width="752" alt="Screenshot 2025-01-02 alle 13 06 15" src="https://github.com/user-attachments/assets/3c168db4-06d4-4cbe-aa91-e40285df6515" />
 
 
-### Dynamic libraries (DSO)
-
-It is now possible to create dynamic libraries (sometimes called "overlays") and load them at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
-
-Dynamic libraries have the `.dso` extension, and can be loaded using the standard posix API `dlopen()`. Functions in the dynamic library can be accessed via `dlsym()` and then called through a normal function pointer. Moreover:
-
- * All public (non-static) symbols in a dynamic library are accessible from the main binary via `dlsym()`. In ELF terms, all public symbols are visible.
- * Dynamic library code can transparently call symbols in the main binary, such as libdragon itself, newlib, engine code, etc. No special provision is required, it is sufficient to just call the functions or access the variables. This makes it extremely easy to split existing code into a dynamic library, as no code changes are basically required.
- * Dynamic libraries can also reference symbols in other dynamic libraries, assuming those were loaded first. For instance, if `a.dso` references a function in `b.dso`, it is necessary to load `b.dso` first, and only later load `a.dso`, otherwise an assert is hit. It is the responsibility of the programmer to assure that dynamic libraries are loaded in strict dependency order.
- * DSO files can also be compressed, via asset compression just like any other data file, and they are automatically decompressed at load time.
- * The crash inspector features a new page that lists all loaded dynamic libraries, together with their current memory addresses.
- * Stack traces and symbols are correctly resolved also across dynamic library boundaries.
-
-Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/preview/examples/overlays.
 
 
 ### Fast math primitives for floating point 3D calculations
@@ -97,7 +83,6 @@ Two examples are provided to show how to use dynamic libraries. Have a look at h
 Libdragon includes some math primitives like `sinf`, `cosf`, `atan2f` `fmodf`, and others, designed to be used in a typical 3D old-skool game programming scenario, where floating point calculations are often performed in a `-ffast-math` context and do not need to have 1 ULP precision, like standard library. Moreover, most floating point numbers involved in 3d calculations are then eventually converted to fixed point to go into RSP for T&L, so wasting time to obtain 1 ULP is absolutely not necessary.
 
 The provided versions are much faster than the standard library counterparts because of these shortcuts. They do not hijack the standard ones for compatibility concerns, but can be expressly invoked using the `fm_` prefix. See the documentation in [fmath.h](https://github.com/DragonMinded/libdragon/blob/preview/include/fmath.h) for more information.
-
 
 ### VADPCM audio compression
 
