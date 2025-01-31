@@ -23,6 +23,8 @@ Opus compression is transparently integrated in the `audioconv64` tool and the `
 
 At runtime, all wav64 can be played back exactly in the same way, irrespective of the compression level. See the `wav64.h` header file for an overview of the API, and the `mixertest` example as a simple audio playback example.
 
+The only difference is that you must explicitly initialize playback of Opus files by calling `wav64_init_compression(3)`. This basically tells libdragon to link support for decompression of level 3 WAV64 files.
+
 ## How to tune the quality and compression ratio
 
 To avoid exposing many knobs, audioconv64 will automatically select a compression ratio (aka bitrate) that linearly follows the input sample rate. The idea is that the user can play with compression ratio by reducing the input sample rate (and thus the input frequency bands). For instance, if you have a music file at 44 Khz and you want to experiment with compressing it more with audioconv64 itself:
