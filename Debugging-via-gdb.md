@@ -95,16 +95,16 @@ This is how my config looks:
             "name": "gdb",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceRoot}/src/viewer/build/viewer.elf",
+            "program": "${workspaceRoot}/build/myrom.elf",
             "miDebuggerServerAddress": "127.0.0.1:9123",
             "miDebuggerPath": "gdb-multiarch",
             "MIMode": "gdb",
-            "cwd": "${workspaceFolder}/src/viewer",
+            "cwd": "${workspaceFolder}",
             "miDebuggerArgs": "-readnow",
             "stopAtEntry": true,
             "sourceFileMap": {
-                "libdragon": "../../../libdragon",
-                "src/t3d": "../../../tiny3d/src/t3d"
+                "libdragon": "../libdragon",
+                "src/t3d": "../tiny3d/src/t3d"
             }
         }
     ]
