@@ -163,6 +163,22 @@ And so they are recommended (but still experimental) to be used as textures in 3
 The special `IHQ / SHQ` formats stand for **Interpolated High Quality** and **Subtractive High Quality**. These formats optimize the texture cache space usage with custom configurations and a special detail texture in hardware. The main idea is to use a I4 or IA4 texture as the highly detailed intensity texture and a lower scale RGBA16 texture as the source of the hue.
 The difference between the formats is how the detail textures are interpolated, IHQ uses a direct linear mipmap interpolation, providing support for full mipmap chains, while SHQ uses subtractive blending which gives better colors overall, but has no mipmaps.
 
+SHQ textures as they are achieved by using a detailed texture and a subtractive color texture:
+
+![image](https://github.com/user-attachments/assets/855fe0a9-4056-4a97-ad91-162bc50b2eae) - 
+![image](https://github.com/user-attachments/assets/505f51f9-9f9a-4148-bcf7-e4c23dd84999) = 
+![image](https://github.com/user-attachments/assets/09ad5971-a43c-4b38-9c85-1c512a44e726)
+
+IHQ textures as they are achieved by using a detailed texture and a interpolated color texture:
+
+![image](https://github.com/user-attachments/assets/5426ef74-332e-4b90-9d6b-a90f7abfb7ab) *
+![image](https://github.com/user-attachments/assets/b0eb07bc-2c20-437d-b62b-cd2e4c9becb5) =
+![image](https://github.com/user-attachments/assets/ee3baa6f-a215-40aa-9b4f-9f6bdec4add0)
+
+Scenes made with these formats can have both texture detail, mipmaps and transparency (distant trees in this instance). Especially if textures are made to be mirrored to achieve resolutions of 128x128 or equivalent:
+
+![image](https://github.com/user-attachments/assets/05d6ff17-b951-4f8b-9eca-0020f8003e06)
+
 ### `ZBUF` format
 
 The special `ZBUF` format is used to create a sprite encoded in the same format of the RDP Z-Buffer (a custom 14-bit floating point format). This can be useful to preload the Z-Buffer with some precalculated values; for instance, it is useful to reproduce a 2D background which is intermexed with 3D models (like Final Fantasy 7, Resident Evil 2, etc.).
