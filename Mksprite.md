@@ -185,6 +185,10 @@ The special `ZBUF` format is used to create a sprite encoded in the same format 
 
 The input image must be a greyscale PNG, where black is used for near pixels, and white for far pixels. Notice that the Z-Buffer has much more 8bpp of precision, so it is suggested to render the PNG with a depth of 16 bpp, to preserve information. 8-bit greyscale PNGs are accepted but the precision will be lower.
 
+![image](https://github.com/user-attachments/assets/5db122ae-f489-4af7-9661-1094eb6bd922)
+![image](https://github.com/user-attachments/assets/aff0dda1-3499-4d1f-a9a3-83bc2e2701c0)
+
+
 ## Sampling parameters
 
 It is possible to optionally embed the RDP texture sampling parameters within the `.sprite` file. These parameters affect how RDP samples the texture while used, and they allow effect like wrapping, mirroring, etc. If a sprite embeds sampling parameters, they can be queried at runtime via `sprite_get_texparms()`, and they are automatically applied when running `rdpq_sprite_upload()` to load the sprite into TMEM.
