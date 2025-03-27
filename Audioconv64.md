@@ -45,7 +45,7 @@ audioconv64 accepts either WAV files (in many different variants or internal com
 > [!TIP]
 > We advise to **store input assets as very high-quality WAV or MP3 format** (eg. 256 Kbps or more), and in general at the higher possibile quality. Then, use audioconv64 resampling, downmixing and compression options to reduce the quality and the size of the N64 ROM. This gives you much more flexibility in the future to tune these quality parameters differently by simply changing audiconv64 options. If you commit low-quality input assets files, then it will be harder to increase the quality back (you will have to go back to the DAW tool you used to produce them to change parameters there).
 
-Compressing a WAV or MP3 can be done very easily by running `audioconv64` manually:
+Converting a WAV or MP3 can be done very easily by running `audioconv64` manually:
 
 ```
 $N64_INST/bin/audioconv64 music.wav
