@@ -1,0 +1,47 @@
+Audioconv64 is a libdragon tool to convert audio files into formats optimized for playback on N64. It currently handles three different kind of files:
+
+ * WAV/MP3 files (streamed music format, or sound effects). These can be converted into `.wav64` files, which are then handled by the [wav64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/wav64.h) library.
+ * XM modules (sequenced music format). These can be converted into `.xm64` files, which are handled by the [xm64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/xm64.h) library.
+ * YM audio files (chiptune "8-bit like" music, originally designed for the AY-3-8910 PSG chip). These can be converted into the .ym64 format, that can be handled by the [ym64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/ym64.h) library.
+ 
+## wav64
+
+wav64 is the main waveform format. wav64 can be optionally compressed (with either VADPCM or Opus), and can be either streamed from ROM (or other filesystems, like SD) or preloaded into RDRAM.
+
+audioconv64 accepts either WAV files (in many different variants or internal compressions, with the hope that "any WAV will work") or MP3 files as input format. MP3 files are immediately decompressed into raw samples, and then treated exactly like WAV files. Using MP3 as input is suggested to decrease file sizes in the git repository during development, so that smaller files can be committed as assets. Notice that libdragon does not currently support native MP3 playback at the moment, so MP3 are just treated as "zipped WAV input files".
+
+### wav64: VADPCM audio compression
+
+The wav64 format supports VADPCM compression. VADPCM is a special variant of ADPCM that has been designed to be fast to decompress on RSP. VADPCM is very light on the RSP, and provides a very good audio quality, with a compression factor of ~3.8:1 for 16-bit files.
+
+The codec was originally designed by Nintendo but not documented in its implementation; thanks to the work of Vanadium in [Skelly64](https://github.com/depp/skelly64/tree/main/lib/vadpcm), there is now a clean room, open source implementation available of both the compressor and decompressor in C, that we integrated in libdragon and rewrote in RSP for optimization. Further improvements were made, in particular there is now an additional entropy coding layer for coefficients that saves another 10% in size
+
+Compression is performed by audioconv64 during the conversion to .wav64. It is active by default as it gives a very good balance between resource usage and quality. It is anyway controlled by the new `--wav-compress` option so that it can be disabled if needed.
+The runtime code is mostly unaffected: you can call `wav64_open` and `wav64_play` just like uncompressed files. You must call the new `wav64_close` to dispose the file once it is not needed anymore.
+
+An example of manually compressing a file with VADPCM:
+
+```
+$ $N64_INST/bin/audioconv64 -v --wav-compress 1 music.wav
+Converting: music.wav => ./music.wav64 (vadpcm)
+  input: 16 bits, 44100 Hz, 2 channels
+  compressing into VADPCM format (52284 frames)
+  huffman compressed 941112 bytes into 852021 bytes (ratio: 90.5%)
+  uncompressed: 3346132 bytes, compressed: 852417 bytes (ratio: 25.5%)
+```
+
+To tune and improve VADPCM there are a few compression options that can be specified:
+
+  * `--wav-compress 1,bits=[2,3,4]` is used to specify VADPCM variants with either 2, 3 or 4 bits per coefficient. Default is 4. Reducing to 3 or 2 will improve compression ratio but the quality will decrease (decompression time on N64 is not affected).
+  * `--wav-compress 1,huffman=0` disables the additional Huffman compression for VADPCM coefficients. This will increase the compressed file size, have no impact on quality, and slightly reduce the CPU time using during decompression.
+
+For instance, this is the same file compressed with 2-bit VADPCM:
+
+```
+$ $N64_INST/bin/audioconv64 -v --wav-compress 1,bits=2 music.wav
+Converting: music.wav => ./music.wav64 (vadpcm)
+  input: 16 bits, 44100 Hz, 2 channels
+  compressing into VADPCM format (52284 frames)
+  huffman compressed 941112 bytes into 458083 bytes (ratio: 48.7%)
+  uncompressed: 3346132 bytes, compressed: 458479 bytes (ratio: 13.7%)
+```
