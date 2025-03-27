@@ -45,3 +45,7 @@ Converting: music.wav => ./music.wav64 (vadpcm)
   huffman compressed 941112 bytes into 458083 bytes (ratio: 48.7%)
   uncompressed: 3346132 bytes, compressed: 458479 bytes (ratio: 13.7%)
 ```
+
+### wav64: Opus audio compression
+
+This is a huge topic by itself so we moved it to [https://github.com/DragonMinded/libdragon/wiki/Opus-decompression]
