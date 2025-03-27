@@ -12,12 +12,9 @@ The playback is RSP-accelerated with a custom microcode that obtains decent perf
 
 ## How to compress a WAV file
 
-Opus compression is transparently integrated in the `audioconv64` tool and the `wav64` file format. Audioconv64 is libdragon's tool to convert input WAV files into libdragon's optimized `wav64` file format. Through the command line option `--wav-compress`, it is possible to select different compression levels for the `wav64` file:
+Opus compression is transparently integrated in the [`audioconv64`](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) tool and the `wav64` file format. Audioconv64 is libdragon's tool to convert input WAV files into libdragon's optimized `wav64` file format. 
 
- * Level 0: uncompressed audio. This should be used mainly only for debugging (eg if you feel there might be a bug in libdragon, you could try with uncompressed audio to see if it still triggers).
- * Level 1: VADPCM (default). This is the default compression level, that uses a specialized ADPCM algorithm that is then efficiently implemented on the RSP for decompression. The compression ratio is 3.5:1, and it uses almost zero CPU time at runtime to decompress, so it makes sense to use it as default.
- * Level 2: currently unused.
- * Level 3: Opus. By selecting this level, the file will be compressed using the Opus codec. Opus has a gazillion of possible configurations, so audioconv64 tries to select good defaults for you for most internal parameters. The expected compression ratio is around 15:1.
+See [`audioconv64`](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) for more information in general to the compression process.
 
 ## How to playback
 
