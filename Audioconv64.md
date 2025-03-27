@@ -4,11 +4,56 @@ Audioconv64 is a libdragon tool to convert audio files into formats optimized fo
  * XM modules (sequenced music format). These can be converted into `.xm64` files, which are handled by the [xm64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/xm64.h) library.
  * YM audio files (chiptune "8-bit like" music, originally designed for the AY-3-8910 PSG chip). These can be converted into the .ym64 format, that can be handled by the [ym64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/ym64.h) library.
  
+The command line help of audioconv64 highlights the main options, divided by the various supported formats:
+
+```
+$ $N64_INST/bin/audioconv64 --help
+audioconv64 -- Audio conversion tool for libdragon
+
+Usage:
+   audioconv64 [flags] <file-or-dir> [[flags] <file-or-dir>..]
+
+Supported conversions:
+   * WAV/MP3 => WAV64 (Waveforms)
+   * XM  => XM64  (MilkyTracker, OpenMPT)
+   * YM  => YM64  (Arkos Tracker II)
+
+Global options:
+   -o / --output <dir>       Specify output directory
+   -v / --verbose            Verbose mode
+   -d / --debug              Dump uncompressed files in output directory for debugging
+
+WAV/MP3 options:
+   --wav-mono                Force mono output
+   --wav-resample <N>        Resample to a different sample rate
+   --wav-compress <0|1|3>    Enable compression: 0=none, 1=vadpcm (default), 3=opus
+   --wav-loop <true|false>   Activate playback loop by default
+   --wav-loop-offset <N>     Set looping offset (in samples; default: 0)
+
+XM options:
+   --xm-8bit                 Convert all samples ot 8-bit
+YM options:
+   --ym-compress <true|false>  Compress output file
+```
+
 ## wav64
 
 wav64 is the main waveform format. wav64 can be optionally compressed (with either VADPCM or Opus), and can be either streamed from ROM (or other filesystems, like SD) or preloaded into RDRAM.
 
 audioconv64 accepts either WAV files (in many different variants or internal compressions, with the hope that "any WAV will work") or MP3 files as input format. MP3 files are immediately decompressed into raw samples, and then treated exactly like WAV files. Using MP3 as input is suggested to decrease file sizes in the git repository during development, so that smaller files can be committed as assets. Notice that libdragon does not currently support native MP3 playback at the moment, so MP3 are just treated as "zipped WAV input files".
+
+Compressing a WAV or MP3 can be done very easily by running `audioconv64` manually:
+
+```
+$N64_INST/bin/audioconv64 music.wav
+```
+
+
+
+### wav64: Resampling and quality options
+
+
+
 
 ### wav64: VADPCM audio compression
 
