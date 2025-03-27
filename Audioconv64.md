@@ -36,6 +36,12 @@ YM options:
    --ym-compress <true|false>  Compress output file
 ```
 
+## Compression and quality
+
+Most of this page elaborates on the various options available to tune audio quality/compression and thus output file size. This focus is needed because **audio files are easily the largest ones** in a standard N64 ROM. As a data point, the N64brew 2024 Game Jam ROM is a 15.7 MiB ROM, of which 11.5 MiB (73%) are audio files.
+
+So while planning for final ROM size, make sure to study audioconv64 and its options in details, as tuning those is likely the most important thing you will have to do to fit the size budget.
+
 ## wav64
 
 wav64 is the main waveform format. wav64 can be optionally compressed (with either VADPCM or Opus), and can be either streamed from ROM (or other filesystems, like SD) or preloaded into RDRAM.
