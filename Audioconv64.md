@@ -48,4 +48,4 @@ Converting: music.wav => ./music.wav64 (vadpcm)
 
 ### wav64: Opus audio compression
 
-This is a huge topic by itself so we moved it to [https://github.com/DragonMinded/libdragon/wiki/Opus-decompression]
+This is a huge topic by itself so we moved it to (Opus decompression)[https://github.com/DragonMinded/libdragon/wiki/Opus-decompression]
