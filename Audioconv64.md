@@ -40,7 +40,10 @@ YM options:
 
 wav64 is the main waveform format. wav64 can be optionally compressed (with either VADPCM or Opus), and can be either streamed from ROM (or other filesystems, like SD) or preloaded into RDRAM.
 
-audioconv64 accepts either WAV files (in many different variants or internal compressions, with the hope that "any WAV will work") or MP3 files as input format. MP3 files are immediately decompressed into raw samples, and then treated exactly like WAV files. Using MP3 as input is suggested to decrease file sizes in the git repository during development, so that smaller files can be committed as assets. Notice that libdragon does not currently support native MP3 playback at the moment, so MP3 are just treated as "zipped WAV input files".
+audioconv64 accepts either WAV files (in many different variants or internal compressions, with the hope that "any WAV will work") or MP3 files as input format. MP3 files are immediately decompressed into raw samples, and then treated exactly like WAV files. Using MP3 as input is suggested to decrease file sizes in the git repository during development, so that smaller files can be committed as assets. Notice that libdragon does not currently support native MP3 playback at the moment, so MP3 are just treated as "zipped WAV input files". 
+
+> [!TIP]
+> We advise to **store input assets as very high-quality WAV or MP3 format** (eg. 256 Kbps or more), and in general at the higher possibile quality. Then, use audioconv64 resampling, downmixing and compression options to reduce the quality and the size of the N64 ROM. This gives you much more flexibility in the future to tune these quality parameters differently by simply changing audiconv64 options. If you commit low-quality input assets files, then it will be harder to increase the quality back (you will have to go back to the DAW tool you used to produce them to change parameters there).
 
 Compressing a WAV or MP3 can be done very easily by running `audioconv64` manually:
 
@@ -48,11 +51,14 @@ Compressing a WAV or MP3 can be done very easily by running `audioconv64` manual
 $N64_INST/bin/audioconv64 music.wav
 ```
 
-
+By default no resampling is performed and the resulting wav64 file is compressed using VADPCM, which is very light at runtime but still provides decent compression ratio.
 
 ### wav64: Resampling and quality options
 
+It is possible to process the audio files during conversion to reduce the quality and improve compression. Two main options are provided:
 
+ * `--wav-mono` forces downmixing to mono in case the input file is stereo. This normally halves the size of the output file. 
+ * `
 
 
 ### wav64: VADPCM audio compression
