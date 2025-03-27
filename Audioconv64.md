@@ -66,6 +66,9 @@ It is possible to process the audio files during conversion to reduce the qualit
  * `--wav-mono` forces downmixing to mono in case the input file is stereo. This normally halves the size of the output file. 
  * `--wav-resample <N>` resamples the input file to a target sample rate. For instance, specifying `--wav-resample 22050` resamples the input file to 22050, reducing the quality but decreasing also the size. Resampling is performed using state-of-the-art algorithms tuned at the highest possible quality, so they should match any DAW quality-wise.
 
+> [!TIP]
+> When experimenting with compression and resampling options, you can use the `-d` option to ask audioconv64 to generate an output,
+> decompressed .wav file (in addition to the .wav64) so that you can immediately listen to the final quality directly on your PC.
 
 ### wav64: VADPCM audio compression
 
