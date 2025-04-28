@@ -76,6 +76,14 @@ Also check the fontgallery example that showcases most of the features
 <img width="752" alt="Screenshot 2025-01-02 alle 13 06 15" src="https://github.com/user-attachments/assets/3c168db4-06d4-4cbe-aa91-e40285df6515" />
 
 
+### Many improvements to the audio library
+
+ * VADPCM compression for wav64 files has been improved by adding a Huffman layer, delivering an additional 2-5% of compression ratio.
+ * WAV64 files have a new API for loading them `wav64_load()` which is less error-prone than the old `wav64_open()` (now deprecated).
+ * WAV64 files now support multiple simultaneous playbacks also for compressed files, up to a concurrency factor that can be specified as parameter in `wav64_load()`. Limiting the concurrency allows to save memory that would be needed to store the compression state. By default, VADPCM compressed files have a concurrency factor of 4, and Opus comprised files have a concurrency factor of 1.
+ * XM64 files can now be played from any filesystem, not only from ROM.
+ * Multiple XM64 files can now share samples, relying on an external sample library. To use this feature, use the new option `--xm-ext-samples` in [audioconv64](https://github.com/DragonMinded/libdragon/wiki/Audioconv64), specifying the directory where to store the samples. Then, at runtime, use the new API xm64_set_extsampledir to specify where the sample library is located.
+ * XM64 files can now used compressed samples. By default, samples in XM64 files are now compressed using VADPCM. The compression options can be specified via the new command line option `--xm-compress`. The reset of the XM64 file is now also compressed via the standard [asset compression](https://github.com/DragonMinded/libdragon/wiki/Compression) (specified with `--xm-compress-data`, defaulting to level 1 compression like any other asset).
 
 
 ### Fast math primitives for floating point 3D calculations
