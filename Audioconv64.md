@@ -7,7 +7,6 @@ Audioconv64 is a libdragon tool to convert audio files into formats optimized fo
 The command line help of audioconv64 highlights the main options, divided by the various supported formats:
 
 ```
-$ $N64_INST/bin/audioconv64 --help
 audioconv64 -- Audio conversion tool for libdragon
 
 Usage:
@@ -19,21 +18,27 @@ Supported conversions:
    * YM  => YM64  (Arkos Tracker II)
 
 Global options:
-   -o / --output <dir>       Specify output directory
-   -v / --verbose            Verbose mode
-   -d / --debug              Dump uncompressed files in output directory for debugging
+   -o / --output <dir>       	Specify output directory
+   -v / --verbose            	Verbose mode
+   -d / --debug              	Dump uncompressed files in output directory for debugging
+   -h / --help               	Show this help message
+        --help-compress      	Show detailed help for compression options
 
 WAV/MP3 options:
-   --wav-mono                Force mono output
-   --wav-resample <N>        Resample to a different sample rate
-   --wav-compress <0|1|3>    Enable compression: 0=none, 1=vadpcm (default), 3=opus
-   --wav-loop <true|false>   Activate playback loop by default
-   --wav-loop-offset <N>     Set looping offset (in samples; default: 0)
+   --wav-mono                	Force mono output
+   --wav-resample <N>        	Resample to a different sample rate
+   --wav-compress <0|1|3>    	Enable compression: 0=none, 1=vadpcm (default), 3=opus
+   --wav-loop <true|false>   	Activate playback loop by default
+   --wav-loop-offset <N>     	Set looping offset (in samples; default: 0)
 
 XM options:
-   --xm-8bit                 Convert all samples ot 8-bit
+   --xm-8bit                 	Convert all samples to 8-bit
+   --xm-ext-samples <dir>    	Export samples externally as wav64 files in the specified directory
+   --xm-compress <0|1>          Compression level for XM samples (default: 1=vadpcm)
+   --xm-compress-data <0..3>    Compression level for XM binary data (default: 1)
+
 YM options:
-   --ym-compress <true|false>  Compress output file
+   --ym-compress <true|false>  	Compress output file
 ```
 
 ## Compression and quality
@@ -109,3 +114,15 @@ Converting: music.wav => ./music.wav64 (vadpcm)
 ### wav64: Opus audio compression
 
 This is a huge topic by itself so we moved it to [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
+
+
+## xm64 sample and metadata compression
+
+By default, xm64 files are compressed to save space. The big amount of data in a xm64 file is the samples, and they are compressed using VADPCM, the same algorithm used by wav64 (in fact, a xm64 acts as a container of multiple wav64s). This can be controller by the `--xm-compress` option, which is very similar to `--wav-compress`. 
+
+The default option for `--xm-compress` is VADPCM with Huffman disabled (so it acts as if `--xm-compress=1,huffman=false` is specified). This is different from wav64 where huffman is enabled by default. Again, this is a tradeoff for ROM space vs performance, as decoding huffman on multiple channels does have an impact in CPU time. 
+
+
+Notice that Opus compression is disabled for xm64 files, because running multiple Opus codecs in parallel for a multi-channel xm64 file would be impossible in real-time on a Nintendo 64, and would also require quite a bit of RAM (as the Opus decoding state is not so small).
+
+
