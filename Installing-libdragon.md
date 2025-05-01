@@ -79,7 +79,7 @@ WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows
 
 1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/libdragon` or `export N64_INST=/usr/local`.
 2. If you are on macOS, make sure [homebrew](https://brew.sh) is installed.
-3. Install the following packages that are needed: these are the Debian names, but they should be similar on all systems: `build-essential` (GCC, binutils, make, autotools, etc.), `texinfo`.
+3. Install the following packages that are needed: these are the Debian names, but they should be similar on all systems: `build-essential` (GCC, binutils, make, autotools, etc.), `texinfo`, `zlib1g-dev`.
 3. Make sure you have at least 7 GB of disk space available (notice that after build, only about 300 MB will be used, but during build a lot of space is required).
 4. Enter the `tools` directory and Run `./build-toolchain.sh`, let it build and install the toolchain. The process will take a while depending on your computer (1 hour is not unexpected).
 5. Make sure that you still have the `N64_INST` variable pointing to the correct directory where the toolchain was installed (`echo $N64_INST`).
