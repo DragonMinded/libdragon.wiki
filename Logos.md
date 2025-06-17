@@ -11,7 +11,7 @@ The logo can be reused freely by N64 applications using libdragon. While the lic
 <img src="https://github.com/user-attachments/assets/74c67b9b-ddb7-4527-bc61-86d244205c65" width="400">
 
 ### Monochromatic logo
-<img src="https://github.com/DragonMinded/libdragon/assets/127010686/fc1dfb96-d95f-4550-8d26-09dadb07076c" width="400">
+<img src="https://github.com/user-attachments/assets/1975f262-962a-4d13-a911-bdf641ac7948" width="400">
 
 ### Logo symbols
 <img src="https://github.com/DragonMinded/libdragon/assets/127010686/33b09f70-775b-4d07-bb8a-d39751f93dae" width="200">
