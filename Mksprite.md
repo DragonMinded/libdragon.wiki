@@ -131,8 +131,8 @@ This tables lists the formats supported by N64; for each one, it lists the PNG f
 
 | N64 format  | Supported PNG formats | Autodetection |
 | ------------- | ------------- | ------------------ |
-| CI4  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE or LCT_RGBA with <= 16 actually used colors |
-| CI8  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (quantized) | LCT_PALETTE or LCT_RGBA with > 16 and <= 256 actually used colors |
+| CI4  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (optionally quantized) | LCT_PALETTE or LCT_RGBA with <= 16 actually used colors |
+| CI8  | <li>LCT_PALETTE<br><li>LCT_RGB/LCT_RGBA (optionally quantized) | LCT_PALETTE or LCT_RGBA with > 16 and <= 256 actually used colors |
 | I4   | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY with <= 16 actually used grey levels |
 | I8   | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY with > 16 actually used grey levels |
 | IA4  | <li>LCT_PALETTE (greyscaled)<br><li> LCT_RGB/LCT_RGBA (greyscaled)<br><li> LCT_GREY<br><li> LCT_GREY_ALPHA | LCT_GREY_ALPHA with bitdepth < 4 |
