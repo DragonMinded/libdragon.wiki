@@ -22,7 +22,7 @@ See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quick
    You have two options:
 
    a. Download the [pre-built binary](https://github.com/anacierdem/libdragon-docker/releases/latest), 
-      and copy it into some directory which is part of your system PATH.
+      and copy it into some directory which is part of your system PATH.  
    b. Or, if you have `npm` installed (at least verstion 14), run `npm install -g libdragon`.
 
 3. Run `libdragon init` to create a skeleton project. The first time ever you run this, it will also download the libdragon Docker image that contains the toolchain. It will also download libdragon itself and builds it for you.
@@ -31,7 +31,7 @@ See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quick
 git -C ./libdragon checkout preview
 libdragon install
 ```
-4. Run `libdragon make` to compile and build an initial test ROM
+5. Run `libdragon make` to compile and build an initial test ROM
 
 If you want, you can also compile and run one of the examples that will be found in `libdragon/examples` in the skeleton project.
 
