@@ -116,13 +116,23 @@ Converting: music.wav => ./music.wav64 (vadpcm)
 This is a huge topic by itself so we moved it to [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
 
 
-## xm64 sample and metadata compression
+## xm64 
+
+### Samples and metadata compression
 
 By default, xm64 files are compressed to save space. The big amount of data in a xm64 file is the samples, and they are compressed using VADPCM, the same algorithm used by wav64 (in fact, a xm64 acts as a container of multiple wav64s). This can be controller by the `--xm-compress` option, which is very similar to `--wav-compress`. 
 
-The default option for `--xm-compress` is VADPCM with Huffman disabled (so it acts as if `--xm-compress=1,huffman=false` is specified). This is different from wav64 where huffman is enabled by default. Again, this is a tradeoff for ROM space vs performance, as decoding huffman on multiple channels does have an impact in CPU time. 
+The default option for `--xm-compress` is VADPCM with Huffman disabled (so it acts as if `--xm-compress=1,huffman=false` is specified). This is different from wav64 where huffman is enabled by default. Again, this is a tradeoff for ROM space vs performance, as decoding huffman on multiple channels does have an impact in CPU time. Notice that Opus compression is disabled for xm64 files, because running multiple Opus codecs in parallel for a multi-channel xm64 file would be impossible in real-time on a Nintendo 64, and would also require quite a bit of RAM (as the Opus decoding state is not so small).
 
+The rest of the data of the XM file (mostly, headers and patterns) is just binary data, whose compression can be tuned with `--xm-compress-data`. This is just standard [asset compression](https://github.com/DragonMinded/libdragon/wiki/Compression) so it follows the same algorithms described there. As usual, level 1 compression is used by default.
 
-Notice that Opus compression is disabled for xm64 files, because running multiple Opus codecs in parallel for a multi-channel xm64 file would be impossible in real-time on a Nintendo 64, and would also require quite a bit of RAM (as the Opus decoding state is not so small).
+### How to share samples across different xm64 files
 
+If you want to ship multiple XM64 files that contain common samples, you can use the `--xm-ext-samples` option. This option tells audioconv64 not to put samples within each xm64 files, but instead to create a "sample database" into the specified directory on your filesystem. Every sample will be stored there as a separate `.wav64` file with a special name derived from its contents, so that common samples in multiple XM files will be automatically deduplicated.
 
+Make sure to specify a directory that is then shipped into the ROM (so e.g. use a directory such as `filesystem/samples/`). At runtime, you need to instruct the xm64 library where to go looking for samples:
+
+```C
+     // Configure the directory used to search for external samples
+     xm64_set_extsampledir("rom:/samples");
+```
