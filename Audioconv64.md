@@ -30,6 +30,7 @@ WAV/MP3 options:
    --wav-compress <0|1|3>    	Enable compression: 0=none, 1=vadpcm (default), 3=opus
    --wav-loop <true|false>   	Activate playback loop by default
    --wav-loop-offset <N>     	Set looping offset (in samples; default: 0)
+   --wav-seek-offset <N>[,<N>]	Add additional seeking offsets (in samples; can specify multiple times)
 
 XM options:
    --xm-8bit                 	Convert all samples to 8-bit
