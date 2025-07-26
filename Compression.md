@@ -46,7 +46,7 @@ Libdragon compression library can be used also to compress your own arbitrary fi
 Invoking `mkasset` manually is quite easy:
 
 ```bash
-$ $N64_INST/bin/mkasset --compression 1 -o filesystem myfile.dat
+$ $N64_INST/bin/mkasset --compress 1 -o filesystem myfile.dat
 ```
 
 By default, the file will be overwritten with the compressed version, or you can use `-o` to specify an output directory. You can even pass multiple files on the command line if you want.
