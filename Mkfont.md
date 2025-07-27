@@ -278,7 +278,9 @@ display_init((resolution_t){
 
 for a video that is encoded in 288x220 with a 16:9 intended aspect ratio. If you want to display some text above the vide (eg: subtitles), you must make sure to pass the same parameters to `mkfont` that is:
 
-`$N64_INST/bin/mkfont --size 22 --display 288x220,16:9 Roboto.ttf`
+```
+$N64_INST/bin/mkfont --size 22 --display 288x220,16:9 Roboto.ttf
+````
 
 This will make sure the font will look correctly when displayed in the above context.
 
