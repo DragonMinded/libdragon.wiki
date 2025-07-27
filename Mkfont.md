@@ -83,6 +83,9 @@ TTF/OTF specific flags:
    --monochrome              Force monochrome output, with no aliasing (default: off)
    --outline <width>         Add outline to font, specifying its width in (fractional) pixels
    --char-spacing <width>    Add extra spacing between characters (default: 0)
+   --display <WxH[,A:B]>     Specify target display resolution and optional aspect ratio
+                             (e.g., --display 320x240 or --display 320x240,16:9)
+                             Default assumes 4:3 display ratio
 
    Glyph selection modes (choose one of the followings):
    --charset <file>          Create a font that covers all and only the glyphs used in the
@@ -259,3 +262,24 @@ $N64_INST/bin/mkfont --charset texts.txt --monochrome --compression 0 JF-Dot-K12
 ```
 
 Now the font file is just 33 KiB. This is a huge saving compared to the initial, naive attempt.
+
+
+## Changing aspect ratio
+
+By default, mkfont generates a font that is valid for a standard 1:1 PAR (pixel aspect ratio). This is the default for libdragon when you select a 320x240 or 640x480 framebuffer via `display_init` using a standard `resolution_t` such as `RESOLUTION_320x240` or `RESOUTION_640x480`. If you use a different resolution (eg: a custom one specifying `resolution_t::width` and `resolution_t::height`) and/or modify the display aspect ratio of the framebuffer (via `resolution_t::aspect_ratio`), fonts might appear squished or distorted. In this case, you should use the `--display` option.
+
+`--display` lets you specify the pixel aspect ratio with the same fields you configure in `resolution_t`. This makes for a very simple API. For instance, a videoplayer might do something like this:
+
+```C
+display_init((resolution_t){
+   .width = 288, .height = 220, .aspect_ratio=16./9,
+}, ...);
+```
+
+for a video that is encoded in 288x220 with a 16:9 intended aspect ratio. If you want to display some text above the vide (eg: subtitles), you must make sure to pass the same parameters to `mkfont` that is:
+
+`$N64_INST/bin/mkfont --size 22 --display 288x220,16:9 Roboto.ttf`
+
+This will make sure the font will look correctly when displayed in the above context.
+
+Notice that runtime scaling of fonts is not fully supported because it looks ugly for most fonts; if you want to use the same font in different resolutions, the suggested way is to generate multiple font64 files and select the correct one at runtime.
