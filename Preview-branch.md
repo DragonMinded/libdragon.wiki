@@ -151,9 +151,9 @@ The new library also features a comprehensive `cpakfs_fsck()` function which is 
 
 The library also has full support for multi-bank pak files like those released by Datel, up to almost 2 MiB of available space. These special pak files were also supported by libultra, so we retain full compatibility in the filesystem format.
 
-You can check the API of the new library in the (cpakfs.h)[https://github.com/DragonMinded/libdragon/blob/preview/include/cpakfs.h]. Moreover, a lower level API called (cpak.h)[https://github.com/DragonMinded/libdragon/blob/preview/include/cpak.h] has been added, that provides low-level byte level access to the cpak, with no filesystem semantic. This can be useful for lower level tasks like making full dumps or implementing a custom filesystem.
+You can check the API of the new library in the [cpakfs.h](https://github.com/DragonMinded/libdragon/blob/preview/include/cpakfs.h). Moreover, a lower level API called [cpak.h](https://github.com/DragonMinded/libdragon/blob/preview/include/cpak.h) has been added, that provides low-level byte level access to the cpak, with no filesystem semantic. This can be useful for lower level tasks like making full dumps or implementing a custom filesystem.
 
-Moreover, a new command like tool called (`cpaktool`)[https://github.com/DragonMinded/libdragon/wiki/Cpaktool] can be used to manipulate pak files on your disk. It works like a command line archiver: you can add, extract, update, delete notes from pak files. It's quite easy and powerful to use.
+Moreover, a new command like tool called [`cpaktool`](https://github.com/DragonMinded/libdragon/wiki/Cpaktool) can be used to manipulate pak files on your disk. It works like a command line archiver: you can add, extract, update, delete notes from pak files. It's quite easy and powerful to use.
 
 
 ### Added several iQue APIs
