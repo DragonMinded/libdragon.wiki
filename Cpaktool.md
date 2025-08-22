@@ -386,30 +386,6 @@ cpaktool supports shell-style patterns for file selection:
 
 Examples: `NO7P.*` (all GoldenEye files), `SM?E.01-*`, `[NS]M*.*`
 
-## Practical Examples
-
-### Complete Backup and Verification
-```bash
-$ cpaktool info my_controller_pak.n64
-```
-*[Example output would be shown here - needs to be taken from actual cpaktool execution]*
-
-```bash
-$ cpaktool extract -d ./backup_20250821 my_controller_pak.n64
-```
-*[Example output would be shown here - needs to be taken from actual cpaktool execution]*
-
-### Integrity Check and Repair
-```bash
-$ cpaktool test damaged_pak.n64
-```
-*[Example output would be shown here - needs to be taken from actual cpaktool execution]*
-
-```bash
-$ cpaktool test -r damaged_pak.n64
-```
-*[Example output would be shown here - needs to be taken from actual cpaktool execution]*
-
 ## Integration with Other Tools
 
 cpaktool can be easily integrated into scripts and workflows:
