@@ -143,6 +143,19 @@ and `combexpr` will show you the rdpq code to paste into your source code to obt
 
 `combexpr` also supports JSON output (via `--json`) for integration with other tools (eg: Fast64 would be a good target).
 
+### New Controller Pak library and cpaktool
+
+The preview branch features a new controller pak library that creates virtual filesystem on each controller pak. This allows you to read, write, and updates notes using the standard C APIs: `fopen()`, `fwrite()`, etc. Just call `cpakfs_mount()`. 
+
+The new library also features a comprehensive `cpakfs_fsck()` function which is able to test and recover issues on most controller pak images, including recovering partially corrupted data. This will be very useful once used by a proper pak manager.
+
+The library also has full support for multi-bank pak files like those released by Datel, up to almost 2 MiB of available space. These special pak files were also supported by libultra, so we retain full compatibility in the filesystem format.
+
+You can check the API of the new library in the (cpakfs.h)[https://github.com/DragonMinded/libdragon/blob/preview/include/cpakfs.h]. Moreover, a lower level API called (cpak.h)[https://github.com/DragonMinded/libdragon/blob/preview/include/cpak.h] has been added, that provides low-level byte level access to the cpak, with no filesystem semantic. This can be useful for lower level tasks like making full dumps or implementing a custom filesystem.
+
+Moreover, a new command like tool called (`cpaktool`)[https://github.com/DragonMinded/libdragon/wiki/Cpaktool] can be used to manipulate pak files on your disk. It works like a command line archiver: you can add, extract, update, delete notes from pak files. It's quite easy and powerful to use.
+
+
 ### Added several iQue APIs
 
  * Added interrupt callback support for iQue-specific interrupts
@@ -150,4 +163,5 @@ and `combexpr` will show you the rdpq code to paste into your source code to obt
  * Added support for NAND flash controller (read/write with ECC support)
  * Added ATB support, for mapping NAND blocks into the virtual PI bus
  * Added a complete BBFS implementation for accessing the flash filesystem, both reading and writing. Access can be performed with standard C/POSIX APIs using the virtual filesystem "bbfs:/".
+ * Added support for emulated Controller Paks via the new cpak API.
 
