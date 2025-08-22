@@ -19,7 +19,8 @@ used as standalone tool to manipulate pak files created by commercial games.
 - **Full compatibility** with official Nintendo 64 Controller Paks
 - **DexDrive format support** (with automatic header detection)
 - **Complete filesystem operations**: list, extract, add, update, delete
-- **Verification and repair** of filesystem integrity
+- **Verification and repair** of filesystem integrity: recover lost notes, broken FAT chains, etc.
+- **Support for multi-bank paks**, up to ~2 MiB in a single controller pak.
 - **Formatting** of new Controller Paks
 - **JSON output** for integration with other tools
 - **Advanced handling** of encodings and special Japanese characters
