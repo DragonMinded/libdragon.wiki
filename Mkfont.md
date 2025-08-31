@@ -247,13 +247,13 @@ Modern colored fonts (normally shipped in OpenType SVG format) are normally draw
 
 By default, mkfont will select either RGBA16 or RGBA32 as texture formats depending on the usage of the alpha channel in rasterized glyphs. This should result in good quality without manual intervention (click to zoom):
 
-<a href="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70"><img width="300" alt="Screenshot 2025-08-31 alle 02 00 19" src="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70" /></a>
-<a href="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7"> <img width="300" alt="Screenshot 2025-08-31 alle 02 29 38" src="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7" /></a>
-<a href="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c"><img width="300" alt="Screenshot 2025-08-31 alle 02 36 11" src="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c" /></a>
+<a href="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70"><img width="250" alt="Screenshot 2025-08-31 alle 02 00 19" src="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70" /></a>
+<a href="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7"> <img width="250" alt="Screenshot 2025-08-31 alle 02 29 38" src="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7" /></a>
+<a href="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c"><img width="250" alt="Screenshot 2025-08-31 alle 02 36 11" src="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c" /></a>
 
 If you want to force a different format, you can use `--format` and choose between CI4, CI8, RGBA16, RGBA32. The first three will likely result in less RDRAM usage (smaller file) and possibly faster rendering, but they don't allow for a real alpha channel which is required for antialiasing. For instance, this is one of the previous fonts rendered in CI4, which uses approximately 8 times less memory (click to zoom):
 
-<a href="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca"><img width="300" alt="Screenshot 2025-08-31 alle 22 45 10" src="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca" /></a>
+<a href="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca"><img width="250" alt="Screenshot 2025-08-31 alle 22 45 10" src="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca" /></a>
 
 Zoomed comparison between CI4 and RGAB32 showing the absence of anti-aliasing:
 
