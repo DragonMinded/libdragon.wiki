@@ -239,6 +239,13 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
 
+## Colored fonts and antialias
+
+Modern colored fonts (normally shipped in OpenType SVG format) are normally drawn for current, high resolution screens, as the format was born in 2016. To support importing such fonts, mkfont will rasterize SVG glyphs to bitmaps automatically and create an atlas like for any other font. Normally, these fonts will be really usable only at large sizes (`--size 24` or more), so mainly for titles or huge on screen text.
+
+<img width="256" height="154" alt="gilbert font64_0" src="https://github.com/user-attachments/assets/d8e36737-46b2-4d7d-9332-27ffdb2b70dd" />
+
+
 
 ## Encoding CJK fonts
 
