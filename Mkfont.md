@@ -90,7 +90,7 @@ TTF/OTF specific flags:
                              (e.g., --display 320x240 or --display 320x240,16:9)
                              Default assumes 4:3 display ratio
    --format <format>         Specify the output texture format for color fonts.
-                             Valid options are: RGBA16, RGBA32, CI4, CI8 (default: RGBA16)
+                             Valid options are: RGBA16, RGBA32, CI4, CI8 (default: autoselect)
 
    Glyph selection modes (choose one of the following):
    --charset <file>          Create a font that covers all and only the glyphs used in the
@@ -239,12 +239,26 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
 
-## Colored fonts and antialias
+## Colored fonts
 
 Modern colored fonts (normally shipped in OpenType SVG format) are normally drawn for current, high resolution screens, as the format was born in 2016. To support importing such fonts, mkfont will rasterize SVG glyphs to bitmaps automatically and create an atlas like for any other font. Normally, these fonts will be really usable only at large sizes (`--size 24` or more), so mainly for titles or huge on screen text.
 
 <img width="256" height="154" alt="gilbert font64_0" src="https://github.com/user-attachments/assets/d8e36737-46b2-4d7d-9332-27ffdb2b70dd" />
 
+By default, mkfont will select either RGBA16 or RGBA32 as texture formats depending on the usage of the alpha channel in rasterized glyphs. This should result in good quality without manual intervention (click to zoom):
+
+<a href="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70"><img width="300" alt="Screenshot 2025-08-31 alle 02 00 19" src="https://github.com/user-attachments/assets/4910d9cf-0090-49dc-b3c2-8e0ecb2b8c70" /></a>
+<a href="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7"> <img width="300" alt="Screenshot 2025-08-31 alle 02 29 38" src="https://github.com/user-attachments/assets/5188fce6-b2c4-440e-9f10-5d231ca2b3a7" /></a>
+<a href="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c"><img width="300" alt="Screenshot 2025-08-31 alle 02 36 11" src="https://github.com/user-attachments/assets/919f72a6-44bd-41fa-bad5-d521856a063c" /></a>
+
+If you want to force a different format, you can use `--format` and choose between CI4, CI8, RGBA16, RGBA32. The first three will likely result in less RDRAM usage (smaller file) and possibly faster rendering, but they don't allow for a real alpha channel which is required for antialiasing. For instance, this is one of the previous fonts rendered in CI4, which uses approximately 8 times less memory (click to zoom):
+
+<a href="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca"><img width="300" alt="Screenshot 2025-08-31 alle 22 45 10" src="https://github.com/user-attachments/assets/ef4a8434-72fe-4da4-bacb-7a63a9a1ffca" /></a>
+
+Zoomed comparison between CI4 and RGAB32 showing the absence of anti-aliasing:
+
+<img width="300" height="282" alt="Screenshot 2025-08-31 alle 22 51 14" src="https://github.com/user-attachments/assets/7d4d2055-7438-4fbc-b22a-72ee17b380da" />
+<img width="300" height="282" alt="Screenshot 2025-08-31 alle 22 51 19" src="https://github.com/user-attachments/assets/7e4cd0ac-4435-4cdd-b6ac-1ca20db61471" />
 
 
 ## Encoding CJK fonts
