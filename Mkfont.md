@@ -272,19 +272,19 @@ Mkfont is quite flexible and implements several tricks to allow to use it also f
 To give an example, let's consider the font `JF-Dot-K12.ttf` (2.4 MiB), a 12x12 CJK font. Let's first try to convert the ASCII range and the main CJK range. We will disable compression to see the uncompressed file size that also matches the memory usage at runtime.
 
 ```
-$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --compression 0 JF-Dot-K12.ttf
+$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --compress 0 JF-Dot-K12.ttf
 ```
 
 This creates a 669 KiB font64 file, containing 9589 glyphs. Let's now try to switch to the monochrome version:
 
 ```
-$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --monochrome --compression 0 JF-Dot-K12.ttf
+$N64_INST/bin/mkfont --range 20-7F --range 4E00-9FFF --monochrome --compress 0 JF-Dot-K12.ttf
 ```
 
 The font has now decreased to 242 KiB which is already a huge saving. Let's now provide a charset that shows that only 1203 glyphs are actually used at runtime:
 
 ```
-$N64_INST/bin/mkfont --charset texts.txt --monochrome --compression 0 JF-Dot-K12.ttf
+$N64_INST/bin/mkfont --charset texts.txt --monochrome --compress 0 JF-Dot-K12.ttf
 ```
 
 Now the font file is just 33 KiB. This is a huge saving compared to the initial, naive attempt.
