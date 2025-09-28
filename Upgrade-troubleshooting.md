@@ -94,7 +94,7 @@ game.c:7:10: fatal error: mikmod.h: No such file or directory
       |          ^~~~~~~~~~
 ```
 
-this happens because, as of Sep 23, libdragon does not build and install a copy of mikmod anymore. Mikmod used to be the only way to play modules in background in libdragon many years ago, but since the native RSP mixer library and XM player were merged, it is not a recommended solution anymore (Mikmod has been ported only at the CPU level, so it uses between 30 and 50% of the available CPU time just to reproduce the module), so libdragon does not ship with it anymore. To compile and install mikmod, we ship a script in `tools/build-mikmod.sh` that will do everything for you.
+this happens because libdragon does not build and install a copy of mikmod anymore. Mikmod used to be the only way to play modules in background in libdragon many years ago, but since the native RSP mixer library and XM player were merged, it is not a recommended solution anymore (Mikmod has been ported only at the CPU level, so it uses between 30 and 50% of the available CPU time just to reproduce the module), so libdragon does not ship with it anymore. To compile and install mikmod, we ship a script in `tools/build-mikmod.sh` that will do everything for you.
 
 ### Global constructors
 
