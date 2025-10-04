@@ -258,7 +258,7 @@ Examples of how to use the option with some standard font axes that are frequent
 | Italic       | `ital` | `0` or `1`                            | `--var-axis ital=1` for italic.  |
 | Optical size | `opsz` | Points (pt)                           |`--var-axis opsz=16` for optical size of 16 pt. |
 
-Which axes are supported and which value range is supported for an axis will depend on the particular font, check the documentation of the font to ensure which values are supported. If verbose output is enabled, mkfont will print a list of
+Which axes are supported and which value range is supported for an axis will depend on the particular font, check the documentation of the font to ensure which values are supported. If the verbose level is above two, mkfont will print a list of
 all available axes for the chosen font and their default values and value ranges.
 
 
