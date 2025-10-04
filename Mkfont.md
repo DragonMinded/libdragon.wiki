@@ -91,6 +91,9 @@ TTF/OTF specific flags:
                              Default assumes 4:3 display ratio
    --format <format>         Specify the output texture format for color fonts.
                              Valid options are: RGBA16, RGBA32, CI4, CI8 (default: autoselect)
+   --var-axis <tag=value>    Override axis value of variable font
+                             (e.g., --var-axis wght=800)
+                             Can be specified multiple times.
 
    Glyph selection modes (choose one of the following):
    --charset <file>          Create a font that covers all and only the glyphs used in the
@@ -238,6 +241,26 @@ When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width,
 <img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/DragonMinded/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
+
+### `--var-axis <tag>=<value>` for variable font axis customization
+
+For [variable fonts](
+https://en.wikipedia.org/wiki/Variable_font), i.e. fonts that support customizing various font parameters (or axes) within a continuous range, this option allows setting an axis to a custom value.
+This can for example be the weight, the character width or the slant of the font. 
+This argument can be used multiple times to set multiple different axes.
+
+Examples of how to use the option with some standard font axes that are frequently supported:
+| Axis         | Tag    | Unit                                  | Example  |
+| ------------ | ------ | ---                                   | ---      |
+| Font weight  | `wght` | Usually `100` (thin) to `900` (black) | `--var-axis wght=700` for bold text. |
+| Font width   | `wdth` | Percentage of normal width            |  `--var-axis wdth=125` for 125% width |
+| Slant        | `slnt` | Degrees (left-leaning positive)       |`--var-axis slnt=-10` for 10 degrees to the right (note negative value) |
+| Italic       | `ital` | `0` or `1`                            | `--var-axis ital=1` for italic.  |
+| Optical size | `opsz` | Points (pt)                           |`--var-axis opsz=16` for optical size of 16 pt. |
+
+Which axes are supported and which value range is supported for an axis will depend on the particular font, check the documentation of the font to ensure which values are supported. If verbose output is enabled, mkfont will print a list of
+all available axes for the chosen font and their default values and value ranges.
+
 
 ## Colored fonts
 
