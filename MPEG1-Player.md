@@ -13,10 +13,12 @@ Libdragon's MPEG player works with raw MPEG1 video streams. Normally, MPEG1 vide
 ffmpeg is very popular for video encoding, even though it is a bit inflexible with MPEG-1 (probably the format is too old and less developed). To encode a video that libdragon can playback, use this command line:
 
 ```
-$ ffmpeg -i <INPUTFILE> -vb 800K -vf 'scale=320:240' -r 20 output.m1v
+$ ffmpeg -i <INPUTFILE> -vb 800K -vf 'scale=320:-16' -r 20 output.m1v
 ```
 
-This creates a MPEG-1 file at resolution 320x240, at 20 FPS, with 800 Kbps of bitrate (average). You can play with the various encoding parameters to improve video quality or reduce stuttering. Notice that resolution disproportionately affect decoding speed, so see below for some suggested resolutions to try.
+This creates a MPEG-1 file at horizontal resolution 320, vertical resolution auto-defined to match aspect ratio, at 20 FPS, with 800 Kbps of bitrate (average). You can play with the various encoding parameters to improve video quality or reduce stuttering. Notice that resolution disproportionately affect decoding speed, so see below for some suggested resolutions to try.
+
+MPEG1 doesn't allow much flexibility in terms of declaring a custom aspect ratio, so it is advised to always encode it with square pixels (so that the video aspect ratio matches the intended display aspect ratio). The above command line instructs ffmpeg to do so, adding also the constraint of having the vertical resolution multiple of 16 (which is currently required by libdragon decoder).
 
 Unfortunately, ffmpeg does not seem to respect the provided bitrate close enough, so there might still be scenes where bitrates go through the roof. The MPEG-1 encoder does not offer many knobs to avoid this (at least that we could find).
 
