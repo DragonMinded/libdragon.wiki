@@ -25,6 +25,7 @@ The reference documentation (which details of all the modules, header files, fun
  * [Random numbers](https://github.com/DragonMinded/libdragon/wiki/Random-numbers)
  * [Mksprite](https://github.com/DragonMinded/libdragon/wiki/Mksprite)
  * [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression)
+ * [Mkfont](https://github.com/DragonMinded/libdragon/wiki/Mkfont)
  * [Rdpq](https://github.com/DragonMinded/libdragon/wiki/Rdpq)
  * [DSO (dynamic libraries)](https://github.com/DragonMinded/libdragon/wiki/DSO-(dynamic-libraries))
 
@@ -33,6 +34,5 @@ The reference documentation (which details of all the modules, header files, fun
  * [Overview of the preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
  * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
- * [Mkfont](https://github.com/DragonMinded/libdragon/wiki/Mkfont)
  * [Cpaktool](https://github.com/DragonMinded/libdragon/wiki/Cpaktool)
 
