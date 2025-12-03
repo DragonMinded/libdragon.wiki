@@ -23,7 +23,7 @@ The corpus of 1 MiB is made of mixed game assets (mainly pictures in various pix
 
 ## Compressing and loading images (sprites, textures) and fonts
 
-Normally, images are processed via the [`mksprite`](https://github.com/DragonMinded/libdragon/wiki/Mksprite) tool and converted into the `.sprite` format. Fonts instead are processed via the `mkfont` tool and converted into the `.font64` format.
+Normally, images are processed via the [`mksprite`](https://github.com/DragonMinded/libdragon/wiki/Mksprite) tool and converted into the `.sprite` format. Fonts instead are processed via the [`mkfont`](https://github.com/DragonMinded/libdragon/wiki/Mkfont) tool and converted into the `.font64` format.
 
 Both of these formats accept the command line option `-c` or `--compress` which allows to specify the compression level to be used for these files. By default, level 1 is used. To change the compression level, you can add the option to your Makefile like this:
 
