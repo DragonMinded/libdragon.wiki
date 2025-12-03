@@ -34,7 +34,7 @@ filesystem/%.sprite: assets/%.png
 	@$(N64_MKSPRITE) --compress 2 -o "$(dir $@)" "$<"
 ```
 
-Note that libdragon does not support any form of lossy image compression at the moment (es: jpeg).
+Note that libdragon does not support any form of lossy image compression at the moment (eg: jpeg).
 
 
 ## Compressing arbitrary data files
