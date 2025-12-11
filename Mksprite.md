@@ -227,10 +227,10 @@ The unexpected outline originates from RGB values stored in fully transparent pi
 
 To quickly verify what the N64 is actually sampling from your source textures, temporarily render the sprite without `rdpq_set_alpha_compare` or any blending modes. This shows the raw texel data, including hidden RGB values in transparent areas.
 
-**Debug view of source asset, rendered in standard mode: hidden RGB data on transparent pixels becomes visible, in this case a bright color from the indexed palette**  
+**Debug view of source asset, rendered in standard mode**  
 ![image](https://github.com/user-attachments/assets/082d1313-af7a-406a-93ae-b45f3bcdcf7c)
 
-A common fix is to “bleed” the edge colors of the visible pixels into the neighboring, fully transparent pixels. With this, interpolation uses meaningful color values instead of black or other unwanted background colors.
+On the image above, hidden RGB data on transparent pixels becomes visible, in this case a bright color from the indexed palette. A common fix is to “bleed” the edge colors of the visible pixels into the neighboring, fully transparent pixels. With this, interpolation uses meaningful color values instead of black or other unwanted background colors.
 
 **Debug view of corrected source asset, after bleeding edge pixels twice (exaggerated for visualization purposes)**  
 ![image](https://github.com/user-attachments/assets/19dc9d50-ca67-4fb3-adb8-fa3acc33b888)
@@ -239,5 +239,6 @@ A common fix is to “bleed” the edge colors of the visible pixels into the ne
 ![image](https://github.com/user-attachments/assets/eed0319e-7e88-48d7-8db0-ebad2dc09088)
 
 A quick external tool for fixing this type of artifact is “Cutout Alpha Fixer,” available on Romhacking.net:  
-https://www.romhacking.net/tools/1184/  
+https://romhacking.com/tools
+
 Many sprite-asset tools also support scripting, which can be used to automate edge bleeding during asset-export.
