@@ -33,6 +33,8 @@ The reference documentation (which details of all the modules, header files, fun
 
  * [Overview of the preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)
  * [OpenGL on N64](https://github.com/DragonMinded/libdragon/wiki/OpenGL-on-N64)
- * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
+ * [Video playback](https://github.com/DragonMinded/libdragon/wiki/Video-playback)
+   * [Videoconv64](https://github.com/DragonMinded/libdragon/wiki/Videoconv64)
+   * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
  * [Cpaktool](https://github.com/DragonMinded/libdragon/wiki/Cpaktool)
 
