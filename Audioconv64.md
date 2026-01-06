@@ -116,6 +116,20 @@ Converting: music.wav => ./music.wav64 (vadpcm)
 
 This is a huge topic by itself so we moved it to [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
 
+### wav64: Allow for seeking
+
+Uncompressed wav64 files can be freely seeked at any point. Compressed wav64 files can only be seeded at predefined seek points, decided when running `audioconv64`. To specify a seek point, you have a few options:
+
+ * You can insert specific seek points in the input WAV file using a DAW tool. Seek points must be saved as "WAV cue points" in the file, so make sure to check the documentation of the tool to see if this function is supported. 
+ * You can specify seek points in a text file, and pass it to `audioconv64` using `--wav-seek <filename.txt>`. The file must contain one seek point per line, and they can either be specified as timestamp (`HH:MM:SS.mmm`) or absolute sample number (`nnnnn`). The file can contain also comments prefixed by `#`.
+ * You can ask `audioconv64` to generate automatically seekpoints every few seconds, using `--wav-seek <number>`, where the argument is the number of seconds. For instance `--wav-seek 3.5` will generate one seekpoint every 3.5 seconds.
+
+The first two approaches are preferred when seekpoints refer to specific points in the audio track that will be explicitly seeked by the code (eg: scene changes). The third is the best when you just need the possibility of "seek forward" or "seek backward", like an audio player.
+
+To seek at runtime, use [`wav64_seek()`](https://github.com/DragonMinded/libdragon/blob/96b9ca36071499883c5f05836bbb1b492b652583/include/wav64.h#L158-L171). The function will find the closest seekpoint to the specified timestamp, and seek. The exact timestamp at which the seek was performed is returned.
+
+> [!NOTE] 
+> Seeking is only available in the preview branch
 
 ## xm64 
 
