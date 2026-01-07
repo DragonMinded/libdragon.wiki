@@ -39,3 +39,10 @@ vi_set_timing_preset(&VI_TIMING_PAL);
   * Switch to PAL60, then show a message to press some button (or button combo) to confirm if they can see the screen.
   * If the user confirms by pressing the buttons, you can keep PAL60 on, and even save it as default for future runs.
   * Otherwise, after a few seconds, switch back to standard PAL timings and explain the user that PAL60 doesn't probably work on their system.
+
+## ROM configuration for testing PAL on emulators
+
+Emulators like Ares do not have a "change region" setting. They need to read a PAL ROM to switch to PAL mode. Add this line to your makefile, perform a clean and build. Ares will automatically load it up as an PAL N64 system.
+```C
+N64_ROM_REGION = P
+```
