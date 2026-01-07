@@ -37,4 +37,5 @@ The reference documentation (which details of all the modules, header files, fun
    * [Videoconv64](https://github.com/DragonMinded/libdragon/wiki/Videoconv64)
    * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
  * [Cpaktool](https://github.com/DragonMinded/libdragon/wiki/Cpaktool)
+ * [Pal60 support](https://github.com/DragonMinded/libdragon/wiki/Pal60)
 
