@@ -32,7 +32,7 @@ vi_set_timing_preset(&VI_TIMING_PAL);
 
 ## Tips on how to include PAL60 in your game
 
-* Do not blindly switch to PAL60. Compatibility is too spotty and you risk that your application will not work for some users on their PAL consoles.
+* Always default to PAL; don't support PAL60 exclusively. Compatibility is too spotty and you risk that your application will not work for some users on their PAL consoles.
 * Always start with PAL and allow users to opt-in to PAL60, for instance via an option in the initial menu. When activating PAL60, warn the user that the TV sync might be lost if their system does not support it. In that case, the user can just reboot.
 * Doing an in-game switch is riskier of course, as the user will not want to lose progress. One possible experience to create is similar to Windows resolution change: 
   * When the user tries to activate PAL60, show a warning saying that the sync might be lost, and instruct the user to just wait if it happens.
