@@ -28,6 +28,9 @@ The scaling performed by VI can use bilinear filtering (you have to turn it on, 
 
 So the only way around this would be to have *two versions of your assets*, one for the NTSC square pixels, and one for the PAL square pixels. And this would also mean redrawing the assets one by one: if you just scale them on PC, the sharp pixels would be gone anyway, and they wouldn't look much better than they do when VI does the rescaling.
 
+### 3D graphics
+
+For 3D graphics, the above suggestions still perfectly work. N64 graphics tend to be quite blurry (small textures, dithering, anti-alias, etc.) so the additional scaling performed by VI on PAL isn't normally very visible. Anyway, if you really wanted, you *could* avoid that: you can initialize a 320x288 framebuffer on PAL, and then change your 3D viewport configuration to inform that the desired aspect ratio is 4:3. For instance, with Tiny3D, you can use `t3d_viewport_set_perspective()` and pass `4.0f / 3.0f` as `aspectRatio` parameter.
 
 
 
