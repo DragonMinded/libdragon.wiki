@@ -12,6 +12,10 @@ What you have to do is:
 
 Following these simple advices is all you have to do to make your game NTSC, PAL, and MPAL compatible. The rest of this page provides further insights.
 
+### How to test with emulators
+
+Given that Libdragon ROMs support all regions, you can force emulators to use a specific TV type to test them. For instance, with Ares, you can go to the Settings menu, Boot Options, Region Preference to select the preferred region. Then reboot the ROM and it will use that TV type.
+
 ### NTSC vs PAL video resolution
 
 Native video resolution is different on MPAL/NTSC and PAL. In fact, PAL pixels are not perfect squares: they are wider than tall. In a same size, 4:3 TV, NTSC will fill the display with approximately 640x480 perfectly square pixels, while PAL will fill it with 640x576 rectangular pixels (notice that this is a simplification of a complex topic). So for instance, to draw a perfect square, you can turn on 32x32 TV dots on NTSC, but instead on PAL you must fill 32x38 TV dots.
