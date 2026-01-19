@@ -28,7 +28,7 @@ The reference documentation (which details of all the modules, header files, fun
  * [Mkfont](https://github.com/DragonMinded/libdragon/wiki/Mkfont)
  * [Rdpq](https://github.com/DragonMinded/libdragon/wiki/Rdpq)
  * [DSO (dynamic libraries)](https://github.com/DragonMinded/libdragon/wiki/DSO-(dynamic-libraries))
- * [PAL/NTSC support](https://github.com/DragonMinded/libdragon/wiki/PAL-NTSC-support
+ * [PAL/NTSC support](https://github.com/DragonMinded/libdragon/wiki/PAL-NTSC-support)
 
 ### Preview branch
 
