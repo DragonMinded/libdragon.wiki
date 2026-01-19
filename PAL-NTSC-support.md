@@ -32,5 +32,5 @@ So the only way around this would be to have *two versions of your assets*, one 
 
 For 3D graphics, the above suggestions still perfectly work. N64 graphics tend to be quite blurry (small textures, dithering, anti-alias, etc.) so the additional scaling performed by VI on PAL isn't normally very visible. 
 
-Anyway, if you really wanted, you *could* avoid that: you can initialize a 320x288 framebuffer on PAL, and then change your 3D viewport configuration to inform that the desired aspect ratio is 4:3. For instance, with Tiny3D, you can use `t3d_viewport_set_perspective()` and pass `4.0f / 3.0f` as `aspectRatio` parameter. Notice that this means that your game will render a larger framebuffer and thus potentially have a lower framerate.
+Anyway, if you really wanted, you *could* avoid that: you can initialize a 320x288 framebuffer on PAL, and then change your 3D viewport configuration to inform that the desired aspect ratio is 4:3. You can use `gluPerspective` in OpenGL and `t3d_viewport_set_perspective()` in Tiny3D, and pass `4.0f / 3.0f` as `aspectRatio` parameter. Notice that this means that your game will render a larger framebuffer and thus potentially have a lower framerate.
 
