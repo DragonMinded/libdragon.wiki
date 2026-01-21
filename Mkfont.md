@@ -1,6 +1,6 @@
 Mkfont is the tool that is used to import a font from TrueType / OpenType format and convert it into the libdragon native `.font64` format. Mkfont is a sophisticated tool that performs many advanced optimizations automatically depending on the provided file. This page explains the various options and give some examples of the possible conversions.
 
-In addition to standard TrueTypes, mkfont also supports also colored fonts ([OpenType SVG fonts](https://www.colorfonts.wtf)) and pure bitmap fonts in the [BMFont format](https://www.angelcode.com/products/bmfont/doc/file_format.html). OpenType colored fonts are always rasterized to bitmaps during conversion. 
+In addition to standard TrueTypes, mkfont also supports also colored fonts ([OpenType SVG fonts](https://www.colorfonts.wtf)) and pure bitmap fonts in the [BMFont format](https://www.angelcode.com/products/bmfont/doc/file_format.html) ([example](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontgallery/assets/CakeIcing.fnt)). OpenType colored fonts are always rasterized to bitmaps during conversion. 
 
 AngelCode BMFont is a tool that is normally used to convert TrueTypes to bitmaps, but it has also become a standard for providing bitmap fonts in PNG format and their associated metadata (list of glyphs, positions within the picture, etc.). Notice that you shouldn't use the BMFont to convert TrueType fonts (mkfont has many more N64-specific optimizations); the support is meant just for bitmap formats.
 
