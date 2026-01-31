@@ -8,7 +8,7 @@ What you have to do is:
 
 * **Use the same framebuffer resolution**. You do not need to change framebuffer resolution depending on TV type.
 * **Make sure to activate the VI resampling.** The last parameter of `display_init()` must be either `FILTERS_RESAMPLE`, `FILTERS_RESAMPLE_ANTIALIAS`, or `FILTERS_RESAMPLE_ANTIALIAS_DEDITHER`, so basically anything that contains the word `RESAMPLE`. This is useful to avoid scaling artifacts on PAL.
-* **Do not assume that your main loop will run at a fixed resolution**, like 50 Hz or 60 Hz. You can use [`display_get_delta_time()`](https://github.com/DragonMinded/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L404-L417) to get the so called "delta time": how much has passed since last frame. Make sure to use this value when calculating updates to your logic, physics or animations. If you don't this, the PAL version of your game. will likely be 15% slower than your NTSC version.
+* **Do not assume that your main loop will run at a fixed refresh rate**, like 50 Hz or 60 Hz. You can use [`display_get_delta_time()`](https://github.com/DragonMinded/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L404-L417) to get the so called "delta time": how much has passed since last frame. Make sure to use this value when calculating updates to your logic, physics or animations. If you don't this, the PAL version of your game. will likely be 15% slower than your NTSC version.
 
 Following these simple advices is all you have to do to make your game NTSC, PAL, and MPAL compatible. The rest of this page provides further insights.
 
