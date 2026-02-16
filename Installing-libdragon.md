@@ -11,7 +11,7 @@ Viceversa, compiling libdragon and its tools takes one minute or so, and you can
 
 ## Option 1: download a prebuilt binary toolchain via zip file or deb/rpm
 
-**Supported OS:** Windows (requires WSL2 or msys2), Linux
+**Supported OS:** Windows (requires WSL2 or MSYS2), Linux
 
 Download the [pre-built toolchain, available on GitHub](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) as a release in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
 
@@ -21,15 +21,15 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Install prerequisites: `sudo apt install build-essential`
   3. Download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) and install it via `sudo dpkg -i gcc-toolchain-mips64-x86_64.deb`.
   4. Close the terminal and open a new one.
-  5. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
+  5. Get a copy of libdragon from GitHub (via `git` or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
 
-**Windows users with msys2**:
+**Windows users with MSYS2**:
 
   1. Download the [native Windows toolchain in ZIP format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-win64.zip) and unpack it somewhere (eg: `c:\n64-toolchain`). **Avoid paths with spaces.**
-  2. Open the Start menu, search "Environment" to open the Control Panel in the Environment Variables window. Create a new variable with name `N64_INST` and set as value the path to the folder where you unpacked the toolchain **using forward slashes** (eg: `c:/n64-toolchain`). 
-  3. Get a copy of libdragon from GitHub (via git or how you prefer) and unpack it somewhere. 
-  4. Open a **MSYS2 MinGW x64** terminal (use the shortcut called like this), move to the directory where you unpacked libdragon (eg: `cd /c/Users/Foo/libdragon`).
-  5. Run `pacman -S base-devel mingw-w64-x86_64-gcc mingw-w64-x86_64-make git` to install the dependencies
+  2. Open the Start menu, type "env", select "Edit the system environment variables" to open the Control Panel, and then click the "Environment Variables..." button to open the "Environment Variables" dialog. Create a new user variable with name `N64_INST` and set the value to the directory where you unpacked the toolchain (eg: `c:\n64-toolchain`). 
+  3. Get a copy of libdragon from GitHub (via `git` or how you prefer) and unpack it somewhere. 
+  4. Open an **MSYS2 UCRT64** terminal (use the Start menu shortcut called like this), inside the terminal move to the directory where you unpacked libdragon (eg: `cd /c/Users/Foo/libdragon`).
+  5. Run `pacman -S base-devel mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make git` to install the dependencies
   6. Run `./build.sh` to build and install libdragon.
 
 **Red Hat-based Linux distros (Fedora, etc.)**:
