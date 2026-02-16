@@ -9,35 +9,7 @@ Installing the toolchain can be fast (if you get a binary version) or slow (if y
 
 Viceversa, compiling libdragon and its tools takes one minute or so, and you can do this as many times as you want, including upgrading libdragon every day (especially if you follow the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)). You can upgrade libdragon freely and even have ten different versions on your computer. But you still just need one toolchain.
 
-## Option 1: binary installation through Docker, with the libdragon CLI
-
-**Supported OS:** Windows, Linux, macOS x86/arm
-
-This option uses Docker as a way to quickly ship a prebuilt toolchain on all operating systems. It does not require you to explicitly learn Docker: you will interact with a libdragon CLI and Docker will be used under the hood.
-
-See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quickly get libdragon up and running. Basically:
-
-1. Make sure that you have Docker installed correctly (on Windows and Mac, use [Docker Desktop](https://www.docker.com/products/docker-desktop/)). You can run `docker system info` to check that it is working correctly.
-2. Install the [the libdragon CLI](https://github.com/anacierdem/libdragon-docker).
-   You have two options:
-
-   a. Download the [pre-built binary](https://github.com/anacierdem/libdragon-docker/releases/latest), 
-      and copy it into some directory which is part of your system PATH.  
-   b. Or, if you have `npm` installed (at least verstion 14), run `npm install -g libdragon`.
-
-3. Run `libdragon init` to create a skeleton project. The first time ever you run this, it will also download the libdragon Docker image that contains the toolchain. It will also download libdragon itself and builds it for you.
-4. If you want to use the preview branch of libdragon, you can switch to it now as follows:
-```
-git -C ./libdragon checkout preview
-libdragon install
-```
-5. Run `libdragon make` to compile and build an initial test ROM
-
-If you want, you can also compile and run one of the examples that will be found in `libdragon/examples` in the skeleton project.
-
-Note for Apple Silicon users: we ship and update the docker container image for both x86-64 and arm64, so this option works on Apple Silicon machines too.
-
-## Option 2: download a prebuilt binary toolchain via zip file or deb/rpm
+## Option 1: download a prebuilt binary toolchain via zip file or deb/rpm
 
 **Supported OS:** Windows (requires WSL2 or msys2), Linux
 
