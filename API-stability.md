@@ -64,7 +64,7 @@ NOTE: Recent C++ versions (like C++17 with GNU extensions, that libdragon defaul
 
 ## RSP include files (.inc)
 
-Libdragon also ships include files for RSP. There is a basic `rsp.inc` files to help with RSP programming in generale, and then there is the rspq/rdpq libraries with their own include files to help building ucodes based on those frameworks.
+Libdragon also ships include files for RSP. There is a basic `rsp.inc` files to help with RSP programming in general, and then there is the rspq/rdpq libraries with their own include files to help building ucodes based on those frameworks.
 
 In general, it is basically impossible to guarantee full stability like we do with C. In assembly, even small changes can have cascading effect that break existing code. For instance, by adding a few opcodes to `rsp_queue.inc` (common code used by all rspq-based ucodes), we could break an existing code that used all available IMEM, overflowing it.
 
