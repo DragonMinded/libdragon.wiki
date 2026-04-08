@@ -183,7 +183,7 @@ Scenes made with these formats can have both texture detail, mipmaps and transpa
 
 The special `ZBUF` format is used to create a sprite encoded in the same format of the RDP Z-Buffer (a custom 14-bit floating point format). This can be useful to preload the Z-Buffer with some precalculated values; for instance, it is useful to reproduce a 2D background which is intermexed with 3D models (like Final Fantasy 7, Resident Evil 2, etc.).
 
-The input image must be a greyscale PNG, where black is used for near pixels, and white for far pixels. Notice that the Z-Buffer has much more 8bpp of precision, so it is suggested to render the PNG with a depth of 16 bpp, to preserve information. 8-bit greyscale PNGs are accepted but the precision will be lower.
+The input image must be a greyscale PNG, where black is used for near pixels, and white for far pixels. Notice that the Z-Buffer has much more than 8bpp of precision, so it is suggested to render the PNG with a depth of 16 bpp, to preserve information. 8-bit greyscale PNGs are accepted but the precision will be lower.
 
 ![image](https://github.com/user-attachments/assets/5db122ae-f489-4af7-9661-1094eb6bd922)
 ![image](https://github.com/user-attachments/assets/aff0dda1-3499-4d1f-a9a3-83bc2e2701c0)
