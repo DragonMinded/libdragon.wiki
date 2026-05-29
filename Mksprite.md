@@ -4,7 +4,7 @@ Mksprite is libdragon's tool for converting images (such as textures or sprites)
 
 A `.sprite` is an image file that can contain:
 
- * Pixels for an image (in one of the support RDP formats)
+ * Pixels for an image (in one of the hardware RDP formats)
  * (optional) a palette of colors
  * (optional) precalculated mipmap levels
 
@@ -65,12 +65,24 @@ detected format from filename: CI8
 loaded srtitle400.ci8.png (640x800, LCT_RGB)
 auto selected format: CI8
 quantizing image(s) to 256 colors
-auto detected hslices: 40 (w=640/16)
-auto detected vslices: 50 (w=800/16)
 compressed: ./srtitle400.ci8.sprite (512648 -> 99883, ratio 19.5%)
 ```
 
-Notice that mksprite also supports libdragon asset compression, and by default it will compress images using the "level 1" compression. Compression ratio is usually similar or better than PNG compression.
+Notice that mksprite also supports libdragon asset compression, and by default it will compress images using the "level 1" compression. Compression ratio is usually similar or better than PNG compression. 
+
+Moreover, mksprite also has support for lossy compressions. It is mainly useful for large pictures, though it can be used also for small tiles. Use the `--lossy` option to activate it lossless compression and specify the quality level in a range 0..100:
+
+```
+$ mksprite --lossy 70 --verbose srtitle400.png
+loading image: srtitle400.png
+loaded srtitle400.png (640x400, LCT_RGB)
+auto selected format: RGBA16
+mksprite: lossy srtitle400.png -> ./srtitle400.sprite [640x400]
+mksprite: lossy quality=70 -> crf=26
+mksprite: PSNR: Y=39.61 U=43.65 V=44.85 avg=40.67
+mksprite: written decoded debug image: ./srtitle400.debug.png
+mksprite: written: ./srtitle400.sprite (22681 bytes)
+```
 
 mksprite is also able to automatically generate mipmaps, even while quantizing:
 
@@ -82,8 +94,6 @@ mipmap: generated 16x16
 mipmap: generated 8x8
 mipmap: generated 4x4
 quantizing image(s) to 16 colors
-auto detected hslices: 2 (w=32/16)
-auto detected vslices: 2 (w=32/16)
 compressed: ./diamond0.sprite (784 -> 252, ratio 32.1%)
 ```
 
