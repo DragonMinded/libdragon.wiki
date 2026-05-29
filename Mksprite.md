@@ -198,18 +198,12 @@ Lossy sprites are decompressed immediately when loaded and converted into standa
 
 | Image  | Pixel size | Compression   | ROM Size | Loading time |
 | ------ | ------------- | ------------------ | -- | -- |
-| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
-<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 1) | 111,344 | 25 ms |
-| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
-<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 2) | 97,704 | 51 ms |
-| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
-<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 3) | 84,266 | 314 ms |
-| <a href="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9">   
-<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9" /></a> | 320x240 | Lossy (90%) | 38,044 | 174 ms |
-| <a href="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35">   
-<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35" /></a> | 320x240 | Lossy (75%) | 22,191 | 152 ms |
-| <a href="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db">   
-<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db" /></a> | 320x240 | Lossy (50%) | 14,496 | 126 ms |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a"> <img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 1) | 111,344 | 25 ms |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a"> <img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 2) | 97,704 | 51 ms |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a"> <img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 3) | 84,266 | 314 ms |
+| <a href="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9"> <img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9" /></a> | 320x240 | Lossy (90%) | 38,044 | 174 ms |
+| <a href="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35"> <img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35" /></a> | 320x240 | Lossy (75%) | 22,191 | 152 ms |
+| <a href="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db"> <img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db" /></a> | 320x240 | Lossy (50%) | 14,496 | 126 ms |
 
 
 ### `ZBUF` format
