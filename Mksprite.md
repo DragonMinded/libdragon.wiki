@@ -189,6 +189,29 @@ Scenes made with these formats can have both texture detail, mipmaps and transpa
 
 ![image](https://github.com/user-attachments/assets/05d6ff17-b951-4f8b-9eca-0020f8003e06)
 
+### Lossy compression (preview only)
+
+Libdragon support lossy-compressed sprites (think JPEG). The main usecase is similar to that of standard lossless compression: reduce ROM size. Currently, libdragon features a single lossy codec based on H264 Intrapicture format. 
+
+Lossy sprites are decompressed immediately when loaded and converted into standard RGBA16 sprites. After that, they can be used just like normal sprites. Loading a lossy sprite thus is much slower than a standard sprite has it needs to go through H264 decompression plus YUV to RGB conversion. 
+
+
+| Image  | Pixel size | Compression   | ROM Size | Loading time |
+| ------ | ------------- | ------------------ | -- | -- |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
+<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 1) | 111,344 | 25 ms |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
+<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 2) | 97,704 | 51 ms |
+| <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a">   
+<img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 3) | 84,266 | 314 ms |
+| <a href="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9">   
+<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/812728ba-2406-4510-b574-20475d47d2b9" /></a> | 320x240 | Lossy (90%) | 38,044 | 174 ms |
+| <a href="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35">   
+<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35" /></a> | 320x240 | Lossy (75%) | 22,191 | 152 ms |
+| <a href="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db">   
+<img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db" /></a> | 320x240 | Lossy (50%) | 14,496 | 126 ms |
+
+
 ### `ZBUF` format
 
 The special `ZBUF` format is used to create a sprite encoded in the same format of the RDP Z-Buffer (a custom 14-bit floating point format). This can be useful to preload the Z-Buffer with some precalculated values; for instance, it is useful to reproduce a 2D background which is intermexed with 3D models (like Final Fantasy 7, Resident Evil 2, etc.).
