@@ -195,7 +195,6 @@ Libdragon support lossy-compressed sprites (think JPEG). The main usecase is sim
 
 Lossy sprites are decompressed immediately when loaded and converted into standard RGBA16 sprites. After that, they can be used just like normal sprites. Loading a lossy sprite thus is much slower than a standard sprite has it needs to go through H264 decompression plus YUV to RGB conversion. 
 
-
 | Image  | Pixel size | Compression   | ROM Size | Loading time |
 | ------ | ------------- | ------------------ | -- | -- |
 | <a href="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a"> <img width="128" alt="bg1s" src="https://github.com/user-attachments/assets/00e7cab3-db31-4f2a-8a2e-9c11b31e020a" /></a> | 320x240 | Lossless (Level 1) | 111,344 | 25 ms |
@@ -205,6 +204,9 @@ Lossy sprites are decompressed immediately when loaded and converted into standa
 | <a href="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35"> <img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/35e3e228-88d6-40b1-adb9-2a87ddb22d35" /></a> | 320x240 | Lossy (75%) | 22,191 | 152 ms |
 | <a href="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db"> <img width="128" alt="bg1s debug" src="https://github.com/user-attachments/assets/1769f1d6-cda6-4fe0-9a39-fdc07cd2c9db" /></a> | 320x240 | Lossy (50%) | 14,496 | 126 ms |
 
+To use the lossy sprite support at runtime, you must call the `lossysprite_init()` function at boot. After that, you can use a regular `sprite_load()` call to load a lossy sprite.
+
+Lossy sprites are currently only converted to RGBA16 at loading, and can not encode any alpha channel.
 
 ### `ZBUF` format
 
