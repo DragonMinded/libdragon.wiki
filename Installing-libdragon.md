@@ -2,14 +2,14 @@
 
 Installing libdragon requires two things:
 
- 1. Installing the toolchain (that is the C compiler that can generate MIPS binary)
+ 1. Installing the GCC MIPS64 toolchain (that is the C compiler that can generate MIPS binary)
  2. Compiling libdragon itself (the library), its tools, and its examples
 
 Installing the toolchain can be fast (if you get a binary version) or slow (if you decide to recompile it yourself), but you only need to do this once. There is never a real need to upgrade the toolchain. Once you install it once, it will likely be fine for years to come.
 
 Viceversa, compiling libdragon and its tools takes one minute or so, and you can do this as many times as you want, including upgrading libdragon every day (especially if you follow the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch)). You can upgrade libdragon freely and even have ten different versions on your computer. But you still just need one toolchain.
 
-## Option 1: download a prebuilt binary toolchain via zip file or deb/rpm
+## Option 1: download a prebuilt binary of the toolchain via zip archive or deb/rpm package
 
 **Supported OS:** Windows (requires WSL2 or MSYS2), Linux
 
@@ -21,13 +21,13 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Install prerequisites: `sudo apt install build-essential`
   3. Download the [toolchain in .deb format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb) and install it via `sudo dpkg -i gcc-toolchain-mips64-x86_64.deb`.
   4. Close the terminal and open a new one.
-  5. Get a copy of libdragon from GitHub (via `git` or how you prefer) and unpack it somewhere, then run `./build.sh` to build and install libdragon.
+  5. Download a copy of libdragon from GitHub (with `git clone https://github.com/DragonMinded/libdragon.git`, for example), then run `./build.sh` to build and install libdragon.
 
 ### Windows users with MSYS2:
 
   1. Download the [native Windows toolchain in ZIP format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-win64.zip) and unpack it somewhere (eg: `c:\n64-toolchain`). **Avoid paths with spaces.**
   2. Open the Start menu, type "env", select "Edit the system environment variables" to open the Control Panel, and then click the "Environment Variables..." button to open the "Environment Variables" dialog. Create a new user variable with name `N64_INST` and set the value to the directory where you unpacked the toolchain (eg: `c:\n64-toolchain`). 
-  3. Get a copy of libdragon from GitHub (via `git` or how you prefer) and unpack it somewhere. 
+  3. Download a copy of libdragon from GitHub (with `git clone https://github.com/DragonMinded/libdragon.git`, for example). 
   4. Open an **MSYS2 UCRT64** terminal (use the Start menu shortcut called like this), inside the terminal move to the directory where you unpacked libdragon (eg: `cd /c/Users/Foo/libdragon`).
   5. Run `pacman -S base-devel mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make git` to install the dependencies
   6. Run `./build.sh` to build and install libdragon.
@@ -38,11 +38,11 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
   2. Download the [toolchain in .rpm format](https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.rpm).
   3. Install the downloaded toolchain with `sudo dnf install gcc-toolchain-mips64-x86_64.rpm`. The package will install the toolchain into `/opt/libdragon`, and will also create a script file in `/etc/profile.d` to automatically configure the environment variable `$N64_INST=/opt/libdragon` for you.
   4. Close the terminal and open a new one. The shell should have run the script file and configured the system. Try `echo $N64_INST` to confirm the installation was successful.
-  5. Download libdragon (with `git clone` for example) and run `./build.sh` to compile and install libdragon itself. The `./build.sh` script will ask for sudo when needed to install into `/opt/libdragon`.
+  5. Download a copy of libdragon from GitHub (with `git clone https://github.com/DragonMinded/libdragon.git`, for example) and run `./build.sh` to compile and install libdragon itself. The `./build.sh` script will ask for sudo when needed to install into `/opt/libdragon`.
 
-## Option 2: binary installation through Docker, with the libdragon CLI
+## Option 2: installation with Docker, with the libdragon CLI
 
-**Supported OS:** Windows, Linux, macOS x86/arm
+**Supported OS:** Windows, Linux, macOS x86/ARM
 
 This option uses Docker as a way to quickly ship a prebuilt toolchain on all operating systems. It does not require you to explicitly learn Docker: you will interact with a libdragon CLI and Docker will be used under the hood.
 
