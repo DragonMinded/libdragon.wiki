@@ -2,6 +2,16 @@
 
 This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
+## 2025 Q3
+
+### New controller module (`joypad`) with first-class GameCube controller support
+
+The `[joypad](https://github.com/DragonMinded/libdragon/blob/trunk/include/joypad.h)` module is a new abstraction to unify N64 and GameCube Joypad input styles into a more-common interface. GameCube controllers are now fully and transparently supported, including dual analog stick input, as well as other Joypad devices of all shapes and sizes, and their accessories. Performance is also improved with the usage of synchronous Joybus commands replaced with an asynchronous model so that games aren't burning CPU cycles waiting on a slow serial interface.
+
+### Memory usage information
+
+You can now call `sys_get_heap_stats` to inspect heap usage of your game.
+
 ## 2025 Q1
 
 ### Opus audio decompression
