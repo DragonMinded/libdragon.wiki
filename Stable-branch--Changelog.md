@@ -6,7 +6,7 @@ This pages lists all main features that have been merged to the stable branch (`
 
 ### Improved boot (open-source IPL3)
 
-In the preview branch, the IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/trunk/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and supports decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
+The IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/trunk/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and supports decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
 
 Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive 64).
 
