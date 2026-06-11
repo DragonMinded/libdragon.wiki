@@ -37,7 +37,6 @@ The IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room imp
 Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive 64).
 
 You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/trunk/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using up-to-date libdragon, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
---->
 
 ## 2024 Q2
 
