@@ -6,7 +6,7 @@ This pages lists all main features that have been merged to the stable branch (`
 
 ### New controller module (`joypad`) with first-class GameCube controller support
 
-The `[joypad](https://github.com/DragonMinded/libdragon/blob/trunk/include/joypad.h)` module is a new abstraction to unify N64 and GameCube Joypad input styles into a more-common interface. GameCube controllers are now fully and transparently supported, including dual analog stick input, as well as other Joypad devices of all shapes and sizes, and their accessories. Performance is also improved with the usage of synchronous Joybus commands replaced with an asynchronous model so that games aren't burning CPU cycles waiting on a slow serial interface.
+The [`joypad`](https://github.com/DragonMinded/libdragon/blob/trunk/include/joypad.h) module is a new abstraction to unify N64 and GameCube Joypad input styles into a more-common interface. GameCube controllers are now fully and transparently supported, including dual analog stick input, as well as other Joypad devices of all shapes and sizes, and their accessories. Performance is also improved with the usage of synchronous Joybus commands replaced with an asynchronous model so that games aren't burning CPU cycles waiting on a slow serial interface.
 
 ### Memory usage information
 
