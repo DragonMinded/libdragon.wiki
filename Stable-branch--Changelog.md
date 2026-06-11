@@ -2,14 +2,15 @@
 
 This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bugfixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
-<!---
-### Improve boot (open-source IPL3)
+## 2024 Q4
 
-In the preview branch, the IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/preview/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and support decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
+### Improved boot (open-source IPL3)
 
-Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive).
+In the preview branch, the IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/trunk/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and supports decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
 
-You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/preview/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using the preview branch, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
+Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive 64).
+
+You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/trunk/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using up-to-date libdragon, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
 --->
 
 ## 2024 Q2
