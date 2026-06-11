@@ -2,6 +2,14 @@
 
 This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
+## 2025 Q4
+
+### Hardware-accelerated text font rendering
+
+Libdragon now features comprehensive import and rendering support for text fonts. Fonts can be converted directly from TrueType (TTF), OpenType (OTF), OpenType SVG color fonts, and BMFont assets into the native `.font64` format with the new `mkfont` tool. The conversion pipeline automatically detects monochrome and anti-aliased fonts, generates optimized texture atlases within N64 hardware constraints, preserves kerning information, and supports optional outlines with configurable thickness. Runtime-configurable colors are available for monochrome and anti-aliased fonts, while color fonts are rasterized and packed using selectable texture formats for maximum flexibility and memory efficiency.
+
+For more information, please refer to the [Mkfont](https://github.com/DragonMinded/libdragon/wiki/Mkfont) wiki page.
+
 ## 2025 Q3
 
 ### New controller module (`joypad`) with first-class GameCube controller support
