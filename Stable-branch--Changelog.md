@@ -1,6 +1,22 @@
 # Changelog of the stable branch.
 
-This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bugfixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
+This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
+
+## 2025 Q1
+
+### Opus audio decompression
+
+WAV64 now supports real-time Opus (CELT) decompression that can be used for compressed audio. This is the same state-of-the-art audio algorithm that is currently mainstream on PCs. `audioconv64` has grown support for compressing wav64 files with Opus using `--wav-compress 3` (level 3 compression) option.
+
+Compression ratios are around 15:1 for audio files which makes them 4 or 5 times smaller than their VADPCM counterparts. At runtime, all wav64 can be played back exactly in the same way, irrespective of the compression level. The only difference is that you must explicitly initialize playback of Opus files by calling `wav64_init_compression(3)`. This basically tells libdragon to link support for decompression of level 3 WAV64 files.
+
+For more information about Opus in libdragon (including benchmarks), please refer to the [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression) wiki page.
+
+### Dynamic library support (DSOs)
+
+Libdragon now supports the creation of dynamic libraries (sometimes called "overlays"), that allows to load and unload portions of code at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
+
+Dynamic libraries have the `.dso` extension, and can be loaded using the standard POSIX API `dlopen()`. Functions in the dynamic library can be accessed via `dlsym()` and then called through a normal function pointer. To create a DSO, use the new `n64dso` tool. For more information, please refer to the [DSO](https://github.com/DragonMinded/libdragon/wiki/DSO-(dynamic-libraries)) wiki page.
 
 ## 2024 Q4
 
@@ -15,9 +31,9 @@ You can refer to the [README file](https://github.com/DragonMinded/libdragon/blo
 
 ## 2024 Q2
 
-### VADPCM support for wav64 and audioconv64 improvements
+### VADPCM support for WAV64 and audioconv64 improvements
 
-wav64 now supports RSP-accelerated VADPCM decompression at runtime. VADPCM is a variant of ADPCM that is amenable of being accelerated with SIMD instructions such as those on the RSP processor. `audioconv64` has grown support for compressing wav64 files in VADPCM format through the new `--wav-compress` option. Since VADPCM is extremely fast at runtime, we activate it by default in `audioconv64`.
+WAV64 now supports RSP-accelerated VADPCM decompression at runtime. VADPCM is a variant of ADPCM that is amenable of being accelerated with SIMD instructions such as those on the RSP processor. `audioconv64` has grown support for compressing wav64 files in VADPCM format through the new `--wav-compress` option. Since VADPCM is extremely fast at runtime, we activate it by default in `audioconv64`.
 
 `audioconv64` now also supports `--wav-resample` to resample the input WAV file during conversion. Resampling is performed using state-of-the-art algorithms with the same quality level of professional DAWs. This allows to keep a high-quality version of the original asset in the repository, and change the resampling quality during the build, adjusting the size / quality ratio at will. 
 
