@@ -2,6 +2,12 @@
 
 This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
+## 2026 Q1
+
+### EEPROM write behaviour fix
+
+Thanks to improved understanding of the EEPROM hardware on real cartridges, we were able to improve EEPROM write behaviour in Libdragon. It turns out that a real EEPROM can be busy for up to 6 milliseconds which is long enough to fail writes if accessed too often and to cause a noticeable stutter which must be handled. This behaviour is now also properly emulated in Ares v148 or newer so older versions of libdragon will (accurately) fail to create an EEPROM save on emulator.
+
 ## 2025 Q4
 
 ### Hardware-accelerated text font rendering
