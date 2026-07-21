@@ -40,3 +40,6 @@ The reference documentation (which details of all the modules, header files, fun
  * [Cpaktool](https://github.com/DragonMinded/libdragon/wiki/Cpaktool)
  * [PAL60 support](https://github.com/DragonMinded/libdragon/wiki/Pal60)
 
+### Guides
+
+ * [Fighting memory fragmentation](https://github.com/DragonMinded/libdragon/wiki/Fighting-memory-fragmentation)
