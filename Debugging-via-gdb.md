@@ -75,9 +75,9 @@ We can verify it works by printing a backtrace with `bt`:
 
 You can continue execution with the `c` command. See [this tutorial by Dragorn421](https://github.com/Dragorn421/z64-romhack-tutorials/blob/master/debugging/gdb/terminal.md#basic-commands) for an introduction to the gdb command line.
 
-Great it works. Let's hook it up to VS Code.
+Great it works. Let's hook it up to an editor.
 
-6. Set up Visual Studio Code GDB debugging.
+## Visual Studio Code
 
 Install [the Microsoft "C/C++" `ms-vscode.cpptools` extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools).
 
@@ -120,6 +120,30 @@ Now when you start **ares** and then run your new launch config, the debugger sh
 ![image](https://github.com/user-attachments/assets/20a5c265-adac-4608-8250-0ce031488bc1)
 
 Happy debugging! You can learn more about VS Code's debugger again [in a guide by Dragorn421](https://github.com/Dragorn421/z64-romhack-tutorials/blob/master/debugging/gdb/vscode.md).
+
+## CLion
+
+To integrate debugging in CLion, you need to set up an "Embedded GDB Server" run configuration.
+
+Open your project, and select **Run &rarr; Edit Configurations...** from the menu bar. Then click on + to add a configuration and find "Embedded GDB Server".
+
+<img width="322" height="177" alt="Adding the run configuration" src="https://github.com/user-attachments/assets/16511546-a1b5-4cd1-a296-2166f63e510a" />
+
+In the run configuration settings, you need to fill in each field as follows:
+
+<img width="730" height="313" alt="Settings for the run configuration" src="https://github.com/user-attachments/assets/003c5887-effa-4fe5-a5a7-928bbab5c55a" />
+
+What is important to note here is that the executable binary needs to be set to the built ELF file, which by default will be under the `build` directory in your project, not the final ROM image.
+
+On macOS, the path to ares needs to be for the executable inside the app bundle, it will look something like `/Applications/ares.app/Contents/MacOS/ares`.
+
+Using the GDB included with libdragon's toolchain or an otherwise up-to-date gdb-multiarch rather than the bundled GDB is required, as the bundled GDB does not currently seem to be able to resolve symbols in MIPS executables.
+
+In addition to the ares configuration above, you need to enable **Settings &rarr; Boot Options &rarr; Await GDB Client** for the full GDB integration to work, as CLion needs to be able to attach to ares's debug server before the N64 program starts running.
+
+<img width="392" height="228" alt="image" src="https://github.com/user-attachments/assets/fccb2dc2-8e22-4b13-a0db-16e1cad6b134" />
+
+Now, simply click the Debug button in CLion and it will launch ares and attach GDB for you. Happy debugging!
 
 ## Troubleshooting
 ### Constantly trapping
