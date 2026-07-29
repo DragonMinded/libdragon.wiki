@@ -39,6 +39,7 @@ The reference documentation (which details of all the modules, header files, fun
    * [MPEG-1 Player](https://github.com/DragonMinded/libdragon/wiki/MPEG1-Player)
  * [Cpaktool](https://github.com/DragonMinded/libdragon/wiki/Cpaktool)
  * [PAL60 support](https://github.com/DragonMinded/libdragon/wiki/Pal60)
+ * [ULC Audio Codec](https://github.com/DragonMinded/libdragon/wiki/ULC-Audio-Codec)
 
 ### Guides
 
