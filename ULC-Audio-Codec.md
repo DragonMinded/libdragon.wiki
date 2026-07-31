@@ -73,6 +73,11 @@ lets you quickly listen to the result of the compression process on your PC befo
 that this currently uses the reference ULC decoder that works with floating point values and will produce less noisy 
 results than the RSP accelerated decoder in Libdragon.
 
+Here's a simple demo project with different audio tracks encoded at various bitrates.
+
+Demo: http://phoboslab.org/files/ulcdemo.z64  
+Source: https://github.com/phoboslab/ulc64/
+
 ## Seeking and looping
 
 ULC-compressed wav64 files support seeking and looping.
