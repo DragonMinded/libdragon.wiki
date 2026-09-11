@@ -11,7 +11,7 @@ Viceversa, compiling libdragon and its tools takes one minute or so, and you can
 
 ## Option 1: download a prebuilt binary of the toolchain via zip archive or deb/rpm package
 
-**Supported OS:** Windows (requires WSL2 or MSYS2), Linux
+**Supported OS:** Windows (requires WSL2 or MSYS2), Linux (Debian-based or Red Hat-based)
 
 Download the [pre-built toolchain, available on GitHub](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) as a release in this repository. There is a ZIP file for Windows, plus a `.deb` and a `.rpm` file for Linux. Additional instructions:
 
@@ -42,9 +42,12 @@ Download the [pre-built toolchain, available on GitHub](https://github.com/Drago
 
 ## Option 2: installation with Docker, with the libdragon CLI
 
+> [!NOTE]
+> This option is currently not supported by desktop applications that depend on libdragon such as the [Pyrite64 editor](https://github.com/HailToDodongo/pyrite64). Please refer to other installation options if you're a user of these applications.
+
 **Supported OS:** Windows, Linux, macOS x86/ARM
 
-This option uses Docker as a way to quickly ship a prebuilt toolchain on all operating systems. It does not require you to explicitly learn Docker: you will interact with a libdragon CLI and Docker will be used under the hood.
+This option uses Docker as a way to quickly ship a prebuilt toolchain on all operating systems. It does not require you to explicitly learn Docker: you will interact with a libdragon CLI tool which uses Docker under the hood.
 
 See [the libdragon CLI](https://github.com/anacierdem/libdragon-docker) to quickly get libdragon up and running. Basically:
 
@@ -66,7 +69,7 @@ libdragon install
 
 If you want, you can also compile and run one of the examples that will be found in `libdragon/examples` in the skeleton project.
 
-Note for Apple Silicon users: we ship and update the docker container image for both x86-64 and arm64, so this option works on Apple Silicon machines too.
+Note for Apple Silicon users: we ship and update the Docker container image for both x86-64 and ARM64, so this option works on Apple Silicon machines too.
 
 
 ## Option 3: compile and install the toolchain from sources
@@ -74,9 +77,9 @@ Note for Apple Silicon users: we ship and update the docker container image for 
 > [!NOTE]
 > Building a toolchain from sources can take a long time. Time of 1 hr or more are not unexpected, especially if you don't have the latest gaming PC on the market.
 
-**Supported OS**: Windows via WSL2 or msys2, Linux, macOS x86/arm
+**Supported OS**: Windows (requires WSL2 or MSYS2), Linux (all distros including Arch etc.), macOS x86/ARM
 
-These instructions work for Linux, macOS (Intel / Apple Silicon) and Windows with WSL2 or msys2.
+These instructions work for Linux, macOS (Intel / Apple Silicon) and Windows with WSL2 or MSYS2.
 WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
 1. Export the environment variable N64_INST to the path where you want your toolchain to be installed. For instance: `export N64_INST=/opt/libdragon` or `export N64_INST=/usr/local`.
@@ -89,6 +92,4 @@ WSL1 users must [upgrade to WSL2 first](https://docs.microsoft.com/en-us/windows
 
 You are now ready to run the examples on your N64 or emulator.
 
-Once you are sure everything is fine, you can delete the `tools/toolchain/`
-directory, where the toolchain was built. This will free around 6 GB of space.
-You will only need the installed binaries in the `N64_INST` from now on.
+Once you are sure everything is fine, you can delete the `tools/toolchain/` directory, where the toolchain was built. This will free around 6 GB of space. You will only need the installed binaries in the `N64_INST` from now on.
